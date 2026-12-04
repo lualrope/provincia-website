@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Provincia</title>
+<meta name="description" content="Provincia — jazz / post-rock desde San José, Costa Rica. Nuevo EP: espantaperros.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Pinyon+Script&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  /* ── Release theme ─────────────────────────────────────────────
+     The palette follows the current release's artwork.
+     For a new release, change these five values and RELEASE below. */
+  :root {
+    --paper: #efe6d2;   /* cover background (cream) */
+    --accent: #c8302a;  /* script wordmark red */
+    --tone: #8fa3c0;    /* dusty blue */
+    --ink: #141414;     /* line work */
+    --skin: #e8b48e;    /* peach */
+
+    --display: "Anton", Impact, "Arial Narrow", sans-serif;
+    --script: "Pinyon Script", cursive;
+    --mono: "Space Mono", ui-monospace, Menlo, monospace;
+    --gutter: clamp(16px, 2.2vw, 28px);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 14px/1.45 var(--mono);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  a { color: inherit; }
+  ::selection { background: var(--accent); color: var(--paper); }
+
+  /* ── Corner nav ───────────────────────────────────────────── */
+  .nav {
+    position: fixed; inset: 0 0 auto 0; z-index: 10;
+    display: flex; justify-content: space-between; align-items: flex-start;
+    padding: 12px var(--gutter);
+    pointer-events: none;
+  }
+  .nav > * { pointer-events: auto; }
+  .nav .mark { font-family: var(--script); font-size: 30px; line-height: 1; color: var(--accent); text-decoration: none; }
+  .nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 18px; text-transform: uppercase; font-size: 12px; }
+  .nav ul a { text-decoration: none; }
+  .nav ul a:hover { text-decoration: underline; }
+  .lang { display: flex; gap: 0; border: 1px solid var(--ink); }
+  .lang button {
+    font: inherit; font-size: 12px; background: transparent; color: var(--ink);
+    border: 0; padding: 2px 8px; cursor: pointer;
+  }
+  .lang button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+  .nav-right { display: flex; gap: 18px; align-items: center; background: var(--paper); padding: 4px 4px 4px 10px; border: 1px solid var(--ink); }
+  .nav .mark { background: var(--paper); padding: 0 8px 2px; }
+
+  /* ── Hero: typographic wall ───────────────────────────────── */
+  .hero {
+    position: relative; height: 100svh; min-height: 560px; overflow: hidden;
+    border-bottom: 2px solid var(--ink);
+  }
+  .wall { position: absolute; inset: -2vw 0 0 0; display: flex; flex-direction: column; }
+  .row {
+    display: flex; white-space: nowrap; flex: none;
+    font-family: var(--script); color: var(--accent);
+    font-size: clamp(72px, 13vw, 230px); line-height: 0.92;
+  }
+  .row span { padding-right: 0.3em; }
+  .row:nth-child(even) { color: var(--tone); }
+  .row:nth-child(even) .track { margin-left: -1.4em; }
+  .track { display: flex; animation: slide 60s linear infinite; }
+  .row:nth-child(even) .track { animation-direction: reverse; animation-duration: 75s; }
+  @keyframes slide { to { transform: translateX(-50%); } }
+
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .hero-card {
+    position: absolute; right: var(--gutter); bottom: var(--gutter);
+    background: var(--paper); border: 2px solid var(--ink);
+    padding: 12px 14px; max-width: 300px; text-transform: uppercase; font-size: 12px;
+  }
+  .hero-card b { display: block; font-family: var(--display); font-weight: 400; font-size: 34px; line-height: 1; text-transform: lowercase; margin: 4px 0 8px; }
+  .hero-card a { display: inline-block; background: var(--accent); color: var(--paper); text-decoration: none; padding: 4px 10px; margin-top: 8px; }
+  .hero-card a:hover { background: var(--ink); }
+  .clock { position: absolute; left: var(--gutter); bottom: var(--gutter); background: var(--paper); padding: 2px 6px; font-size: 12px; border: 1px solid var(--ink); }
+
+  /* ── Sections ─────────────────────────────────────────────── */
+  section { padding: 64px var(--gutter); border-bottom: 2px solid var(--ink); }
+  .label {
+    display: flex; justify-content: space-between; text-transform: uppercase; font-size: 12px;
+    border-bottom: 1px solid var(--ink); padding-bottom: 6px; margin-bottom: 28px;
+  }
+  h2 {
+    font-family: var(--display); font-weight: 400; text-transform: uppercase;
+    font-size: clamp(56px, 11vw, 180px); line-height: 0.85; margin: 0 0 32px; letter-spacing: -0.01em;
+  }
+
+  /* Listen */
+  .listen { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--gutter); align-items: start; }
+  .cover { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; display: block; border: 2px solid var(--ink); background: var(--tone); }
+  .tracks { width: 100%; border-collapse: collapse; font-size: 15px; }
+  .tracks td { border-bottom: 1px solid var(--ink); padding: 10px 0; }
+  .tracks td:first-child { width: 3.5em; }
+  .tracks td:last-child { text-align: right; }
+  .tracks tr:hover td { background: var(--tone); }
+  /* Bandcamp caps embeds at 700px wide, so the buy block fills whatever is left.
+     The ink background + 2px gap draws the dividers, even when the row wraps. */
+  .player-row { display: flex; flex-wrap: wrap; gap: 2px; background: var(--ink); border: 2px solid var(--ink); margin: 24px 0; }
+  .player { flex: 1 1 300px; max-width: 700px; height: 120px; border: 0; display: block; background: #fff; }
+  .buy {
+    flex: 1 1 160px; display: flex; align-items: flex-end; justify-content: space-between; gap: 12px;
+    min-height: 48px; padding: 12px; background: var(--accent); color: var(--paper);
+    text-decoration: none; text-transform: uppercase;
+  }
+  .buy:hover { background: var(--ink); }
+  .platforms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 2px solid var(--ink); border-left: 2px solid var(--ink); }
+  .platforms a {
+    border-right: 2px solid var(--ink); border-bottom: 2px solid var(--ink);
+    padding: 14px 12px; text-decoration: none; text-transform: uppercase; display: flex; justify-content: space-between;
+  }
+  .platforms a:hover { background: var(--accent); color: var(--paper); }
+  .platforms a.todo { color: color-mix(in srgb, var(--ink) 45%, transparent); }
+
+  /* Discography */
+  .disco { width: 100%; border-collapse: collapse; }
+  .disco th, .disco td { text-align: left; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--ink); vertical-align: top; font-weight: 400; }
+  .disco th { text-transform: uppercase; font-size: 12px; border-bottom-width: 2px; }
+  .disco td.title { font-family: var(--display); text-transform: lowercase; font-size: clamp(28px, 4vw, 52px); line-height: 1; }
+  .disco a { text-decoration: none; }
+  .disco a:hover { color: var(--accent); }
+
+  /* About / press */
+  .about { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--gutter); }
+  .about p.lead { font-size: clamp(20px, 2.4vw, 30px); line-height: 1.25; margin: 0 0 24px; font-family: var(--mono); }
+  .facts { width: 100%; border-collapse: collapse; }
+  .facts td { padding: 8px 0; border-bottom: 1px solid var(--ink); vertical-align: top; }
+  .facts td:first-child { text-transform: uppercase; font-size: 12px; width: 40%; }
+  .press-links { display: flex; flex-direction: column; gap: 0; margin-top: 24px; border-top: 2px solid var(--ink); }
+  .press-links a { padding: 12px 0; border-bottom: 2px solid var(--ink); text-decoration: none; text-transform: uppercase; display: flex; justify-content: space-between; }
+  .press-links a:hover { color: var(--accent); }
+
+  /* Merch: coming soon */
+  .merch { background: var(--tone); overflow: hidden; }
+  .pronto {
+    display: flex; flex-wrap: nowrap; gap: 0.3em; white-space: nowrap;
+    font-family: var(--display); text-transform: uppercase; color: var(--ink);
+    font-size: clamp(80px, 17vw, 300px); line-height: 0.85; margin: 0 0 24px -0.04em;
+  }
+  .pronto span:nth-child(even) { color: transparent; -webkit-text-stroke: 2px var(--ink); }
+  .merch p { max-width: 520px; font-size: 16px; margin: 0; }
+
+  /* Follow */
+  .follow { background: var(--accent); color: var(--paper); }
+  .follow .label { border-color: var(--paper); }
+  .follow h2 { font-family: var(--script); text-transform: none; font-size: clamp(72px, 13vw, 220px); line-height: 1; margin-bottom: 16px; }
+  .follow p { max-width: 520px; font-size: 16px; }
+  .btn { display: inline-block; border: 2px solid var(--paper); padding: 12px 18px; text-decoration: none; text-transform: uppercase; margin-top: 12px; }
+  .btn:hover { background: var(--paper); color: var(--accent); }
+
+  footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding: 14px var(--gutter); text-transform: uppercase; font-size: 12px; }
+
+  @media (max-width: 760px) {
+    .nav ul { display: none; }
+    .listen, .about { grid-template-columns: minmax(0, 1fr); }
+    .platforms { grid-template-columns: minmax(0, 1fr); }
+    .hero-card { left: var(--gutter); max-width: none; }
+    .clock { display: none; }
+    .disco .hide-sm { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .track { animation: none; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Principal">
+  <a class="mark" href="#top">Provincia</a>
+  <div class="nav-right">
+    <ul>
+      <li><a href="#escuchar" data-es="Escuchar" data-en="Listen">Escuchar</a></li>
+      <li><a href="#discografia" data-es="Discografía" data-en="Releases">Discografía</a></li>
+      <li><a href="#prensa" data-es="Prensa" data-en="Press">Prensa</a></li>
+      <li><a href="#tienda" data-es="Tienda" data-en="Merch">Tienda</a></li>
+      <li><a href="#seguir" data-es="Seguir" data-en="Follow">Seguir</a></li>
+    </ul>
+    <div class="lang" role="group" aria-label="Idioma / Language">
+      <button type="button" data-lang="es" aria-pressed="true">ES</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wall" aria-hidden="true" id="wall"></div>
+  <h1 class="sr-only">Provincia</h1>
+  <div class="hero-card">
+    <span data-es="Nuevo EP — 01.12.2026" data-en="New EP — 01.12.2026">Nuevo EP — 01.12.2026</span>
+    <b>espantaperros</b>
+    <span data-es="5 canciones · 26 min" data-en="5 songs · 26 min">5 canciones · 26 min</span><br>
+    <a href="#escuchar" data-es="Escuchar ↓" data-en="Listen ↓">Escuchar ↓</a>
+  </div>
+  <div class="clock" aria-live="off"><span data-es="San José, CR" data-en="San José, CR">San José, CR</span> <span id="clock">--:--:--</span></div>
+</header>
+
+<main>
+  <section id="escuchar">
+    <div class="label"><span data-es="(01) Escuchar" data-en="(01) Listen">(01) Escuchar</span><span>espantaperros — EP — 2026</span></div>
+    <div class="listen">
+      <img class="cover" src="https://f4.bcbits.com/img/a2278532116_10.jpg" alt="Portada de espantaperros" data-es-alt="Portada de espantaperros" data-en-alt="espantaperros cover art" width="1200" height="1200">
+      <div>
+        <table class="tracks">
+          <tbody>
+            <tr><td>01</td><td>estimados</td><td>03:08</td></tr>
+            <tr><td>02</td><td>coma</td><td>05:16</td></tr>
+            <tr><td>03</td><td>cisnes</td><td>05:12</td></tr>
+            <tr><td>04</td><td>thankyou</td><td>06:46</td></tr>
+            <tr><td>05</td><td>mejor</td><td>06:01</td></tr>
+          </tbody>
+        </table>
+        <div class="player-row">
+          <iframe class="player" title="espantaperros en Bandcamp" loading="lazy"
+            src="https://bandcamp.com/EmbeddedPlayer/album=2889147980/size=large/bgcol=ffffff/linkcol=c8302a/tracklist=false/artwork=none/"
+            seamless></iframe>
+          <a class="buy" href="https://provinciaprovincia.bandcamp.com/album/espantaperros" target="_blank" rel="noopener"><span data-es="Comprar EP · $9+" data-en="Buy EP · $9+">Comprar EP · $9+</span><span>↗</span></a>
+        </div>
+        <div class="platforms">
+          <a href="https://provinciaprovincia.bandcamp.com/album/espantaperros" target="_blank" rel="noopener">Bandcamp <span>↗</span></a>
+          <a href="https://open.spotify.com/artist/76JjOfKyjjxnCi5kR6xKfH" target="_blank" rel="noopener">Spotify <span>↗</span></a>
+          <a href="https://music.youtube.com/channel/UC1FJj2lVA49XNInRENhIIqg" target="_blank" rel="noopener">YouTube Music <span>↗</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="discografia">
+    <div class="label"><span data-es="(02) Discografía" data-en="(02) Releases">(02) Discografía</span><span>2026 —</span></div>
+    <table class="disco">
+      <thead>
+        <tr>
+          <th data-es="Año" data-en="Year">Año</th>
+          <th data-es="Título" data-en="Title">Título</th>
+          <th data-es="Formato" data-en="Format">Formato</th>
+          <th class="hide-sm" data-es="Salida" data-en="Released">Salida</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>2026 ★</td>
+          <td class="title"><a href="https://provinciaprovincia.bandcamp.com/album/espantaperros" target="_blank" rel="noopener">espantaperros ↗</a></td>
+          <td>EP</td>
+          <td class="hide-sm">01.12.2026</td>
+        </tr>
+        <tr>
+          <td>2026 ☆</td>
+          <td class="title"><a href="https://provinciaprovincia.bandcamp.com/" target="_blank" rel="noopener">dreampools ↗</a></td>
+          <td>—</td>
+          <td class="hide-sm" data-es="Feb 2026" data-en="Feb 2026">Feb 2026</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="prensa">
+    <div class="label"><span data-es="(03) Sobre / Prensa" data-en="(03) About / Press">(03) Sobre / Prensa</span><span>San José, Costa Rica</span></div>
+    <h2 data-es="Jazz, post-rock" data-en="Jazz, post-rock">Jazz, post-rock</h2>
+    <div class="about">
+      <div>
+        <p class="lead"
+          data-es="Provincia es una banda de jazz y post-rock de San José, Costa Rica. Guitarras saturadas, patrones de batería poco comunes y bajo VI se cruzan con el saxofón y el lenguaje del jazz."
+          data-en="Provincia is a jazz / post-rock band from San José, Costa Rica. Overdriven guitars, unusual drum patterns and bass VI collide with saxophone and the language of jazz.">Provincia es una banda de jazz y post-rock de San José, Costa Rica. Guitarras saturadas, patrones de batería poco comunes y bajo VI se cruzan con el saxofón y el lenguaje del jazz.</p>
+        <p data-es="Para fans de Black Country, New Road, black midi, Candelabro y Hesse Kassel."
+           data-en="For fans of Black Country, New Road, black midi, Candelabro and Hesse Kassel.">Para fans de Black Country, New Road, black midi, Candelabro y Hesse Kassel.</p>
+      </div>
+      <div>
+        <table class="facts">
+          <tr><td data-es="Base" data-en="Based in">Base</td><td>San José, CR</td></tr>
+          <tr><td data-es="Género" data-en="Genre">Género</td><td>jazz · post-rock · art rock</td></tr>
+          <tr><td data-es="Último" data-en="Latest">Último</td><td>espantaperros (EP, 2026)</td></tr>
+          <!-- TODO: real booking email -->
+          <tr><td data-es="Booking" data-en="Booking">Booking</td><td><a href="mailto:booking@example.com">booking@example.com</a></td></tr>
+        </table>
+        <div class="press-links">
+          <!-- TODO: link to press photos / logo zip once available -->
+          <a href="#" data-es="Fotos de prensa (pronto) ↓" data-en="Press photos (soon) ↓">Fotos de prensa (pronto) ↓</a>
+          <a href="#" data-es="Logos (pronto) ↓" data-en="Logos (soon) ↓">Logos (pronto) ↓</a>
+          <a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram <span>↗</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tienda" class="merch">
+    <div class="label"><span data-es="(04) Tienda" data-en="(04) Merch">(04) Tienda</span><span data-es="Camisetas · vinilo · más" data-en="Shirts · vinyl · more">Camisetas · vinilo · más</span></div>
+    <div class="pronto" aria-hidden="true"><span>Pronto</span><span>Soon</span><span>Pronto</span><span>Soon</span></div>
+    <p class="sr-only" data-es="Tienda: pronto." data-en="Merch: coming soon.">Tienda: pronto.</p>
+    <p data-es="Estamos preparando la mercancía. Seguinos en Bandcamp y te avisamos cuando salga."
+       data-en="Merch is on the way. Follow us on Bandcamp and we'll let you know when it drops.">Estamos preparando la mercancía. Seguinos en Bandcamp y te avisamos cuando salga.</p>
+  </section>
+
+  <section id="seguir" class="follow">
+    <div class="label"><span data-es="(05) Seguir" data-en="(05) Follow">(05) Seguir</span><span>★☆</span></div>
+    <h2 data-es="No te lo perdás" data-en="Stay close">No te lo perdás</h2>
+    <p data-es="Seguinos en Bandcamp y te llega un correo con cada lanzamiento nuevo."
+       data-en="Follow us on Bandcamp and you'll get an email with every new release.">Seguinos en Bandcamp y te llega un correo con cada lanzamiento nuevo.</p>
+    <a class="btn" href="https://provinciaprovincia.bandcamp.com/" target="_blank" rel="noopener" data-es="Seguir en Bandcamp ↗" data-en="Follow on Bandcamp ↗">Seguir en Bandcamp ↗</a>
+  </section>
+</main>
+
+<footer>
+  <span>© Provincia 2026</span>
+  <span>San José, Costa Rica</span>
+  <a href="#top" data-es="Arriba ↑" data-en="Top ↑">Arriba ↑</a>
+</footer>
+
+<script>
+  // Typographic wall: the script wordmark, repeated row after row.
+  const words = Array(16).fill("Provincia"); // extra rows get clipped; enough to fill tall phones
+  const wall = document.getElementById("wall");
+  words.forEach(w => {
+    const row = document.createElement("div");
+    row.className = "row";
+    const track = document.createElement("div");
+    track.className = "track";
+    // two identical halves so the -50% loop is seamless
+    track.innerHTML = Array(8).fill(`<span>${w}</span>`).join("");
+    row.appendChild(track);
+    wall.appendChild(row);
+  });
+
+  // Live clock in San José time (nod to the reference sites)
+  const clock = document.getElementById("clock");
+  const fmt = new Intl.DateTimeFormat("es-CR", { timeZone: "America/Costa_Rica", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false });
+  const tick = () => clock.textContent = fmt.format(new Date());
+  tick(); setInterval(tick, 1000);
+
+  // ES / EN toggle
+  function setLang(lang) {
+    document.documentElement.lang = lang;
+    document.querySelectorAll("[data-" + lang + "]").forEach(el => { el.textContent = el.dataset[lang]; });
+    document.querySelectorAll("[data-" + lang + "-alt]").forEach(el => { el.alt = el.getAttribute("data-" + lang + "-alt"); });
+    document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+    try { localStorage.setItem("provincia-lang", lang); } catch (e) {}
+  }
+  document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
+  let initial = "es";
+  try { initial = localStorage.getItem("provincia-lang") || (navigator.language.startsWith("es") ? "es" : "en"); } catch (e) {}
+  setLang(initial);
+</script>
+</body>
+</html>
