@@ -56,7 +56,13 @@
     pointer-events: none;
   }
   .nav > * { pointer-events: auto; }
-  .nav .mark { font-family: var(--script); font-size: 30px; line-height: 1; color: var(--accent); text-decoration: none; }
+  /* The band logo, used as a mask so it can take any colour (currentColor) */
+  .logo {
+    display: inline-block; flex: none; aspect-ratio: 1005 / 336; background-color: currentColor;
+    -webkit-mask: url("assets/logo.png") center / contain no-repeat; mask: url("assets/logo.png") center / contain no-repeat;
+  }
+  .nav .mark { display: block; line-height: 0; color: var(--accent); text-decoration: none; }
+  .nav .mark .logo { height: 34px; }
   .nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 18px; text-transform: uppercase; font-size: 12px; }
   .nav ul a { text-decoration: none; }
   .nav ul a:hover { text-decoration: underline; }
@@ -67,7 +73,7 @@
   }
   .lang button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
   .nav-right { display: flex; gap: 18px; align-items: center; background: var(--paper); padding: 4px 4px 4px 10px; border: 1px solid var(--ink); }
-  .nav .mark { background: var(--paper); padding: 0 8px 2px; }
+  .nav .mark { background: var(--paper); padding: 5px 10px; border: 1px solid var(--ink); }
 
   /* ── Hero: typographic wall ───────────────────────────────── */
   .hero {
@@ -77,10 +83,10 @@
   .wall { position: absolute; inset: -2vw 0 0 0; display: flex; flex-direction: column; }
   .row {
     display: flex; white-space: nowrap; flex: none;
-    font-family: var(--script); color: var(--accent);
-    font-size: clamp(72px, 13vw, 230px); line-height: 0.92;
+    color: var(--accent); align-items: center;
+    font-size: clamp(72px, 13vw, 230px); height: 0.8em;
   }
-  .row span { padding-right: 0.3em; }
+  .row .logo { height: 0.92em; margin-right: 0.3em; }
   .row:nth-child(even) { color: var(--tone); }
   .row:nth-child(even) .track { margin-left: -1.4em; }
   .track { display: flex; animation: slide 60s linear infinite; }
@@ -207,7 +213,7 @@
 <body>
 
 <nav class="nav" aria-label="Principal">
-  <a class="mark" href="#top">Provincia</a>
+  <a class="mark" href="#top" aria-label="Provincia"><span class="logo" aria-hidden="true"></span></a>
   <div class="nav-right">
     <ul>
       <li><a href="#escuchar" data-es="Escuchar" data-en="Listen">Escuchar</a></li>
@@ -362,19 +368,19 @@
 </footer>
 
 <script>
-  // Typographic wall: the script wordmark, repeated row after row.
-  const words = Array(16).fill("Provincia"); // extra rows get clipped; enough to fill tall phones
+  // Logo wall: the band logo, repeated row after row.
+  const rows = 18; // extra rows get clipped; enough to fill tall phones
   const wall = document.getElementById("wall");
-  words.forEach(w => {
+  for (let r = 0; r < rows; r++) {
     const row = document.createElement("div");
     row.className = "row";
     const track = document.createElement("div");
     track.className = "track";
     // two identical halves so the -50% loop is seamless
-    track.innerHTML = Array(8).fill(`<span>${w}</span>`).join("");
+    track.innerHTML = Array(8).fill(`<span class="logo"></span>`).join("");
     row.appendChild(track);
     wall.appendChild(row);
-  });
+  }
 
   // Live clock in San José time (nod to the reference sites)
   const clock = document.getElementById("clock");
