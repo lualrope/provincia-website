@@ -5,6 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Provincia</title>
 <meta name="description" content="Provincia — jazz / post-rock desde San José, Costa Rica. Nuevo EP: espantaperros.">
+<!-- Link previews (WhatsApp, Instagram, X…) -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Provincia">
+<meta property="og:description" content="Jazz / post-rock desde San José, Costa Rica. Nuevo EP: espantaperros.">
+<meta property="og:url" content="https://lualrope.github.io/provincia-website/">
+<meta property="og:image" content="https://lualrope.github.io/provincia-website/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/espantaperros.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Pinyon+Script&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -101,7 +111,7 @@
 
   /* Listen */
   .listen { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--gutter); align-items: start; }
-  .cover { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; display: block; border: 2px solid var(--ink); background: var(--tone); }
+  .cover { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; display: block; border: 2px solid var(--ink); background: var(--tone); }
   .tracks { width: 100%; border-collapse: collapse; font-size: 15px; }
   .tracks td { border-bottom: 1px solid var(--ink); padding: 10px 0; }
   .tracks td:first-child { width: 3.5em; }
@@ -130,10 +140,18 @@
   .disco th, .disco td { text-align: left; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--ink); vertical-align: top; font-weight: 400; }
   .disco th { text-transform: uppercase; font-size: 12px; border-bottom-width: 2px; }
   .disco td.title { font-family: var(--display); text-transform: lowercase; font-size: clamp(28px, 4vw, 52px); line-height: 1; }
+  .disco td.thumb { width: clamp(56px, 8vw, 96px); padding-right: 16px; }
+  .disco td.thumb img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; display: block; border: 2px solid var(--ink); }
   .disco a { text-decoration: none; }
   .disco a:hover { color: var(--accent); }
 
   /* About / press */
+  .band-photo { margin: 0 0 32px; border: 2px solid var(--ink); position: relative; }
+  .band-photo img { width: 100%; height: auto; display: block; aspect-ratio: 7 / 3; object-fit: cover; }
+  .band-photo figcaption {
+    position: absolute; left: 0; bottom: 0; background: var(--paper); border-top: 2px solid var(--ink); border-right: 2px solid var(--ink);
+    padding: 4px 10px; font-size: 12px; text-transform: uppercase;
+  }
   .about { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--gutter); }
   .about p.lead { font-size: clamp(20px, 2.4vw, 30px); line-height: 1.25; margin: 0 0 24px; font-family: var(--mono); }
   .facts { width: 100%; border-collapse: collapse; }
@@ -151,10 +169,21 @@
     font-size: clamp(80px, 17vw, 300px); line-height: 0.85; margin: 0 0 24px -0.04em;
   }
   .pronto span:nth-child(even) { color: transparent; -webkit-text-stroke: 2px var(--ink); }
-  .merch p { max-width: 520px; font-size: 16px; margin: 0; }
+  .merch p { max-width: 520px; font-size: 16px; margin: 0 0 12px; }
+  .merch-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--gutter); align-items: end; }
+  .shirt { width: 100%; height: auto; display: block; border: 2px solid var(--ink); }
+  .merch .item { font-family: var(--display); text-transform: uppercase; font-size: clamp(24px, 3vw, 40px); line-height: 1; }
+
+  /* Follow: cathedral printed through the red */
+  .follow {
+    background-color: var(--accent);
+    background-image: url("assets/fondo.jpg");
+    background-size: cover; background-position: center 30%;
+    background-blend-mode: multiply;
+  }
 
   /* Follow */
-  .follow { background: var(--accent); color: var(--paper); }
+  .follow { color: var(--paper); }
   .follow .label { border-color: var(--paper); }
   .follow h2 { font-family: var(--script); text-transform: none; font-size: clamp(72px, 13vw, 220px); line-height: 1; margin-bottom: 16px; }
   .follow p { max-width: 520px; font-size: 16px; }
@@ -165,7 +194,7 @@
 
   @media (max-width: 760px) {
     .nav ul { display: none; }
-    .listen, .about { grid-template-columns: minmax(0, 1fr); }
+    .listen, .about, .merch-grid { grid-template-columns: minmax(0, 1fr); }
     .platforms { grid-template-columns: minmax(0, 1fr); }
     .hero-card { left: var(--gutter); max-width: none; }
     .clock { display: none; }
@@ -212,7 +241,8 @@
   <section id="escuchar">
     <div class="label"><span data-es="(01) Escuchar" data-en="(01) Listen">(01) Escuchar</span><span>espantaperros — EP — 2026</span></div>
     <div class="listen">
-      <img class="cover" src="https://f4.bcbits.com/img/a2278532116_10.jpg" alt="Portada de espantaperros" data-es-alt="Portada de espantaperros" data-en-alt="espantaperros cover art" width="1200" height="1200">
+      <video class="cover" src="assets/mejor.mp4" poster="assets/espantaperros.jpg" autoplay muted loop playsinline preload="metadata"
+        aria-label="Tracklist animado de espantaperros" width="720" height="900"></video>
       <div>
         <table class="tracks">
           <tbody>
@@ -244,6 +274,7 @@
       <thead>
         <tr>
           <th data-es="Año" data-en="Year">Año</th>
+          <th aria-hidden="true"></th>
           <th data-es="Título" data-en="Title">Título</th>
           <th data-es="Formato" data-en="Format">Formato</th>
           <th class="hide-sm" data-es="Salida" data-en="Released">Salida</th>
@@ -252,14 +283,23 @@
       <tbody>
         <tr>
           <td>2026 ★</td>
+          <td class="thumb"><img src="assets/espantaperros.jpg" alt="" width="1000" height="1000" loading="lazy"></td>
           <td class="title"><a href="https://provinciaprovincia.bandcamp.com/album/espantaperros" target="_blank" rel="noopener">espantaperros ↗</a></td>
           <td>EP</td>
           <td class="hide-sm">01.12.2026</td>
         </tr>
         <tr>
           <td>2026 ☆</td>
-          <td class="title"><a href="https://provinciaprovincia.bandcamp.com/" target="_blank" rel="noopener">dreampools ↗</a></td>
-          <td>—</td>
+          <td class="thumb"><img src="assets/coma.jpg" alt="" width="1000" height="1000" loading="lazy"></td>
+          <td class="title"><a href="https://provinciaprovincia.bandcamp.com/track/coma" target="_blank" rel="noopener">coma ↗</a></td>
+          <td data-es="Sencillo" data-en="Single">Sencillo</td>
+          <td class="hide-sm">31.10.2026</td>
+        </tr>
+        <tr>
+          <td>2026 ☆</td>
+          <td class="thumb"><img src="assets/dreampools.jpg" alt="" width="700" height="700" loading="lazy"></td>
+          <td class="title"><a href="https://provinciaprovincia.bandcamp.com/track/dreampools" target="_blank" rel="noopener">dreampools ↗</a></td>
+          <td data-es="Sencillo" data-en="Single">Sencillo</td>
           <td class="hide-sm" data-es="Feb 2026" data-en="Feb 2026">Feb 2026</td>
         </tr>
       </tbody>
@@ -269,6 +309,11 @@
   <section id="prensa">
     <div class="label"><span data-es="(03) Sobre / Prensa" data-en="(03) About / Press">(03) Sobre / Prensa</span><span>San José, Costa Rica</span></div>
     <h2 data-es="Jazz, post-rock" data-en="Jazz, post-rock">Jazz, post-rock</h2>
+    <figure class="band-photo">
+      <img src="assets/provincia-en-vivo.jpg" width="1400" height="600" loading="lazy"
+        alt="Provincia en vivo: guitarra, saxofón y batería" data-es-alt="Provincia en vivo: guitarra, saxofón y batería" data-en-alt="Provincia live: guitar, saxophone and drums">
+      <figcaption data-es="Provincia en vivo" data-en="Provincia live">Provincia en vivo</figcaption>
+    </figure>
     <div class="about">
       <div>
         <p class="lead"
@@ -286,8 +331,9 @@
           <tr><td data-es="Booking" data-en="Booking">Booking</td><td><a href="mailto:booking@example.com">booking@example.com</a></td></tr>
         </table>
         <div class="press-links">
-          <!-- TODO: link to press photos / logo zip once available -->
-          <a href="#" data-es="Fotos de prensa (pronto) ↓" data-en="Press photos (soon) ↓">Fotos de prensa (pronto) ↓</a>
+          <a href="assets/provincia-en-vivo-prensa.jpg" download="Provincia-en-vivo.jpg" data-es="Foto de prensa (JPG, 2660 px) ↓" data-en="Press photo (JPG, 2660 px) ↓">Foto de prensa (JPG, 2660 px) ↓</a>
+          <a href="assets/espantaperros.jpg" download="Provincia-espantaperros-portada.jpg" data-es="Portada espantaperros ↓" data-en="espantaperros cover ↓">Portada espantaperros ↓</a>
+          <!-- TODO: logo files (PNG transparent / SVG) once the band confirms -->
           <a href="#" data-es="Logos (pronto) ↓" data-en="Logos (soon) ↓">Logos (pronto) ↓</a>
           <a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram <span>↗</span></a>
         </div>
@@ -299,8 +345,15 @@
     <div class="label"><span data-es="(04) Tienda" data-en="(04) Merch">(04) Tienda</span><span data-es="Camisetas · vinilo · más" data-en="Shirts · vinyl · more">Camisetas · vinilo · más</span></div>
     <div class="pronto" aria-hidden="true"><span>Pronto</span><span>Soon</span><span>Pronto</span><span>Soon</span></div>
     <p class="sr-only" data-es="Tienda: pronto." data-en="Merch: coming soon.">Tienda: pronto.</p>
-    <p data-es="Estamos preparando la mercancía. Seguinos en Bandcamp y te avisamos cuando salga."
-       data-en="Merch is on the way. Follow us on Bandcamp and we'll let you know when it drops.">Estamos preparando la mercancía. Seguinos en Bandcamp y te avisamos cuando salga.</p>
+    <div class="merch-grid">
+      <img class="shirt" src="assets/camiseta.jpg" width="900" height="717" loading="lazy"
+        alt="Camiseta blanca de Provincia con la figura y el logo en rojo" data-es-alt="Camiseta blanca de Provincia con la figura y el logo en rojo" data-en-alt="White Provincia T-shirt with the figure and logo in red">
+      <div>
+        <p class="item" data-es="Camiseta Provincia — blanca, estampado rojo" data-en="Provincia T-shirt — white, red print">Camiseta Provincia — blanca, estampado rojo</p>
+        <p data-es="Estamos preparando la mercancía. Seguinos en Bandcamp y te avisamos cuando salga."
+           data-en="Merch is on the way. Follow us on Bandcamp and we'll let you know when it drops.">Estamos preparando la mercancía. Seguinos en Bandcamp y te avisamos cuando salga.</p>
+      </div>
+    </div>
   </section>
 
   <section id="seguir" class="follow">
@@ -338,6 +391,12 @@
   const fmt = new Intl.DateTimeFormat("es-CR", { timeZone: "America/Costa_Rica", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false });
   const tick = () => clock.textContent = fmt.format(new Date());
   tick(); setInterval(tick, 1000);
+
+  // Respect reduced motion: keep the tracklist video on its poster frame
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const v = document.querySelector("video.cover");
+    v.removeAttribute("autoplay"); v.pause();
+  }
 
   // ES / EN toggle
   function setLang(lang) {
