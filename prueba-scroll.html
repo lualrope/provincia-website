@@ -11,9 +11,10 @@
   * { box-sizing: border-box; margin: 0; }
   body { background: var(--paper); color: var(--ink); font-family: "Space Mono", monospace; }
 
-  /* The stage is taller than the screen; the hero sticks while you scroll through it */
-  .stage { height: 260vh; position: relative; }
-  .sticky { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+  /* The hero is one screen tall and scrolls away normally; the effect plays while it leaves.
+     The inner layer drifts down a little (parallax) so the effect stays in view a bit longer. */
+  .stage { height: 100vh; height: 100svh; position: relative; overflow: hidden; }
+  .sticky { position: absolute; inset: 0; will-change: transform; }
   .wall, .girl-wrap { position: absolute; inset: 0; will-change: transform; }
   .girl-wrap { display: flex; justify-content: center; align-items: flex-end; pointer-events: none; }
   .girl-wrap img { height: 104%; margin-bottom: -2%; will-change: transform; }
@@ -51,7 +52,7 @@
 <section class="after">
   <div class="label"><span>(01) Escuchar</span><span>Prueba</span></div>
   <h2>Aquí sigue el sitio</h2>
-  <p>Subí y bajá para ver cómo el movimiento sigue al scroll. Cambiá el muro, la chica y el efecto abajo.</p>
+  <p>El efecto pasa mientras la portada sale de la pantalla, sin scroll extra. Cambiá el muro, la chica y el efecto abajo.</p>
 </section>
 
 <form class="controls" id="controls">
@@ -156,10 +157,11 @@ function build() {
   update();
 }
 
-const ease = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+const ease = t => 1 - (1 - t) * (1 - t); // ease-out: moves right away as you start scrolling
 function update() {
-  const r = stage.getBoundingClientRect(), travel = stage.offsetHeight - innerHeight;
-  const p = ease(Math.min(1, Math.max(0, -r.top / travel)));
+  const r = stage.getBoundingClientRect(), travel = stage.offsetHeight;
+  const raw = Math.min(1, Math.max(0, -r.top / travel)), p = ease(raw);
+  stage.firstElementChild.style.transform = `translateY(${raw * travel * 0.45}px)`;
   const fx = form.fx.value, vw = innerWidth;
   document.getElementById("hint").style.opacity = String(1 - Math.min(1, p * 4));
   wall.style.transform = ""; girl.style.transform = ""; wall.style.opacity = "";
