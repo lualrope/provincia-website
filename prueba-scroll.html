@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Provincia — prueba de scroll</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Mono&display=swap" rel="stylesheet">
+<style>
+  :root { --paper: #efe6d2; --accent: #c8302a; --ink: #141414; --tone: #8fa3c0; }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: var(--paper); color: var(--ink); font-family: "Space Mono", monospace; }
+
+  /* The stage is taller than the screen; the hero sticks while you scroll through it */
+  .stage { height: 260vh; position: relative; }
+  .sticky { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+  .wall, .girl-wrap { position: absolute; inset: 0; will-change: transform; }
+  .girl-wrap { display: flex; justify-content: center; align-items: flex-end; pointer-events: none; }
+  .girl-wrap img { height: 104%; margin-bottom: -2%; will-change: transform; }
+  .wall { z-index: 1; }
+  .logo {
+    position: absolute; aspect-ratio: 1880 / 616; background-color: var(--accent); will-change: transform;
+    -webkit-mask: url("assets/logo.png") center / contain no-repeat; mask: url("assets/logo.png") center / contain no-repeat;
+  }
+  .halo { position: absolute; inset: 0; filter: drop-shadow(0 -3px 0 var(--paper)) drop-shadow(0 3px 0 var(--paper)); }
+  .hint { position: absolute; z-index: 2; left: 50%; bottom: 84px; transform: translateX(-50%); background: var(--ink); color: var(--paper);
+          font-size: 12px; text-transform: uppercase; padding: 6px 12px; letter-spacing: .04em; }
+
+  .after { border-top: 2px solid var(--ink); padding: 64px 24px 160px; }
+  .after .label { display: flex; justify-content: space-between; border-bottom: 1px solid var(--ink); padding-bottom: 10px; font-size: 13px; text-transform: uppercase; }
+  .after h2 { font-family: Anton, sans-serif; font-size: clamp(48px, 9vw, 140px); text-transform: uppercase; line-height: .95; margin: 32px 0 16px; }
+  .after p { max-width: 560px; }
+
+  /* Controls (only for this test) */
+  .controls { position: fixed; z-index: 10; left: 12px; right: 12px; bottom: 12px; display: flex; flex-wrap: wrap; gap: 8px;
+              background: var(--paper); border: 1px solid var(--ink); padding: 8px; font-size: 12px; }
+  .controls label { display: flex; flex-direction: column; gap: 2px; flex: 1 1 120px; text-transform: uppercase; }
+  .controls select { font: inherit; font-size: 14px; padding: 4px; border: 1px solid var(--ink); background: #fff; color: var(--ink); }
+</style>
+</head>
+<body>
+
+<div class="stage" id="stage">
+  <div class="sticky">
+    <div class="girl-wrap" id="girlWrap"><img id="girl" alt=""></div>
+    <div class="wall" id="wall"></div>
+    <div class="hint" id="hint">Bajá ↓ · subí ↑</div>
+  </div>
+</div>
+
+<section class="after">
+  <div class="label"><span>(01) Escuchar</span><span>Prueba</span></div>
+  <h2>Aquí sigue el sitio</h2>
+  <p>Subí y bajá para ver cómo el movimiento sigue al scroll. Cambiá el muro, la chica y el efecto abajo.</p>
+</section>
+
+<form class="controls" id="controls">
+  <label>Efecto
+    <select name="fx">
+      <option value="zoom">1 · Acercar</option>
+      <option value="split">2 · Separar filas</option>
+      <option value="burst">3 · Explotar</option>
+      <option value="girl">4 · Chica al frente</option>
+    </select>
+  </label>
+  <label>Muro
+    <select name="wall">
+      <option value="A">A · Columna</option><option value="B" selected>B · Ladrillo</option><option value="C">C · Pila</option>
+      <option value="D">D · Crescendo</option><option value="E">E · Mosaico</option><option value="F">F · Gigante</option>
+      <option value="G">G · Diagonal</option><option value="H">H · Espejo</option><option value="I">I · Abanico</option>
+      <option value="J">J · Columnas</option>
+    </select>
+  </label>
+  <label>Chica
+    <select name="girl">
+      <option value="color">A color</option><option value="rojo">En rojo</option><option value="no">Sin chica</option>
+    </select>
+  </label>
+</form>
+
+<script>
+const R = 616 / 1880; // logo height / width
+function logo(parent, x, y, w) {
+  const s = document.createElement("span");
+  s.className = "logo";
+  s.style.cssText = `left:${x}px;top:${y}px;width:${w}px`;
+  parent.appendChild(s);
+  return s;
+}
+function box(f, w, h, x, y, rot) {
+  const b = document.createElement("div");
+  b.style.cssText = `position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${h}px;transform:rotate(${rot}deg)`;
+  f.appendChild(b); return b;
+}
+function brick(f, W, H, w) {
+  const step = w * R * 0.8, gap = w * 0.06; let r = 0;
+  for (let y = -step * 0.4; y < H; y += step, r++) for (let x = (r % 2 ? -(w + gap) / 2 : 0) - gap; x < W; x += w + gap) logo(f, x, y, w);
+}
+const layouts = {
+  A(f, W, H) { const w = W * 0.94, step = w * R * 0.82; for (let y = -step * 0.3; y < H; y += step) logo(f, (W - w) / 2, y, w); },
+  B(f, W, H) { brick(f, W, H, W > 600 ? W * 0.36 : W * 0.62); },
+  C(f, W, H) {
+    const halo = document.createElement("div"); halo.className = "halo"; f.appendChild(halo);
+    const w = W * 1.15, step = w * R * 0.38; for (let y = -w * R * 0.5; y < H; y += step) logo(halo, (W - w) / 2, y, w);
+  },
+  D(f, W, H) {
+    let w = W * 0.12, y = -w * R * 0.2;
+    while (y < H) { const gap = w * 0.05; for (let x = -w * 0.3; x < W; x += w + gap) logo(f, x, y, w); y += w * R * 0.85; w *= 1.32; }
+  },
+  E(f, W, H) {
+    const w = W > 600 ? W * 0.2 : W * 0.4, sx = w * 1.04, sy = w * R * 0.92;
+    for (let y = 0; y < H; y += sy) for (let x = (W % sx) / 2 - sx / 2 + 2; x < W; x += sx) logo(f, x, y, w);
+  },
+  F(f, W, H) {
+    const w = W > 600 ? W * 1.5 : W * 3.2, step = w * R * 0.72, offs = [-0.08, -0.42, -0.2, -0.55, -0.3];
+    let i = 0; for (let y = -step * 0.25; y < H; y += step, i++) logo(f, w * offs[i % offs.length], y, w);
+  },
+  G(f, W, H) { const D = Math.hypot(W, H); brick(box(f, D, D, (W - D) / 2, (H - D) / 2, -14), D, D, W > 600 ? W * 0.32 : W * 0.6); },
+  H(f, W, H) {
+    const w = W > 600 ? W * 0.36 : W * 0.62, step = w * R * 0.82, gap = w * 0.06; let r = 0;
+    for (let y = -step * 0.3; y < H; y += step, r++) for (let x = -gap; x < W; x += w + gap) {
+      const s = logo(f, x, y, w); if (r % 2) s.dataset.base = "rotate(180deg)";
+    }
+  },
+  I(f, W, H) {
+    const w = W > 600 ? W * 0.5 : W * 0.85, sx = w * 0.62, sy = w * R * 0.82; let r = 0;
+    for (let y = -sy * 0.3; y < H; y += sy, r++) for (let x = -w * 0.5 - (r % 2) * sx / 2; x < W; x += sx) {
+      const h = document.createElement("div"); h.style.cssText = "position:absolute;inset:0;filter:drop-shadow(-4px 0 0 var(--paper))";
+      f.appendChild(h); logo(h, x, y, w);
+    }
+  },
+  J(f, W, H) { brick(box(f, H, W, (W - H) / 2, (H - W) / 2, 90), H, W, W > 600 ? W * 0.36 : W * 0.85); },
+};
+
+const stage = document.getElementById("stage"), wall = document.getElementById("wall");
+const girl = document.getElementById("girl"), girlWrap = document.getElementById("girlWrap");
+const form = document.getElementById("controls");
+let logos = [];
+
+function build() {
+  const sticky = wall.parentElement, W = sticky.clientWidth, H = sticky.clientHeight;
+  wall.innerHTML = "";
+  layouts[form.wall.value](wall, W, H);
+  // remember each logo's centre (relative to its own container) and row, for the effects
+  const rows = new Map();
+  logos = [...wall.querySelectorAll(".logo")].map(el => {
+    const box = el.offsetParent === wall || !el.offsetParent ? wall : el.offsetParent;
+    const cw = box.clientWidth || W, ch = box.clientHeight || H;
+    const x = el.offsetLeft + el.offsetWidth / 2 - cw / 2, y = el.offsetTop + el.offsetHeight / 2 - ch / 2;
+    const key = el.style.top; if (!rows.has(key)) rows.set(key, rows.size);
+    return { el, x, y, row: rows.get(key), base: el.dataset.base || "" };
+  });
+  const g = form.girl.value;
+  girlWrap.style.display = g === "no" ? "none" : "flex";
+  if (g !== "no") girl.src = g === "rojo" ? "assets/chica-roja.png" : "assets/chica.png";
+  update();
+}
+
+const ease = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+function update() {
+  const r = stage.getBoundingClientRect(), travel = stage.offsetHeight - innerHeight;
+  const p = ease(Math.min(1, Math.max(0, -r.top / travel)));
+  const fx = form.fx.value, vw = innerWidth;
+  document.getElementById("hint").style.opacity = String(1 - Math.min(1, p * 4));
+  wall.style.transform = ""; girl.style.transform = ""; wall.style.opacity = "";
+  logos.forEach(l => l.el.style.transform = l.base);
+
+  if (fx === "zoom") {            // everything grows from the centre; the girl a bit slower, so she feels further back
+    wall.style.transform = `scale(${1 + p * 1.6})`;
+    girl.style.transform = `scale(${1 + p * 0.5})`;
+    girl.style.transformOrigin = "50% 40%";
+  } else if (fx === "split") {    // rows slide apart, alternating left and right
+    logos.forEach(l => l.el.style.transform = `translateX(${(l.row % 2 ? 1 : -1) * p * vw * 0.9}px) ${l.base}`);
+    girl.style.transform = `scale(${1 + p * 0.35})`;
+    girl.style.transformOrigin = "50% 100%";
+  } else if (fx === "burst") {    // each logo flies outward from the centre and grows
+    logos.forEach(l => l.el.style.transform = `translate(${l.x * p * 1.4}px, ${l.y * p * 1.4}px) scale(${1 + p * 1.2}) ${l.base}`);
+    girl.style.transform = `scale(${1 + p * 0.7})`;
+    girl.style.transformOrigin = "50% 30%";
+  } else if (fx === "girl") {     // the wall shrinks back and fades a little while the girl comes towards you
+    wall.style.transform = `scale(${1 - p * 0.15})`;
+    wall.style.opacity = String(1 - p * 0.55);
+    girl.style.transform = `scale(${1 + p * 1.3})`;
+    girl.style.transformOrigin = "50% 22%";
+  }
+}
+
+let ticking = false;
+addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { update(); ticking = false; }); } }, { passive: true });
+let lastW = innerWidth;
+addEventListener("resize", () => { if (innerWidth !== lastW) { lastW = innerWidth; build(); } else update(); });
+form.addEventListener("change", e => { if (e.target.name === "fx") update(); else build(); });
+build();
+</script>
+</body>
+</html>
