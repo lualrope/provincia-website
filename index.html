@@ -146,13 +146,11 @@
   .disco a:hover { color: var(--accent); }
 
   /* About / press */
-  .band-photo { margin: 0 0 32px; border: 2px solid var(--ink); position: relative; }
-  .band-photo img { width: 100%; height: auto; display: block; aspect-ratio: 7 / 3; object-fit: cover; }
-  .band-photo figcaption {
-    position: absolute; left: 0; bottom: 0; background: var(--paper); border-top: 2px solid var(--ink); border-right: 2px solid var(--ink);
-    padding: 4px 10px; font-size: 12px; text-transform: uppercase;
-  }
-  .about { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--gutter); }
+  .band-photo { margin: 0; border: 2px solid var(--ink); position: relative; align-self: start; }
+  .band-photo img { width: 100%; height: auto; display: block; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 85%; }
+  .about { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--gutter); }
+  .facts { margin-top: 24px; }
+  .facts a { overflow-wrap: anywhere; }
   .about p.lead { font-size: clamp(20px, 2.4vw, 30px); line-height: 1.25; margin: 0 0 24px; font-family: var(--mono); }
   .facts { width: 100%; border-collapse: collapse; }
   .facts td { padding: 8px 0; border-bottom: 1px solid var(--ink); vertical-align: top; }
@@ -309,29 +307,25 @@
   <section id="prensa">
     <div class="label"><span data-es="(03) Sobre / Prensa" data-en="(03) About / Press">(03) Sobre / Prensa</span><span>San José, Costa Rica</span></div>
     <h2 data-es="Jazz, post-rock" data-en="Jazz, post-rock">Jazz, post-rock</h2>
-    <figure class="band-photo">
-      <img src="assets/provincia-en-vivo.jpg" width="1400" height="600" loading="lazy"
-        alt="Provincia en vivo: guitarra, saxofón y batería" data-es-alt="Provincia en vivo: guitarra, saxofón y batería" data-en-alt="Provincia live: guitar, saxophone and drums">
-      <figcaption data-es="Provincia en vivo" data-en="Provincia live">Provincia en vivo</figcaption>
-    </figure>
     <div class="about">
+      <figure class="band-photo">
+        <img src="assets/provincia-en-vivo.jpg" width="999" height="1500" loading="lazy"
+          alt="Provincia en vivo: dos guitarristas y el saxofón en el escenario" data-es-alt="Provincia en vivo: dos guitarristas y el saxofón en el escenario" data-en-alt="Provincia live: two guitarists and the saxophone on stage">
+      </figure>
       <div>
         <p class="lead"
           data-es="Provincia es una banda de jazz y post-rock de San José, Costa Rica. Guitarras saturadas, patrones de batería poco comunes y bajo VI se cruzan con el saxofón y el lenguaje del jazz."
           data-en="Provincia is a jazz / post-rock band from San José, Costa Rica. Overdriven guitars, unusual drum patterns and bass VI collide with saxophone and the language of jazz.">Provincia es una banda de jazz y post-rock de San José, Costa Rica. Guitarras saturadas, patrones de batería poco comunes y bajo VI se cruzan con el saxofón y el lenguaje del jazz.</p>
         <p data-es="Para fans de Black Country, New Road, black midi, Candelabro y Hesse Kassel."
            data-en="For fans of Black Country, New Road, black midi, Candelabro and Hesse Kassel.">Para fans de Black Country, New Road, black midi, Candelabro y Hesse Kassel.</p>
-      </div>
-      <div>
         <table class="facts">
           <tr><td data-es="Base" data-en="Based in">Base</td><td>San José, CR</td></tr>
           <tr><td data-es="Género" data-en="Genre">Género</td><td>jazz · post-rock · art rock</td></tr>
           <tr><td data-es="Último" data-en="Latest">Último</td><td>espantaperros (EP, 2026)</td></tr>
-          <!-- TODO: real booking email -->
-          <tr><td data-es="Booking" data-en="Booking">Booking</td><td><a href="mailto:booking@example.com">booking@example.com</a></td></tr>
+          <tr><td data-es="Booking" data-en="Booking">Booking</td><td><a href="mailto:provinciapuntoprovincia@gmail.com">provinciapuntoprovincia@gmail.com</a></td></tr>
         </table>
         <div class="press-links">
-          <a href="assets/provincia-en-vivo-prensa.jpg" download="Provincia-en-vivo.jpg" data-es="Foto de prensa (JPG, 2660 px) ↓" data-en="Press photo (JPG, 2660 px) ↓">Foto de prensa (JPG, 2660 px) ↓</a>
+          <a href="assets/provincia-en-vivo-prensa.jpg" download="Provincia-en-vivo.jpg" data-es="Foto de prensa (JPG) ↓" data-en="Press photo (JPG) ↓">Foto de prensa (JPG) ↓</a>
           <a href="assets/espantaperros.jpg" download="Provincia-espantaperros-portada.jpg" data-es="Portada espantaperros ↓" data-en="espantaperros cover ↓">Portada espantaperros ↓</a>
           <!-- TODO: logo files (PNG transparent / SVG) once the band confirms -->
           <a href="#" data-es="Logos (pronto) ↓" data-en="Logos (soon) ↓">Logos (pronto) ↓</a>
