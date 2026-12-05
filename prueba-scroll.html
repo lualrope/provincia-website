@@ -4,28 +4,25 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Provincia — prueba de scroll</title>
+<title>Provincia — prueba de movimiento</title>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Mono&display=swap" rel="stylesheet">
 <style>
   :root { --paper: #efe6d2; --accent: #c8302a; --ink: #141414; --tone: #8fa3c0; }
   * { box-sizing: border-box; margin: 0; }
   body { background: var(--paper); color: var(--ink); font-family: "Space Mono", monospace; }
 
-  /* The hero is one screen tall and scrolls away normally; the effect plays while it leaves.
-     The inner layer drifts down a little (parallax) so the effect stays in view a bit longer. */
+  /* One screen tall; the logos move on their own, whatever the scroll does */
   .stage { height: 100vh; height: 100svh; position: relative; overflow: hidden; }
-  .sticky { position: absolute; inset: 0; will-change: transform; }
-  .wall, .girl-wrap { position: absolute; inset: 0; will-change: transform; }
+  .wall, .girl-wrap { position: absolute; inset: 0; }
   .girl-wrap { display: flex; justify-content: center; align-items: flex-end; pointer-events: none; }
-  .girl-wrap img { height: 104%; margin-bottom: -2%; will-change: transform; }
+  .girl-wrap img { height: 104%; margin-bottom: -2%; }
   .wall { z-index: 1; }
   .logo {
-    position: absolute; aspect-ratio: 7320 / 2377; background-color: var(--accent); will-change: transform;
+    position: absolute; aspect-ratio: 7320 / 2377; background-color: var(--accent); will-change: transform, opacity;
     -webkit-mask: url("assets/logo.svg") center / contain no-repeat; mask: url("assets/logo.svg") center / contain no-repeat;
   }
   .halo { position: absolute; inset: 0; filter: drop-shadow(0 -3px 0 var(--paper)) drop-shadow(0 3px 0 var(--paper)); }
-  .hint { position: absolute; z-index: 2; left: 50%; bottom: 84px; transform: translateX(-50%); background: var(--ink); color: var(--paper);
-          font-size: 12px; text-transform: uppercase; padding: 6px 12px; letter-spacing: .04em; }
+  .w1 { position: absolute; inset: 0; filter: drop-shadow(-4px 0 0 var(--paper)); }
 
   .after { border-top: 2px solid var(--ink); padding: 64px 24px 160px; }
   .after .label { display: flex; justify-content: space-between; border-bottom: 1px solid var(--ink); padding-bottom: 10px; font-size: 13px; text-transform: uppercase; }
@@ -42,26 +39,26 @@
 <body>
 
 <div class="stage" id="stage">
-  <div class="sticky">
-    <div class="girl-wrap" id="girlWrap"><img id="girl" alt=""></div>
-    <div class="wall" id="wall"></div>
-    <div class="hint" id="hint">Bajá ↓ · subí ↑</div>
-  </div>
+  <div class="girl-wrap" id="girlWrap"><img id="girl" alt=""></div>
+  <div class="wall" id="wall"></div>
 </div>
 
 <section class="after">
   <div class="label"><span>(01) Escuchar</span><span>Prueba</span></div>
   <h2>Aquí sigue el sitio</h2>
-  <p>El efecto pasa mientras la portada sale de la pantalla, sin scroll extra. Cambiá el muro, la chica y el efecto abajo.</p>
+  <p>Los logos se mueven solos, sin importar el scroll. Cambiá el movimiento, el muro y la chica abajo.</p>
 </section>
 
 <form class="controls" id="controls">
-  <label>Efecto
+  <label>Movimiento
     <select name="fx">
-      <option value="zoom">1 · Acercar</option>
-      <option value="split">2 · Separar filas</option>
-      <option value="burst">3 · Explotar</option>
-      <option value="girl">4 · Chica al frente</option>
+      <option value="slide">1 · Filas en sentidos opuestos</option>
+      <option value="drift">2 · Todo hacia un lado</option>
+      <option value="wave">3 · Ola</option>
+      <option value="pulse">4 · Latido</option>
+      <option value="sway">5 · Vaivén</option>
+      <option value="flicker">6 · Parpadeo</option>
+      <option value="still">7 · Quieto</option>
     </select>
   </label>
   <label>Muro
@@ -126,8 +123,7 @@ const layouts = {
   I(f, W, H) {
     const w = W > 600 ? W * 0.5 : W * 0.85, sx = w * 0.62, sy = w * R * 0.82; let r = 0;
     for (let y = -sy * 0.3; y < H; y += sy, r++) for (let x = -w * 0.5 - (r % 2) * sx / 2; x < W; x += sx) {
-      const h = document.createElement("div"); h.style.cssText = "position:absolute;inset:0;filter:drop-shadow(-4px 0 0 var(--paper))";
-      f.appendChild(h); logo(h, x, y, w);
+      const h = document.createElement("div"); h.className = "w1"; f.appendChild(h); logo(h, x, y, w);
     }
   },
   J(f, W, H) { brick(box(f, H, W, (W - H) / 2, (H - W) / 2, 90), H, W, W > 600 ? W * 0.36 : W * 0.85); },
@@ -136,63 +132,96 @@ const layouts = {
 const stage = document.getElementById("stage"), wall = document.getElementById("wall");
 const girl = document.getElementById("girl"), girlWrap = document.getElementById("girlWrap");
 const form = document.getElementById("controls");
-let logos = [];
+let logos = [], rows = [];
+
+// the container a logo is laid out in (Abanico wraps each logo in its own .w1 layer)
+const home = el => el.parentElement.classList.contains("w1") ? el.parentElement.parentElement : el.parentElement;
 
 function build() {
-  const sticky = wall.parentElement, W = sticky.clientWidth, H = sticky.clientHeight;
+  const W = stage.clientWidth, H = stage.clientHeight;
   wall.innerHTML = "";
   layouts[form.wall.value](wall, W, H);
-  // remember each logo's centre (relative to its own container) and row, for the effects
-  const rows = new Map();
-  logos = [...wall.querySelectorAll(".logo")].map(el => {
-    const box = el.offsetParent === wall || !el.offsetParent ? wall : el.offsetParent;
-    const cw = box.clientWidth || W, ch = box.clientHeight || H;
-    const x = el.offsetLeft + el.offsetWidth / 2 - cw / 2, y = el.offsetTop + el.offsetHeight / 2 - ch / 2;
-    const key = el.style.top; if (!rows.has(key)) rows.set(key, rows.size);
-    return { el, x, y, row: rows.get(key), base: el.dataset.base || "" };
-  });
+  if (form.fx.value === "slide" || form.fx.value === "drift") padRows();
+  collect();
   const g = form.girl.value;
   girlWrap.style.display = g === "no" ? "none" : "flex";
   if (g !== "no") girl.src = g === "rojo" ? "assets/chica-roja.png" : "assets/chica.png";
-  update();
 }
 
-const ease = t => 1 - (1 - t) * (1 - t); // ease-out: moves right away as you start scrolling
-function update() {
-  const r = stage.getBoundingClientRect(), travel = stage.offsetHeight;
-  const raw = Math.min(1, Math.max(0, -r.top / travel)), p = ease(raw);
-  stage.firstElementChild.style.transform = `translateY(${raw * travel * 0.45}px)`;
-  const fx = form.fx.value, vw = innerWidth;
-  document.getElementById("hint").style.opacity = String(1 - Math.min(1, p * 4));
-  wall.style.transform = ""; girl.style.transform = ""; wall.style.opacity = "";
-  logos.forEach(l => l.el.style.transform = l.base);
+// Sliding needs each row to run one step past both edges so the loop has no gaps.
+function padRows() {
+  const groups = new Map();
+  wall.querySelectorAll(".logo").forEach(el => {
+    const c = home(el), key = c === wall ? "w" : c;
+    if (!groups.has(key)) groups.set(key, new Map());
+    const g = groups.get(key), t = el.style.top;
+    if (!g.has(t)) g.set(t, []);
+    g.get(t).push(el);
+  });
+  groups.forEach((byTop, key) => byTop.forEach(list => {
+    const c = home(list[0]), cw = c.clientWidth;
+    const xs = list.map(e => parseFloat(e.style.left)).sort((a, b) => a - b), w = list[0].offsetWidth;
+    const step = xs.length > 1 ? xs[1] - xs[0] : w * 1.06;
+    const make = x => {
+      const src = list[0], unit = src.parentElement.classList.contains("w1") ? src.parentElement : src;
+      const copy = unit.cloneNode(true); (copy.classList.contains("logo") ? copy : copy.firstChild).style.left = x + "px";
+      unit.parentElement.appendChild(copy);
+    };
+    for (let x = xs[xs.length - 1] + step; x < cw + step; x += step) make(x);
+    for (let x = xs[0] - step; x > -2 * step; x -= step) make(x);
+  }));
+}
 
-  if (fx === "zoom") {            // everything grows from the centre; the girl a bit slower, so she feels further back
-    wall.style.transform = `scale(${1 + p * 1.6})`;
-    girl.style.transform = `scale(${1 + p * 0.5})`;
-    girl.style.transformOrigin = "50% 40%";
-  } else if (fx === "split") {    // rows slide apart, alternating left and right
-    logos.forEach(l => l.el.style.transform = `translateX(${(l.row % 2 ? 1 : -1) * p * vw * 0.9}px) ${l.base}`);
-    girl.style.transform = `scale(${1 + p * 0.35})`;
-    girl.style.transformOrigin = "50% 100%";
-  } else if (fx === "burst") {    // each logo flies outward from the centre and grows
-    logos.forEach(l => l.el.style.transform = `translate(${l.x * p * 1.4}px, ${l.y * p * 1.4}px) scale(${1 + p * 1.2}) ${l.base}`);
-    girl.style.transform = `scale(${1 + p * 0.7})`;
-    girl.style.transformOrigin = "50% 30%";
-  } else if (fx === "girl") {     // the wall shrinks back and fades a little while the girl comes towards you
-    wall.style.transform = `scale(${1 - p * 0.15})`;
-    wall.style.opacity = String(1 - p * 0.55);
-    girl.style.transform = `scale(${1 + p * 1.3})`;
-    girl.style.transformOrigin = "50% 22%";
+function collect() {
+  const W = stage.clientWidth, H = stage.clientHeight, rowIndex = new Map();
+  logos = [...wall.querySelectorAll(".logo")].map(el => {
+    const c = home(el), cw = c.clientWidth || W, ch = c.clientHeight || H;
+    const x = el.offsetLeft + el.offsetWidth / 2 - cw / 2, y = el.offsetTop + el.offsetHeight / 2 - ch / 2;
+    const k2 = (c === wall ? "w" : "") + el.style.top;
+    if (!rowIndex.has(k2)) rowIndex.set(k2, rowIndex.size);
+    const row = rowIndex.get(k2);
+    return { el, x, y, row, w: el.offsetWidth, h: el.offsetHeight, base: el.dataset.base || "",
+             phase: Math.random() * 6.28, on: true, next: 0 };
+  });
+  const steps = new Map();
+  logos.forEach(l => { const k = l.row; (steps.get(k) || steps.set(k, []).get(k)).push(parseFloat(l.el.style.left)); });
+  logos.forEach(l => {
+    const xs = [...new Set(steps.get(l.row))].sort((a, b) => a - b);
+    l.step = xs.length > 1 ? xs[1] - xs[0] : 0;
+  });
+}
+
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+function frame(now) {
+  const t = now / 1000, fx = reduce ? "still" : form.fx.value;
+  for (const l of logos) {
+    let tr = "", op = "";
+    if (fx === "slide" || fx === "drift") {
+      // slide: rows alternate direction (like the current site); drift: the whole wall moves together
+      const speed = fx === "drift" ? -30 : (l.row % 2 ? 1 : -1) * (l.row % 3 === 0 ? 28 : 36);
+      if (l.step) tr = `translateX(${((t * speed) % l.step + l.step) % l.step - l.step / 2}px)`;
+    } else if (fx === "wave") {    // a wave travels across the wall, left to right
+      tr = `translateY(${Math.sin(t * 1.6 - l.x * 0.008) * l.h * 0.12}px)`;
+    } else if (fx === "pulse") {   // logos swell and shrink in a ripple from the centre
+      const d = Math.hypot(l.x, l.y);
+      tr = `scale(${1 + Math.sin(t * 2.2 - d * 0.012) * 0.06})`;
+    } else if (fx === "sway") {    // each row rocks gently, out of step with the next
+      tr = `rotate(${Math.sin(t * 1.3 + l.row * 0.9) * 3.5}deg)`;
+    } else if (fx === "flicker") { // logos switch off and on at random, like old signage
+      if (now > l.next) { l.on = l.on ? Math.random() > 0.35 : Math.random() > 0.15; l.next = now + 120 + Math.random() * (l.on ? 2600 : 500); }
+      op = l.on ? "" : "0.1";
+    }
+    l.el.style.transform = `${tr} ${l.base}`;
+    l.el.style.opacity = op;
   }
+  requestAnimationFrame(frame);
 }
 
-let ticking = false;
-addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { update(); ticking = false; }); } }, { passive: true });
 let lastW = innerWidth;
-addEventListener("resize", () => { if (innerWidth !== lastW) { lastW = innerWidth; build(); } else update(); });
-form.addEventListener("change", e => { if (e.target.name === "fx") update(); else build(); });
+addEventListener("resize", () => { if (innerWidth !== lastW) { lastW = innerWidth; build(); } });
+form.addEventListener("change", build);
 build();
+requestAnimationFrame(frame);
 </script>
 </body>
 </html>
