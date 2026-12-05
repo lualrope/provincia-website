@@ -71,7 +71,7 @@
   </label>
   <label>Chica
     <select name="girl">
-      <option value="color">A color</option><option value="rojo">En rojo</option><option value="no">Sin chica</option>
+      <option value="color">A color</option><option value="rojo">En rojo</option><option value="bn">Blanco y negro</option><option value="no">Sin chica</option>
     </select>
   </label>
 </form>
@@ -145,7 +145,7 @@ function build() {
   collect();
   const g = form.girl.value;
   girlWrap.style.display = g === "no" ? "none" : "flex";
-  if (g !== "no") girl.src = g === "rojo" ? "assets/chica-roja.png" : "assets/chica.png";
+  if (g !== "no") girl.src = { color: "assets/chica.png", rojo: "assets/chica-roja.png", bn: "assets/chica-bn.png" }[g];
 }
 
 // Sliding needs each row to run one step past both edges so the loop has no gaps.
