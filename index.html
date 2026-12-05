@@ -58,8 +58,8 @@
   .nav > * { pointer-events: auto; }
   /* The band logo, used as a mask so it can take any colour (currentColor) */
   .logo {
-    display: inline-block; flex: none; aspect-ratio: 1880 / 616; background-color: currentColor;
-    -webkit-mask: url("assets/logo.png") center / contain no-repeat; mask: url("assets/logo.png") center / contain no-repeat;
+    display: inline-block; flex: none; aspect-ratio: 7320 / 2377; background-color: currentColor;
+    -webkit-mask: url("assets/logo.svg") center / contain no-repeat; mask: url("assets/logo.svg") center / contain no-repeat;
   }
   .nav .mark { display: block; line-height: 0; color: var(--accent); text-decoration: none; }
   .nav .mark .logo { height: 34px; }
@@ -99,7 +99,9 @@
     background: var(--paper); border: 2px solid var(--ink);
     padding: 12px 14px; max-width: 300px; text-transform: uppercase; font-size: 12px;
   }
-  .hero-card b { display: block; font-family: var(--display); font-weight: 400; font-size: 34px; line-height: 1; text-transform: lowercase; margin: 4px 0 8px; }
+  .hero-card .ep-logo { display: block; width: 230px; max-width: 100%; height: auto; margin: 10px 0 10px; }
+  .ep-title { margin: 0 0 20px; line-height: 0; }
+  .ep-title img { width: 100%; max-width: 560px; height: auto; }
   .hero-card a { display: inline-block; background: var(--accent); color: var(--paper); text-decoration: none; padding: 4px 10px; margin-top: 8px; }
   .hero-card a:hover { background: var(--ink); }
   .clock { position: absolute; left: var(--gutter); bottom: var(--gutter); background: var(--paper); padding: 2px 6px; font-size: 12px; border: 1px solid var(--ink); }
@@ -240,7 +242,7 @@
   <h1 class="sr-only">Provincia</h1>
   <div class="hero-card">
     <span data-es="Nuevo EP — 01.12.2026" data-en="New EP — 01.12.2026">Nuevo EP — 01.12.2026</span>
-    <b>espantaperros</b>
+    <img class="ep-logo" src="assets/espantaperros-logo.svg" alt="espantaperros" width="7033" height="1081">
     <span data-es="5 canciones · 26 min" data-en="5 songs · 26 min">5 canciones · 26 min</span><br>
     <a href="#escuchar" data-es="Escuchar ↓" data-en="Listen ↓">Escuchar ↓</a>
   </div>
@@ -254,6 +256,7 @@
       <video class="cover" src="assets/mejor.mp4" poster="assets/espantaperros.jpg" autoplay muted loop playsinline preload="metadata"
         aria-label="Tracklist animado de espantaperros" width="720" height="900"></video>
       <div>
+        <h2 class="ep-title"><img src="assets/espantaperros-logo.svg" alt="espantaperros" width="7033" height="1081"></h2>
         <table class="tracks">
           <tbody>
             <tr><td>01</td><td>estimados</td><td>03:08</td></tr>

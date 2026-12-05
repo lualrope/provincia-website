@@ -20,8 +20,8 @@
   .girl-wrap img { height: 104%; margin-bottom: -2%; will-change: transform; }
   .wall { z-index: 1; }
   .logo {
-    position: absolute; aspect-ratio: 1880 / 616; background-color: var(--accent); will-change: transform;
-    -webkit-mask: url("assets/logo.png") center / contain no-repeat; mask: url("assets/logo.png") center / contain no-repeat;
+    position: absolute; aspect-ratio: 7320 / 2377; background-color: var(--accent); will-change: transform;
+    -webkit-mask: url("assets/logo.svg") center / contain no-repeat; mask: url("assets/logo.svg") center / contain no-repeat;
   }
   .halo { position: absolute; inset: 0; filter: drop-shadow(0 -3px 0 var(--paper)) drop-shadow(0 3px 0 var(--paper)); }
   .hint { position: absolute; z-index: 2; left: 50%; bottom: 84px; transform: translateX(-50%); background: var(--ink); color: var(--paper);
@@ -80,7 +80,7 @@
 </form>
 
 <script>
-const R = 616 / 1880; // logo height / width
+const R = 2377 / 7320; // logo height / width
 function logo(parent, x, y, w) {
   const s = document.createElement("span");
   s.className = "logo";
