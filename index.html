@@ -75,22 +75,26 @@
   .nav-right { display: flex; gap: 18px; align-items: center; background: var(--paper); padding: 4px 4px 4px 10px; border: 1px solid var(--ink); }
   .nav .mark { background: var(--paper); padding: 5px 10px; border: 1px solid var(--ink); }
 
-  /* ── Hero: typographic wall ───────────────────────────────── */
+  /* ── Hero: the girl drawing behind a tilted wall of red logos ── */
   .hero {
     position: relative; height: 100svh; min-height: 560px; overflow: hidden;
     border-bottom: 2px solid var(--ink);
   }
-  .wall { position: absolute; inset: -2vw 0 0 0; display: flex; flex-direction: column; }
-  .row {
-    display: flex; white-space: nowrap; flex: none;
-    color: var(--accent); align-items: center;
-    font-size: clamp(72px, 13vw, 230px); height: 0.8em;
+  .hero-girl {
+    position: absolute; left: 50%; bottom: -2%; height: 104%; width: auto; max-width: none;
+    transform: translateX(-50%); pointer-events: none;
   }
-  .row .logo { height: 0.92em; margin-right: 0.3em; }
-  .row:nth-child(even) { color: var(--tone); }
-  .row:nth-child(even) .track { margin-left: -1.4em; }
-  .track { display: flex; animation: slide 60s linear infinite; }
-  .row:nth-child(even) .track { animation-direction: reverse; animation-duration: 75s; }
+  /* --w (logo width) and --d (square big enough to cover the hero once rotated) are set by the script */
+  .wall {
+    position: absolute; left: 50%; top: 50%; width: var(--d); height: var(--d);
+    transform: translate(-50%, -50%) rotate(-14deg);
+    display: flex; flex-direction: column; justify-content: center; pointer-events: none;
+  }
+  .row { display: flex; flex: none; height: calc(var(--w) * 0.2597); align-items: center; color: var(--accent); }
+  .row .logo { width: var(--w); margin-right: calc(var(--w) * 0.06); }
+  .track { display: flex; flex: none; animation: slide 60s linear infinite; }
+  /* brick pattern: every other row shifted half a logo, sliding the other way */
+  .row:nth-child(even) .track { margin-left: calc(var(--w) * -0.53); animation-direction: reverse; animation-duration: 75s; }
   @keyframes slide { to { transform: translateX(-50%); } }
 
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -238,6 +242,7 @@
 </nav>
 
 <header class="hero" id="top">
+  <img class="hero-girl" src="assets/chica.png" alt="" aria-hidden="true" width="636" height="1100" fetchpriority="high">
   <div class="wall" aria-hidden="true" id="wall"></div>
   <h1 class="sr-only">Provincia</h1>
   <div class="hero-card">
@@ -377,19 +382,23 @@
 </footer>
 
 <script>
-  // Logo wall: the band logo, repeated row after row.
-  const rows = 18; // extra rows get clipped; enough to fill tall phones
-  const wall = document.getElementById("wall");
-  for (let r = 0; r < rows; r++) {
-    const row = document.createElement("div");
-    row.className = "row";
-    const track = document.createElement("div");
-    track.className = "track";
-    // two identical halves so the -50% loop is seamless
-    track.innerHTML = Array(8).fill(`<span class="logo"></span>`).join("");
-    row.appendChild(track);
-    wall.appendChild(row);
+  // Logo wall: rows of the band logo on a tilted square that covers the whole hero.
+  const wall = document.getElementById("wall"), hero = document.getElementById("top");
+  function buildWall() {
+    const W = hero.clientWidth, H = hero.clientHeight;
+    const w = W > 600 ? W * 0.32 : W * 0.6;     // logo width
+    const d = Math.hypot(W, H) * 1.05;           // side of the rotated square
+    const rowH = w * 0.2597;                     // logo height (2377/7320) × 0.8 → rows overlap a little
+    const rows = Math.ceil(d / rowH) + 1, perHalf = Math.ceil(d / (w * 1.06)) + 1;
+    wall.style.setProperty("--w", w + "px");
+    wall.style.setProperty("--d", d + "px");
+    // each track holds two identical halves so the -50% loop is seamless
+    const track = `<div class="track">${Array(perHalf * 2).fill('<span class="logo"></span>').join("")}</div>`;
+    wall.innerHTML = Array(rows).fill(`<div class="row">${track}</div>`).join("");
   }
+  buildWall();
+  let wallW = innerWidth;
+  addEventListener("resize", () => { if (innerWidth !== wallW) { wallW = innerWidth; buildWall(); } });
 
   // Live clock in San José time (nod to the reference sites)
   const clock = document.getElementById("clock");
