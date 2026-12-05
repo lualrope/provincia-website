@@ -108,7 +108,6 @@
   .ep-title img { width: 100%; max-width: 560px; height: auto; }
   .hero-card a { display: inline-block; background: var(--accent); color: var(--paper); text-decoration: none; padding: 4px 10px; margin-top: 8px; }
   .hero-card a:hover { background: var(--ink); }
-  .clock { position: absolute; left: var(--gutter); bottom: var(--gutter); background: var(--paper); padding: 2px 6px; font-size: 12px; border: 1px solid var(--ink); }
 
   /* ── Sections ─────────────────────────────────────────────── */
   section { padding: 64px var(--gutter); border-bottom: 2px solid var(--ink); }
@@ -206,7 +205,6 @@
     .listen, .about, .merch-grid { grid-template-columns: minmax(0, 1fr); }
     .platforms { grid-template-columns: minmax(0, 1fr); }
     .hero-card { left: var(--gutter); max-width: none; }
-    .clock { display: none; }
     .disco .hide-sm { display: none; }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -251,7 +249,6 @@
     <span data-es="5 canciones · 26 min" data-en="5 songs · 26 min">5 canciones · 26 min</span><br>
     <a href="#escuchar" data-es="Escuchar ↓" data-en="Listen ↓">Escuchar ↓</a>
   </div>
-  <div class="clock" aria-live="off"><span data-es="San José, CR" data-en="San José, CR">San José, CR</span> <span id="clock">--:--:--</span></div>
 </header>
 
 <main>
@@ -399,12 +396,6 @@
   buildWall();
   let wallW = innerWidth;
   addEventListener("resize", () => { if (innerWidth !== wallW) { wallW = innerWidth; buildWall(); } });
-
-  // Live clock in San José time (nod to the reference sites)
-  const clock = document.getElementById("clock");
-  const fmt = new Intl.DateTimeFormat("es-CR", { timeZone: "America/Costa_Rica", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false });
-  const tick = () => clock.textContent = fmt.format(new Date());
-  tick(); setInterval(tick, 1000);
 
   // Respect reduced motion: keep the tracklist video on its poster frame
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
