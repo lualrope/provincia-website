@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Provincia — press kit · opción B · dossier</title>
+<link rel="stylesheet" href="pk.css">
+<style>
+  .logoimg { display: block; height: auto; }
+  img.ep { background: none; -webkit-mask: none; mask: none; height: auto; aspect-ratio: auto; }
+  @page { size: A4 landscape; margin: 0; }
+  .a4l { display: grid; }
+  .pn { position: absolute; bottom: 4px; right: 8px; font-size: 8px; letter-spacing: .1em; z-index: 3; }
+  .lab { display: flex; justify-content: space-between; padding: 14px 22px; border-bottom: 2px solid var(--ink); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; }
+
+  /* 1 · cover */
+  .cover .hero { position: absolute; inset: 0; }
+  .cover .card { position: absolute; left: 34px; bottom: 34px; width: 360px; background: var(--paper); border: 2px solid var(--ink); padding: 18px 20px; z-index: 2; }
+  .cover .card .logoimg { color: var(--accent); width: 100%; }
+  .cover .card .rule { margin: 14px 0 10px; }
+  .cover .card .disp { font-size: 40px; }
+
+  /* 2 · bio */
+  .bio { grid-template-columns: 420px 1fr; }
+  .bio figure { border-right: 2px solid var(--ink); }
+  .bio figure img { width: 100%; height: 100%; object-fit: cover; }
+  .bio .txt { display: flex; flex-direction: column; }
+  .bio .body { padding: 26px 30px; display: grid; grid-template-columns: 1fr 230px; gap: 28px; flex: 1; }
+  .bio h2 { font-family: var(--script); font-weight: 400; color: var(--accent); font-size: 96px; line-height: .9; margin-bottom: 14px; }
+  .bio p { font-size: 11.5px; line-height: 1.6; margin-bottom: 10px; }
+  .bio .lead { font-size: 15px; line-height: 1.45; }
+  .side { display: flex; flex-direction: column; gap: 10px; font-size: 10.5px; }
+  .side .row { border-bottom: 1px solid var(--ink); padding-bottom: 6px; }
+  .side .row span { display: block; font-size: 9px; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 2px; }
+  .members { display: grid; grid-template-columns: repeat(5, 1fr); border-top: 2px solid var(--ink); }
+  .members > div { padding: 12px 14px; font-size: 10px; min-height: 66px; }
+  .members > div + div { border-left: 2px solid var(--ink); }
+  .members .ph { border-width: 1.5px; height: 100%; }
+
+  /* 3 · release */
+  .rel { grid-template-columns: 1fr 1fr; background: var(--tone); }
+  .rel .art { padding: 46px; display: flex; align-items: center; justify-content: center; border-right: 2px solid var(--ink); }
+  .rel .art img { width: 100%; border: 2px solid var(--ink); box-shadow: 10px 10px 0 var(--ink); }
+  .rel .info { background: var(--paper); display: flex; flex-direction: column; }
+  .rel .info .in { padding: 26px 30px; flex: 1; display: flex; flex-direction: column; gap: 16px; }
+  .rel .ep { color: var(--accent); width: 82%; }
+  .tracks { width: 100%; border-collapse: collapse; font-size: 12px; }
+  .tracks td { padding: 7px 0; border-bottom: 1px solid var(--ink); }
+  .tracks td:last-child { text-align: right; }
+  .tracks td:first-child { width: 34px; }
+  .rel .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: auto; }
+
+  /* 4 · live + contact */
+  .live { grid-template-columns: 1fr 380px; }
+  .live .left { display: grid; grid-template-rows: auto 1fr; border-right: 2px solid var(--ink); }
+  .live .grid { display: grid; grid-template-columns: 1fr 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 14px; padding: 18px 22px 22px; }
+  .live .grid .wide { grid-column: span 2; }
+  .live .contact { background: var(--accent) url("../assets/fondo-rojo.jpg") center / cover; color: var(--paper); padding: 30px 28px; display: flex; flex-direction: column; }
+  .live .contact h2 { font-family: var(--script); font-weight: 400; font-size: 84px; line-height: .9; margin: 10px 0 auto; }
+  .live .contact .mail { font-size: 15px; font-weight: 700; margin: 8px 0 16px; }
+  .live .contact p { font-size: 11px; line-height: 1.7; }
+  .live .contact .rule { border-color: var(--paper); margin: 14px 0; }
+</style>
+</head>
+<body>
+
+<!-- 1 · Portada -->
+<div class="page a4l cover">
+  <div class="hero" data-w="0.26"><img class="girl" src="../assets/chica.png" alt=""></div>
+  <div class="card">
+    <div class="kicker">Press kit · dossier 2026</div>
+    <img class="logoimg" src="../assets/logo.svg" alt="Provincia" style="margin-top:10px">
+    <div class="rule"></div>
+    <div class="disp">Jazz/post rock</div>
+    <div class="kicker" style="margin-top:6px">San José, Costa Rica</div>
+  </div>
+  <div class="pn">01 / 04</div>
+</div>
+
+<!-- 2 · Bio -->
+<div class="page a4l bio">
+  <figure><img src="../assets/provincia-en-vivo.jpg" alt=""></figure>
+  <div class="txt">
+    <div class="lab"><span>(01) Sobre la banda</span><span>San José, CR</span></div>
+    <div class="body">
+      <div>
+        <h2>Provincia</h2>
+        <p class="lead">Banda de jazz/post rock de San José, Costa Rica. Guitarras saturadas, patrones de batería poco comunes y bajo VI se cruzan con el saxofón y el lenguaje del jazz.</p>
+        <div class="ph" style="height:150px;margin-top:6px"><b>FALTA · BIO LARGA (150–250 PALABRAS)</b>Cómo y cuándo se formó la banda, de dónde viene el nombre, cómo componen, qué buscan con espantaperros, hitos (shows, festivales, prensa).</div>
+      </div>
+      <div class="side">
+        <div class="row"><span>Género</span>jazz/post rock · art rock</div>
+        <div class="row"><span>Para fans de</span>Black Country, New Road · black midi · Candelabro · Hesse Kassel</div>
+        <div class="row"><span>Último</span>espantaperros (EP, 2026)</div>
+        <div class="row"><span>Booking</span>provinciapuntoprovincia@gmail.com</div>
+        <div class="ph" style="flex:1"><b>FALTA · DESTACADOS</b>Festivales, aperturas, premios, playlists editoriales</div>
+      </div>
+    </div>
+    <div class="members">
+      <div><div class="ph"><b>FALTA</b>Nombre · guitarra</div></div>
+      <div><div class="ph"><b>FALTA</b>Nombre · guitarra</div></div>
+      <div><div class="ph"><b>FALTA</b>Nombre · saxofón</div></div>
+      <div><div class="ph"><b>FALTA</b>Nombre · bajo VI</div></div>
+      <div><div class="ph"><b>FALTA</b>Nombre · batería</div></div>
+    </div>
+  </div>
+  <div class="pn">02 / 04</div>
+</div>
+
+<!-- 3 · Lanzamiento -->
+<div class="page a4l rel">
+  <div class="art"><img src="../assets/espantaperros.jpg" alt=""></div>
+  <div class="info">
+    <div class="lab"><span>(02) Nuevo EP</span><span>01.12.2026</span></div>
+    <div class="in">
+      <img class="ep" src="../assets/espantaperros-logo.svg" alt="espantaperros">
+      <div class="kicker">EP · 5 canciones · 26 min · independiente</div>
+      <table class="tracks">
+        <tr><td>01</td><td>estimados</td><td>03:08</td></tr>
+        <tr><td>02</td><td>coma</td><td>05:16</td></tr>
+        <tr><td>03</td><td>cisnes</td><td>05:12</td></tr>
+        <tr><td>04</td><td>thankyou</td><td>06:46</td></tr>
+        <tr><td>05</td><td>mejor</td><td>06:01</td></tr>
+      </table>
+      <div class="two">
+        <div class="ph" style="height:110px"><b>FALTA · CRÉDITOS</b>Grabación, mezcla, máster, arte (¿quién dibujó la portada?)</div>
+        <div class="ph" style="height:110px"><b>FALTA · CITA DE PRENSA</b>“Frase de una reseña del EP.” — Medio</div>
+      </div>
+    </div>
+  </div>
+  <div class="pn">03 / 04</div>
+</div>
+
+<!-- 4 · En vivo + contacto -->
+<div class="page a4l live">
+  <div class="left">
+    <div class="lab"><span>(03) En vivo</span><span>Rider y fotos</span></div>
+    <div class="grid">
+      <div class="ph wide"><b>FALTA · FOTO DE PRENSA HORIZONTAL</b>Toda la banda, alta resolución (3000 px o más)</div>
+      <div class="ph"><b>FALTA · FOTO VERTICAL</b>Para afiches e Instagram</div>
+      <div class="ph"><b>FALTA · STAGE PLOT</b>Dónde va cada músico en el escenario</div>
+      <div class="ph"><b>FALTA · INPUT LIST / RIDER</b>Canales, micrófonos, amplis, monitores</div>
+      <div class="ph"><b>FALTA · VIDEO EN VIVO</b>Link a YouTube (QR aquí)</div>
+    </div>
+  </div>
+  <div class="contact">
+    <div class="kicker">(04) Contacto</div>
+    <h2>Booking</h2>
+    <div class="rule"></div>
+    <div class="kicker">Booking y prensa</div>
+    <div class="mail">provinciapuntoprovincia@gmail.com</div>
+    <p>provinciaprovincia.com<br>instagram.com/provincia.provincia<br>Spotify · Apple Music · YouTube Music<br>Amazon Music · Deezer · Tidal · Bandcamp</p>
+  </div>
+  <div class="pn" style="color:var(--paper)">04 / 04</div>
+</div>
+
+<script src="pk.js"></script>
+</body>
+</html>

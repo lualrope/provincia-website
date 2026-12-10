@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Provincia — press kit · opción C · página web</title>
+<link rel="stylesheet" href="pk.css">
+<style>
+  body { background: var(--paper); }
+  :root { --g: clamp(16px, 2.2vw, 28px); }
+  nav { position: sticky; top: 0; z-index: 5; display: flex; justify-content: space-between; align-items: center; padding: 12px var(--g); background: var(--paper); border-bottom: 2px solid var(--ink); font-size: 12px; text-transform: uppercase; }
+  nav .mk { background: var(--paper); border: 1px solid var(--ink); padding: 5px 10px; }
+  nav .mk .logo { width: 92px; color: var(--accent); }
+  nav ul { display: flex; gap: 18px; list-style: none; }
+  .lab { display: flex; justify-content: space-between; padding: 12px var(--g); border-bottom: 2px solid var(--ink); font-size: 12px; text-transform: uppercase; }
+  section { border-bottom: 2px solid var(--ink); }
+
+  .top { background: var(--accent) url("../assets/fondo-rojo.jpg") center 30% / cover; color: var(--paper); }
+  .top .lab { border-color: var(--paper); }
+  .top .in { padding: 40px var(--g) 34px; display: grid; grid-template-columns: 1fr auto; gap: 30px; align-items: end; }
+  .top h1 { font-family: var(--script); font-weight: 400; font-size: clamp(80px, 14vw, 210px); line-height: .9; }
+  .top p { max-width: 520px; font-size: 15px; line-height: 1.5; margin-top: 10px; }
+  .dl { display: flex; flex-direction: column; gap: 8px; min-width: 260px; }
+  .dl a { display: flex; justify-content: space-between; border: 2px solid var(--paper); padding: 12px 16px; text-decoration: none; text-transform: uppercase; font-size: 13px; }
+  .dl a:first-child { background: var(--paper); color: var(--accent); }
+
+  .cols { display: grid; grid-template-columns: 1fr 1fr; }
+  .cols > div { padding: 28px var(--g); }
+  .cols > div + div { border-left: 2px solid var(--ink); }
+  h2 { font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: clamp(34px, 4.6vw, 64px); line-height: .95; margin-bottom: 16px; }
+  .bio-v { border: 2px solid var(--ink); margin-bottom: 14px; }
+  .bio-v .h { display: flex; justify-content: space-between; padding: 8px 12px; border-bottom: 2px solid var(--ink); font-size: 11px; text-transform: uppercase; letter-spacing: .08em; }
+  .bio-v .h span:last-child { background: var(--ink); color: var(--paper); padding: 0 6px; }
+  .bio-v p { padding: 12px; font-size: 14px; line-height: 1.55; }
+  .facts { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .facts td { padding: 10px 0; border-bottom: 1px solid var(--ink); vertical-align: top; }
+  .facts td:first-child { text-transform: uppercase; width: 38%; font-size: 11px; letter-spacing: .08em; }
+
+  .photos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; padding: 22px var(--g) 28px; }
+  .photos > * { aspect-ratio: 4 / 5; }
+  .photos figure { position: relative; border: 2px solid var(--ink); overflow: hidden; }
+  .photos figure img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .photos figcaption { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; background: var(--paper); border-top: 2px solid var(--ink); padding: 8px 10px; font-size: 11px; text-transform: uppercase; }
+
+  .logos { display: grid; grid-template-columns: repeat(4, 1fr); }
+  .logos > div { padding: 28px; display: flex; flex-direction: column; justify-content: space-between; gap: 22px; min-height: 200px; font-size: 11px; text-transform: uppercase; letter-spacing: .08em; }
+  .logos > div + div { border-left: 2px solid var(--ink); }
+  .logos .logo, .logos .ep { width: 100%; }
+
+  .live { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; padding: 22px var(--g) 28px; }
+  .live .ph { min-height: 160px; }
+  .live .vid { grid-column: span 2; border: 2px solid var(--ink); position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: var(--ink); }
+  .live .vid video { width: 100%; height: 100%; object-fit: cover; }
+  .live .vid span { position: absolute; left: 10px; bottom: 10px; background: var(--paper); padding: 6px 10px; font-size: 11px; text-transform: uppercase; }
+
+  footer { display: flex; justify-content: space-between; padding: 14px var(--g); font-size: 12px; text-transform: uppercase; }
+
+  @media (max-width: 760px) {
+    nav ul { display: none; }
+    .top .in, .cols { grid-template-columns: 1fr; }
+    .cols > div + div { border-left: 0; border-top: 2px solid var(--ink); }
+    .photos { grid-template-columns: 1fr 1fr; }
+    .photos > :first-child { grid-column: span 2; aspect-ratio: 4 / 3; }
+    .logos { grid-template-columns: 1fr 1fr; }
+    .logos > div:nth-child(3) { border-left: 0; }
+    .logos > div:nth-child(n+3) { border-top: 2px solid var(--ink); }
+    .live { grid-template-columns: 1fr; }
+    .live .vid { grid-column: auto; }
+  }
+</style>
+</head>
+<body>
+<nav><span class="mk"><span class="logo"></span></span><ul><li>Bio</li><li>Fotos</li><li>Logos</li><li>En vivo</li><li>Contacto</li></ul><span>ES / EN</span></nav>
+
+<section class="top">
+  <div class="lab"><span>provinciaprovincia.com/prensa</span><span>Press kit 2026</span></div>
+  <div class="in">
+    <div>
+      <div class="kicker">Jazz/post rock · San José, Costa Rica</div>
+      <h1>Press kit</h1>
+      <p>Todo lo que necesita un medio, festival o promotor: bios, fotos en alta, logos, rider y contacto.</p>
+    </div>
+    <div class="dl">
+      <a href="#">Descargar todo (.zip) <span>↓</span></a>
+      <a href="#">Dossier PDF <span>↓</span></a>
+      <a href="#">One-sheet PDF <span>↓</span></a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="lab"><span>(01) Bio</span><span>Copiar y pegar</span></div>
+  <div class="cols">
+    <div>
+      <h2>Tres largos de bio</h2>
+      <div class="bio-v"><div class="h"><span>Una línea</span><span>Copiar</span></div><p>Provincia es una banda de jazz/post rock de San José, Costa Rica.</p></div>
+      <div class="bio-v"><div class="h"><span>Corta</span><span>Copiar</span></div><p>Provincia es una banda de jazz/post rock de San José, Costa Rica. Guitarras saturadas, patrones de batería poco comunes y bajo VI se cruzan con el saxofón y el lenguaje del jazz.</p></div>
+      <div class="ph" style="min-height:120px"><b>FALTA · BIO LARGA</b>150–250 palabras: origen, nombre, proceso, espantaperros, hitos.</div>
+    </div>
+    <div>
+      <h2>Datos</h2>
+      <table class="facts">
+        <tr><td>Base</td><td>San José, Costa Rica</td></tr>
+        <tr><td>Género</td><td>jazz/post rock · art rock</td></tr>
+        <tr><td>Para fans de</td><td>Black Country, New Road · black midi · Candelabro · Hesse Kassel</td></tr>
+        <tr><td>Último</td><td>espantaperros (EP, 01.12.2026)</td></tr>
+        <tr><td>Formación</td><td><span class="ph" style="display:inline-flex;padding:4px 8px"><b>FALTA</b> nombres + instrumentos</span></td></tr>
+        <tr><td>Destacados</td><td><span class="ph" style="display:inline-flex;padding:4px 8px"><b>FALTA</b> shows, festivales, prensa</span></td></tr>
+        <tr><td>Booking</td><td>provinciapuntoprovincia@gmail.com</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="lab"><span>(02) Fotos</span><span>Alta resolución · crédito: <b style="color:var(--accent)">FALTA fotógrafo</b></span></div>
+  <div class="photos">
+    <figure><img src="../assets/provincia-en-vivo.jpg" alt=""><figcaption><span>En vivo · vertical</span><span>↓ JPG</span></figcaption></figure>
+    <div class="ph"><b>FALTA · FOTO DE PRENSA</b>Banda completa, horizontal</div>
+    <div class="ph"><b>FALTA · FOTO DE PRENSA</b>Banda completa, vertical</div>
+  </div>
+</section>
+
+<section>
+  <div class="lab"><span>(03) Logos y arte</span><span>SVG · PNG</span></div>
+  <div class="logos">
+    <div style="color:var(--accent)"><span class="logo"></span><span style="color:var(--ink)">Rojo · ↓ SVG / PNG</span></div>
+    <div style="background:var(--ink);color:var(--paper)"><span class="logo"></span><span>Crema · ↓ SVG / PNG</span></div>
+    <div style="background:var(--accent);color:var(--ink)"><span class="logo"></span><span>Negro · ↓ SVG / PNG</span></div>
+    <div style="color:var(--accent)"><span class="ep"></span><span style="color:var(--ink)">espantaperros · portada + logo ↓</span></div>
+  </div>
+</section>
+
+<section>
+  <div class="lab"><span>(04) En vivo</span><span>Video · rider</span></div>
+  <div class="live">
+    <div class="vid"><video src="../assets/mejor.mp4" muted autoplay loop playsinline></video><span>mejor · video ↗</span></div>
+    <div class="ph"><b>FALTA · VIDEO EN VIVO</b>Una toma completa de una canción en vivo</div>
+    <div class="ph"><b>FALTA · STAGE PLOT</b>PDF descargable</div>
+    <div class="ph"><b>FALTA · INPUT LIST</b>PDF descargable</div>
+    <div class="ph"><b>FALTA · CITAS DE PRENSA</b>2–3 frases con medio y link</div>
+  </div>
+</section>
+
+<section class="top" style="border-bottom:0">
+  <div class="lab"><span>(05) Contacto</span><span>Booking y prensa</span></div>
+  <div class="in"><div><h1 style="font-size:clamp(60px,9vw,140px)">Escribinos</h1><p style="font-size:20px;font-weight:700">provinciapuntoprovincia@gmail.com</p></div></div>
+</section>
+<footer><span>© Provincia 2026</span><span>San José, Costa Rica</span></footer>
+</body>
+</html>
