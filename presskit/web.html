@@ -38,7 +38,7 @@
   .facts td { padding: 10px 0; border-bottom: 1px solid var(--ink); vertical-align: top; }
   .facts td:first-child { text-transform: uppercase; width: 38%; font-size: 11px; letter-spacing: .08em; }
 
-  .photos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; padding: 22px var(--g) 28px; }
+  .photos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; padding: 22px var(--g) 28px; }
   .photos > * { aspect-ratio: 4 / 5; }
   .photos figure { position: relative; border: 2px solid var(--ink); overflow: hidden; }
   .photos figure img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
@@ -64,14 +64,16 @@
   .riderblock .rh { display: flex; justify-content: space-between; margin-bottom: 12px; font-size: 12px; }
   .riderblock .rider { min-width: 520px; }
   .plot svg { display: block; width: 100%; max-width: 900px; height: auto; margin: 0 auto; }
+  .cmail { font-size: 20px; font-weight: 700; overflow-wrap: anywhere; }
+  .photos figcaption a { white-space: nowrap; }
   footer { display: flex; justify-content: space-between; padding: 14px var(--g); font-size: 12px; text-transform: uppercase; }
 
   @media (max-width: 760px) {
     nav ul { display: none; }
     .top .in, .cols { grid-template-columns: 1fr; }
+    .cmail { font-size: 15px; }
     .cols > div + div { border-left: 0; border-top: 2px solid var(--ink); }
     .photos { grid-template-columns: 1fr 1fr; }
-    .photos > :first-child { grid-column: span 2; aspect-ratio: 4 / 3; }
     .logos { grid-template-columns: 1fr 1fr; }
     .logos > div:nth-child(3) { border-left: 0; }
     .logos > div:nth-child(n+3) { border-top: 2px solid var(--ink); }
@@ -135,9 +137,10 @@
 <section>
   <div class="lab"><span>(02) Fotos</span><span>Alta resolución · crédito: <span style="text-transform:none">@reno__00</span></span></div>
   <div class="photos">
-    <figure><img src="../assets/provincia-en-vivo.jpg" alt="Provincia en vivo"><figcaption><span>En vivo · foto: <span style="text-transform:none">@reno__00</span></span><a href="../assets/provincia-en-vivo.jpg" download>↓ JPG</a></figcaption></figure>
-    <figure><img src="../assets/foto-luis-bateria.jpg" alt="Luis en la batería"><figcaption><span>Luis · batería · foto: <span style="text-transform:none">@reno__00</span></span><a href="../assets/foto-luis-bateria.jpg" download>↓ JPG</a></figcaption></figure>
-    <figure><img src="../assets/foto-leo-guitarra.jpg" alt="Leo en la guitarra"><figcaption><span>Leo · guitarra · foto: <span style="text-transform:none">@reno__00</span></span><a href="../assets/foto-leo-guitarra.jpg" download>↓ JPG</a></figcaption></figure>
+    <figure><img src="../assets/provincia-en-vivo.jpg" alt="Provincia en vivo"><figcaption><span>En vivo<br><span style="text-transform:none">foto: @reno__00</span></span><a href="../assets/provincia-en-vivo.jpg" download>↓ JPG</a></figcaption></figure>
+    <figure><img src="../assets/foto-luis-bateria.jpg" alt="Luis en la batería"><figcaption><span>Luis · batería<br><span style="text-transform:none">foto: @reno__00</span></span><a href="../assets/foto-luis-bateria.jpg" download>↓ JPG</a></figcaption></figure>
+    <figure><img src="../assets/foto-leo-guitarra.jpg" alt="Leo en la guitarra"><figcaption><span>Leo · guitarra<br><span style="text-transform:none">foto: @reno__00</span></span><a href="../assets/foto-leo-guitarra.jpg" download>↓ JPG</a></figcaption></figure>
+    <figure><img src="../assets/foto-tony-bajo.jpg" alt="Tony en el bajo VI y la voz"><figcaption><span>Tony · Bajo VI y voces<br><span style="text-transform:none">foto: @reno__00</span></span><a href="../assets/foto-tony-bajo.jpg" download>↓ JPG</a></figcaption></figure>
   </div>
 </section>
 
@@ -169,7 +172,7 @@
       </table>
       <ul class="rider-notes">
         <li>El bajo sale directo a DI y por dos amplis (uno de bajo y otro de guitarra).</li>
-        <li>El saxofón usa su micrófono inalámbrico.</li>
+        <li>El saxofón usa su micrófono inalámbrico y sale directo a DI.</li>
       </ul></div>
     <div class="riderblock"><div class="rh"><span class="kicker">Stage plot</span><a href="rider.pdf">↓ PDF</a></div><div class="plot"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" role="img" aria-label="Stage plot de Provincia: batería atrás al centro; al frente guitarra a la izquierda, saxofón al centro y bajo con voz a la derecha">
 <rect x="20" y="20" width="760" height="440" fill="#efe6d2" stroke="#141414" stroke-width="3"/>
@@ -235,7 +238,7 @@
 
 <section class="top" style="border-bottom:0">
   <div class="lab"><span>(05) Contacto</span><span>Booking y prensa</span></div>
-  <div class="in"><div><h1 style="font-size:clamp(60px,9vw,140px)">Escribinos</h1><p style="font-size:20px;font-weight:700">provinciapuntoprovincia@gmail.com</p></div></div>
+  <div class="in"><div><h1 style="font-size:clamp(60px,9vw,140px)">Escribinos</h1><p class="cmail">provinciapuntoprovincia@gmail.com</p></div></div>
 </section>
 <footer><span>© Provincia 2026</span><span>San José, Costa Rica</span></footer>
 </body>
