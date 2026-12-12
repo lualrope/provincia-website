@@ -13,7 +13,8 @@
   nav { position: sticky; top: 0; z-index: 5; display: flex; justify-content: space-between; align-items: center; padding: 12px var(--g); background: var(--paper); border-bottom: 2px solid var(--ink); font-size: 12px; text-transform: uppercase; }
   nav .mk { background: var(--paper); border: 1px solid var(--ink); padding: 5px 10px; }
   nav .mk .logo { width: 92px; color: var(--accent); }
-  nav a { color: inherit; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; text-decoration: none; }
+  nav a { color: inherit; text-decoration: none; }
+  nav ul a:hover { color: var(--accent); }
   nav .mk { display: block; }
   .lab { display: flex; justify-content: space-between; padding: 12px var(--g); border-bottom: 2px solid var(--ink); font-size: 12px; text-transform: uppercase; }
   section { border-bottom: 2px solid var(--ink); }
@@ -33,7 +34,6 @@
   h2 { font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: clamp(34px, 4.6vw, 64px); line-height: .95; margin-bottom: 16px; }
   .bio-v { border: 2px solid var(--ink); margin-bottom: 14px; }
   .bio-v .h { display: flex; justify-content: space-between; padding: 8px 12px; border-bottom: 2px solid var(--ink); font-size: 11px; text-transform: uppercase; letter-spacing: .08em; }
-  .bio-v .h span:last-child { background: var(--ink); color: var(--paper); padding: 0 6px; }
   .bio-v p { padding: 12px; font-size: 14px; line-height: 1.55; }
   .bio-v p + p { padding-top: 0; }
   .facts { width: 100%; border-collapse: collapse; font-size: 13px; }
@@ -91,10 +91,30 @@
     .live .pair .vid, .live .pair .vid.sm { flex: none; width: 100%; }
     .live .pair .vid.sm { aspect-ratio: 4 / 5; }
   }
+  html[lang="en"] .es, html:not([lang="en"]) .en { display: none !important; }
+  section { scroll-margin-top: 58px; }
+  nav ul { display: flex; gap: 18px; list-style: none; }
+  .lang { display: flex; border: 1px solid var(--ink); }
+  .lang button { font: inherit; font-size: 11px; letter-spacing: .08em; background: none; border: 0; padding: 5px 9px; cursor: pointer; color: var(--ink); }
+  .lang button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+  .bio-v .h { align-items: center; }
+  .copy { font: inherit; font-size: 11px; text-transform: uppercase; letter-spacing: .08em; background: var(--ink); color: var(--paper); border: 0; padding: 3px 8px; cursor: pointer; }
+  .copy:hover { background: var(--accent); }
+  .copy.done::after { content: " ✓"; }
+  .facts a { color: var(--accent); }
+  .logos .lg { display: flex; flex-direction: column; gap: 8px; }
+  .logos .lk { display: flex; flex-wrap: wrap; gap: 6px 14px; }
+  .logos .lk a { color: inherit; }
+  .bio-v > div.es p:first-child, .bio-v > div.en p:first-child { padding-top: 12px; }
+  @media (max-width: 760px) { nav ul { display: none; } }
 </style>
 </head>
 <body>
-<nav><a class="mk" href="../" aria-label="Provincia — inicio"><span class="logo"></span></a><a href="../">provinciaprovincia.com</a></nav>
+<nav>
+  <a class="mk" href="../" aria-label="Provincia"><span class="logo"></span></a>
+  <ul><li><a href="#bio">Bio</a></li><li><a href="#fotos"><span class="es">Fotos</span><span class="en">Photos</span></a></li><li><a href="#logos">Logos</a></li><li><a href="#vivo"><span class="es">En vivo</span><span class="en">Live</span></a></li><li><a href="#contacto"><span class="es">Contacto</span><span class="en">Contact</span></a></li></ul>
+  <div class="lang" role="group" aria-label="Idioma / Language"><button type="button" data-lang="es" aria-pressed="true">ES</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
+</nav>
 
 <section class="top">
   <div class="lab"><span>provinciaprovincia.com/presskit</span><span>Press kit 2026</span></div>
@@ -102,82 +122,93 @@
     <div>
       <div class="kicker">Post/jazz rock · San José, Costa Rica</div>
       <h1>Press kit</h1>
-      <p>Todo lo que necesita un medio, festival o promotor: bio, fotos en alta, video en vivo, rider técnico y contacto.</p>
+      <p class="es">Todo lo que necesita un medio, festival o promotor: bio, fotos en alta, logos, video en vivo, rider técnico y contacto.</p><p class="en">Everything a journalist, festival or promoter needs: bio, high-res photos, logos, live video, technical rider and contact.</p>
     </div>
     <div class="dl">
-      <a href="dossier.pdf" download>Dossier PDF <span>↓</span></a>
-      <a href="one-sheet.pdf" download>One-sheet PDF <span>↓</span></a>
+      <a href="provincia-presskit.zip" download><span class="es">Descargar todo (.zip)</span><span class="en">Download all (.zip)</span> <span>↓</span></a>
+      <a href="dossier.pdf" download><span class="es">Dossier PDF</span><span class="en">Dossier PDF (ES)</span> <span>↓</span></a>
+      <a href="one-sheet.pdf" download><span class="es">One-sheet PDF</span><span class="en">One-sheet PDF (ES)</span> <span>↓</span></a>
     </div>
   </div>
 </section>
 
-<section>
-  <div class="lab"><span>(01) Bio</span><span>3 versiones</span></div>
+<section id="bio">
+  <div class="lab"><span>(01) Bio</span><span><span class="es">Copiar y pegar</span><span class="en">Copy and paste</span></span></div>
   <div class="cols">
     <div>
       <h2>Bio</h2>
-      <div class="bio-v"><div class="h"><span>Una línea</span></div><p>Provincia es una banda de Post/Jazz Rock y Art Rock de Costa Rica.</p></div>
-      <div class="bio-v"><div class="h"><span>Corta</span></div><p>Provincia es una banda de Post/Jazz Rock y Art Rock de Costa Rica que explora sonidos fuertes y agresivos con melodías suaves y melancólicas.</p></div>
-      <div class="bio-v"><div class="h"><span>Larga</span></div><p>Provincia es una banda de Post/Jazz Rock y Art Rock de Costa Rica que explora sonidos fuertes y agresivos con melodías suaves y melancólicas.</p><p>Conformada por Anthony Gutierrez en el Bajo VI y las voces, Leo Zúñiga en la guitarra y Luis Rodríguez en la batería, Provincia constituye una propuesta fresca, que busca convertir ideas dentro de un rango sonoro sin intención de limitar y sesiones de búsqueda conjunta en pasajes musicales que navegan por una serie de emociones profundas.</p><p>El más reciente lanzamiento llamado espantaperros, lanzado en diciembre del 2026, remite a un grupo de sensaciones que conectan lo inevitable y personal con la problemática social a nivel regional.</p><p>Desde el 2025, Provincia se ha presentado en múltiples venues de San José tanto en festivales locales como en eventos con otras bandas de la escena local, con un sonido en vivo que promete a la audiencia una experiencia sonora refrescante y emocional.</p></div>
+      <div class="bio-v"><div class="h"><span class="t es">Una línea</span><span class="t en">One line</span><button type="button" class="copy"><span class="es">Copiar</span><span class="en">Copy</span></button></div><p class="es">Provincia es una banda de Post/Jazz Rock y Art Rock de Costa Rica.</p><p class="en">Provincia is a Post/Jazz Rock and Art Rock band from Costa Rica.</p></div>
+      <div class="bio-v"><div class="h"><span class="t es">Corta</span><span class="t en">Short</span><button type="button" class="copy"><span class="es">Copiar</span><span class="en">Copy</span></button></div><p class="es">Provincia es una banda de Post/Jazz Rock y Art Rock de Costa Rica que explora sonidos fuertes y agresivos con melodías suaves y melancólicas.</p><p class="en">Provincia is a Post/Jazz Rock and Art Rock band from Costa Rica that explores loud, aggressive sounds alongside soft, melancholic melodies.</p></div>
+      <div class="bio-v"><div class="h"><span class="t es">Larga</span><span class="t en">Long</span><button type="button" class="copy"><span class="es">Copiar</span><span class="en">Copy</span></button></div><div class="es"><p>Provincia es una banda de Post/Jazz Rock y Art Rock de Costa Rica que explora sonidos fuertes y agresivos con melodías suaves y melancólicas.</p><p>Conformada por Anthony Gutierrez en el Bajo VI y las voces, Leo Zúñiga en la guitarra y Luis Rodríguez en la batería, Provincia constituye una propuesta fresca, que busca convertir ideas dentro de un rango sonoro sin intención de limitar y sesiones de búsqueda conjunta en pasajes musicales que navegan por una serie de emociones profundas.</p><p>El más reciente lanzamiento llamado espantaperros, lanzado en diciembre del 2026, remite a un grupo de sensaciones que conectan lo inevitable y personal con la problemática social a nivel regional.</p><p>Desde el 2025, Provincia se ha presentado en múltiples venues de San José tanto en festivales locales como en eventos con otras bandas de la escena local, con un sonido en vivo que promete a la audiencia una experiencia sonora refrescante y emocional.</p></div><div class="en"><p>Provincia is a Post/Jazz Rock and Art Rock band from Costa Rica that explores loud, aggressive sounds alongside soft, melancholic melodies.</p><p>Made up of Anthony Gutierrez on Bass VI and vocals, Leo Zúñiga on guitar and Luis Rodríguez on drums, Provincia is a fresh project that turns ideas, within a sonic range it never sets out to limit, and shared searching sessions into musical passages that move through a series of deep emotions.</p><p>Their latest release, espantaperros, out in December 2026, points to a set of feelings that connect the inevitable and the personal with the social struggles of the region.</p><p>Since 2025, Provincia has played multiple venues across San José, at local festivals and at shows with other bands from the local scene, with a live sound that promises audiences a refreshing, emotional experience.</p></div></div>
     </div>
     <div>
-      <h2>Datos</h2>
+      <h2><span class="es">Datos</span><span class="en">Facts</span></h2>
       <table class="facts">
-        <tr><td>Base</td><td>San José, Costa Rica</td></tr>
-        <tr><td>Género</td><td>post/jazz rock · art rock</td></tr>
-        <tr><td>Desde</td><td>2025</td></tr>
-        <tr><td>Último</td><td>espantaperros (EP, 01.12.2026)</td></tr>
-        <tr><td>Créditos EP</td><td>Producción: Provincia y Adrián Poveda<br>Grabación y mezcla: Adrián Poveda en Sonido Nuevo · @sonido.nuevo<br>Mastering: Tom Langrish en e1 duplication mastering · @e1duplication.mastering</td></tr>
-        <tr><td>Formación</td><td>Anthony Gutierrez (bajo VI, voz) · Leo Zúñiga (guitarra) · Luis Rodríguez (batería)</td></tr>
-        <tr><td>Destacados</td><td><ul class="hl"><li><b>Presentación de espantaperros</b> · Amón Solar · nov 2026</li><li><b>Abriéndole a Buaya Darat</b> · Starview · set 2026</li><li><b>Festival 30</b> · El Sótano · ago 2026</li><li><b>Concierto junto a Las Pyramides</b> · El Sótano · abr 2026</li><li><b>Concierto junto a Beivi Sacris</b> · El Sótano · feb 2026</li><li><b>Festival Corrientes Alternas Vol. 1</b> · Starview · nov 2025</li><li><b>Espasmo Nervioso Fest</b> · Amón Solar · may 2025</li></ul></td></tr>
+        <tr><td><span class="es">Base</span><span class="en">Based in</span></td><td>San José, Costa Rica</td></tr>
+        <tr><td><span class="es">Género</span><span class="en">Genre</span></td><td>post/jazz rock · art rock</td></tr>
+        <tr><td><span class="es">Desde</span><span class="en">Since</span></td><td>2025</td></tr>
+        <tr><td><span class="es">Último</span><span class="en">Latest</span></td><td>espantaperros (EP, 01.12.2026)</td></tr>
+        <tr><td><span class="es">Créditos EP</span><span class="en">EP credits</span></td><td><span class="es">Producción: Provincia y Adrián Poveda<br>Grabación y mezcla: Adrián Poveda en Sonido Nuevo · @sonido.nuevo<br>Mastering: Tom Langrish en e1 duplication mastering · @e1duplication.mastering</span><span class="en">Produced by Provincia &amp; Adrián Poveda<br>Recorded &amp; mixed by Adrián Poveda at Sonido Nuevo · @sonido.nuevo<br>Mastered by Tom Langrish at e1 duplication mastering · @e1duplication.mastering</span></td></tr>
+        <tr><td><span class="es">Formación</span><span class="en">Line-up</span></td><td><span class="es">Anthony Gutierrez (bajo VI, voz) · Leo Zúñiga (guitarra) · Luis Rodríguez (batería)</span><span class="en">Anthony Gutierrez (bass VI, vocals) · Leo Zúñiga (guitar) · Luis Rodríguez (drums)</span></td></tr>
+        <tr><td><span class="es">Destacados</span><span class="en">Highlights</span></td><td><ul class="hl es"><li><b>Presentación de espantaperros</b> · Amón Solar · nov 2026</li><li><b>Abriéndole a Buaya Darat</b> · Starview · set 2026</li><li><b>Festival 30</b> · El Sótano · ago 2026</li><li><b>Concierto junto a Las Pyramides</b> · El Sótano · abr 2026</li><li><b>Concierto junto a Beivi Sacris</b> · El Sótano · feb 2026</li><li><b>Festival Corrientes Alternas Vol. 1</b> · Starview · nov 2025</li><li><b>Espasmo Nervioso Fest</b> · Amón Solar · may 2025</li></ul><ul class="hl en"><li><b>espantaperros release show</b> · Amón Solar · Nov 2026</li><li><b>Opening for Buaya Darat</b> · Starview · Sep 2026</li><li><b>Festival 30</b> · El Sótano · Aug 2026</li><li><b>Show with Las Pyramides</b> · El Sótano · Apr 2026</li><li><b>Show with Beivi Sacris</b> · El Sótano · Feb 2026</li><li><b>Festival Corrientes Alternas Vol. 1</b> · Starview · Nov 2025</li><li><b>Espasmo Nervioso Fest</b> · Amón Solar · May 2025</li></ul></td></tr>
         <tr><td>Booking</td><td><a href="mailto:provinciapuntoprovincia@gmail.com">provinciapuntoprovincia@gmail.com</a></td></tr>
       </table>
     </div>
   </div>
 </section>
 
-<section>
-  <div class="lab"><span>(02) Fotos</span><span>Alta resolución · crédito: <span style="text-transform:none">@reno__00</span></span></div>
+<section id="fotos">
+  <div class="lab"><span><span class="es">(02) Fotos</span><span class="en">(02) Photos</span></span><span><span class="es">Alta resolución</span><span class="en">High resolution</span> · <span class="es">crédito</span><span class="en">credit</span>: <span style="text-transform:none">@reno__00</span></span></div>
   <div class="photos">
-    <figure><img src="../assets/provincia-en-vivo.jpg" alt="Provincia en vivo"><figcaption><span>En vivo<br><span style="text-transform:none">foto: @reno__00</span></span><a href="../assets/provincia-en-vivo.jpg" download>↓ JPG</a></figcaption></figure>
-    <figure><img src="../assets/foto-luis-bateria.jpg" alt="Luis en la batería"><figcaption><span>Luis · batería<br><span style="text-transform:none">foto: @reno__00</span></span><a href="../assets/foto-luis-bateria.jpg" download>↓ JPG</a></figcaption></figure>
-    <figure><img src="../assets/foto-leo-guitarra.jpg" alt="Leo en la guitarra"><figcaption><span>Leo · guitarra<br><span style="text-transform:none">foto: @reno__00</span></span><a href="../assets/foto-leo-guitarra.jpg" download>↓ JPG</a></figcaption></figure>
-    <figure><img src="../assets/foto-tony-bajo.jpg" alt="Tony en el bajo VI y la voz"><figcaption><span>Tony · Bajo VI y voces<br><span style="text-transform:none">foto: @reno__00</span></span><a href="../assets/foto-tony-bajo.jpg" download>↓ JPG</a></figcaption></figure>
+    <figure><img src="../assets/provincia-en-vivo.jpg" alt="Provincia en vivo" loading="lazy"><figcaption><span><span class="es">En vivo</span><span class="en">Live</span><br><span style="text-transform:none"><span class="es">foto</span><span class="en">photo</span>: @reno__00</span></span><a href="../assets/provincia-en-vivo.jpg" download>↓ JPG</a></figcaption></figure>
+    <figure><img src="../assets/foto-luis-bateria.jpg" alt="Luis en la batería" loading="lazy"><figcaption><span><span class="es">Luis · batería</span><span class="en">Luis · drums</span><br><span style="text-transform:none"><span class="es">foto</span><span class="en">photo</span>: @reno__00</span></span><a href="../assets/foto-luis-bateria.jpg" download>↓ JPG</a></figcaption></figure>
+    <figure><img src="../assets/foto-leo-guitarra.jpg" alt="Leo en la guitarra" loading="lazy"><figcaption><span><span class="es">Leo · guitarra</span><span class="en">Leo · guitar</span><br><span style="text-transform:none"><span class="es">foto</span><span class="en">photo</span>: @reno__00</span></span><a href="../assets/foto-leo-guitarra.jpg" download>↓ JPG</a></figcaption></figure>
+    <figure><img src="../assets/foto-tony-bajo.jpg" alt="Tony en el bajo VI y la voz" loading="lazy"><figcaption><span><span class="es">Tony · Bajo VI y voces</span><span class="en">Tony · Bass VI &amp; vocals</span><br><span style="text-transform:none"><span class="es">foto</span><span class="en">photo</span>: @reno__00</span></span><a href="../assets/foto-tony-bajo.jpg" download>↓ JPG</a></figcaption></figure>
+  </div>
+</section>
+
+<section id="logos">
+  <div class="lab"><span><span class="es">(03) Logos y arte</span><span class="en">(03) Logos &amp; art</span></span><span>SVG · PNG · JPG</span></div>
+  <div class="logos">
+    <div style="color:var(--accent)"><span class="logo"></span><span class="lg"><span class="es">Rojo</span><span class="en">Red</span><span class="lk"><a href="descargas/provincia-logo-rojo.svg" download>SVG ↓</a><a href="descargas/provincia-logo-rojo.png" download>PNG ↓</a></span></span></div>
+    <div style="background:var(--ink);color:var(--paper)"><span class="logo"></span><span class="lg"><span class="es">Crema</span><span class="en">Cream</span><span class="lk"><a href="descargas/provincia-logo-crema.svg" download>SVG ↓</a><a href="descargas/provincia-logo-crema.png" download>PNG ↓</a></span></span></div>
+    <div style="background:var(--accent);color:var(--ink)"><span class="logo"></span><span class="lg"><span class="es">Negro</span><span class="en">Black</span><span class="lk"><a href="descargas/provincia-logo-negro.svg" download>SVG ↓</a><a href="descargas/provincia-logo-negro.png" download>PNG ↓</a></span></span></div>
+    <div style="color:var(--accent)"><span class="ep"></span><span class="lg" style="color:var(--ink)">espantaperros<span class="lk"><a href="descargas/espantaperros-portada.jpg" download><span class="es">Portada</span><span class="en">Cover</span> JPG ↓</a><a href="descargas/espantaperros-logo-rojo.svg" download>Logo SVG ↓</a><a href="descargas/espantaperros-logo-rojo.png" download>Logo PNG ↓</a></span></span></div>
   </div>
 </section>
 
 <section id="vivo">
-  <div class="lab"><span>(03) En vivo</span><span>Video · rider</span></div>
+  <div class="lab"><span><span class="es">(04) En vivo</span><span class="en">(04) Live</span></span><span>Video · rider</span></div>
   <div class="live">
     <div class="pair">
-    <div class="vid"><video src="../assets/en-vivo.mp4" poster="../assets/en-vivo.jpg" controls preload="metadata" playsinline></video><span>En vivo · Amón Solar · video: <span style="text-transform:none">@armxndive_</span></span></div>
+    <div class="vid"><video src="../assets/en-vivo.mp4" poster="../assets/en-vivo.jpg" controls preload="metadata" playsinline></video><span><span class="es">En vivo</span><span class="en">Live</span> · Amón Solar · video: <span style="text-transform:none">@armxndive_</span></span></div>
     <div class="vid sm"><video src="../assets/mejor.mp4" muted autoplay loop playsinline></video><span>espantaperros · video</span></div>
     </div>
-    <div class="riderblock"><div class="rh"><span class="kicker">Rider técnico · input list</span><a href="rider.pdf" download>↓ PDF</a></div><table class="rider">
-        <thead><tr><th></th><th>Instrumento</th><th>Amp</th><th>DI</th><th>Mic</th><th>Monitor</th></tr></thead>
+    <div class="riderblock"><div class="rh"><span class="kicker"><span class="es">Rider técnico · input list</span><span class="en">Technical rider · input list</span></span><a href="rider.pdf" download><span class="es">↓ PDF</span><span class="en">↓ PDF (ES)</span></a></div><table class="rider">
+        <thead><tr><th></th><th><span class="es">Instrumento</span><span class="en">Instrument</span></th><th>Amp</th><th>DI</th><th>Mic</th><th>Monitor</th></tr></thead>
         <tbody>
-          <tr><td>Tony</td><td>Bajo, voz</td><td>2 amps<br>(1 guitarra,<br>1 bajo)</td><td>Sí</td><td>1 voz<br>2 amp</td><td>Piso</td></tr>
-          <tr><td>Leo</td><td>Guitarra eléctrica</td><td>Sí</td><td>No</td><td>1 amp</td><td>Piso</td></tr>
-          <tr><td>Luis</td><td>Batería</td><td>No</td><td>No</td><td>—</td><td>Piso / in ears</td></tr>
-          <tr><td></td><td>Saxofón</td><td>No</td><td>Sí</td><td>—</td><td>Piso</td></tr>
+          <tr><td>Tony</td><td><span class="es">Bajo, voz</span><span class="en">Bass, vocals</span></td><td><span class="es">2 amps<br>(1 guitarra,<br>1 bajo)</span><span class="en">2 amps<br>(1 guitar,<br>1 bass)</span></td><td><span class="es">Sí</span><span class="en">Yes</span></td><td><span class="es">1 voz<br>2 amp</span><span class="en">1 vocal<br>2 amp</span></td><td><span class="es">Piso</span><span class="en">Wedge</span></td></tr>
+          <tr><td>Leo</td><td><span class="es">Guitarra eléctrica</span><span class="en">Electric guitar</span></td><td><span class="es">Sí</span><span class="en">Yes</span></td><td>No</td><td>1 amp</td><td><span class="es">Piso</span><span class="en">Wedge</span></td></tr>
+          <tr><td>Luis</td><td><span class="es">Batería</span><span class="en">Drums</span></td><td>No</td><td>No</td><td>—</td><td><span class="es">Piso / in ears</span><span class="en">Wedge / in-ears</span></td></tr>
+          <tr><td></td><td><span class="es">Saxofón</span><span class="en">Saxophone</span></td><td>No</td><td><span class="es">Sí</span><span class="en">Yes</span></td><td>—</td><td><span class="es">Piso</span><span class="en">Wedge</span></td></tr>
         </tbody>
       </table>
       <ul class="rider-notes">
-        <li>El bajo sale directo a DI y por dos amplis (uno de bajo y otro de guitarra).</li>
-        <li>El saxofón usa su micrófono inalámbrico y sale directo a DI.</li>
+        <li><span class="es">El bajo sale directo a DI y por dos amplis (uno de bajo y otro de guitarra).</span><span class="en">The bass goes straight to DI and through two amps (one bass amp, one guitar amp).</span></li>
+        <li><span class="es">El saxofón usa su micrófono inalámbrico y sale directo a DI.</span><span class="en">The saxophone uses its own wireless mic and goes straight to DI.</span></li>
       </ul></div>
-    <div class="riderblock"><div class="rh"><span class="kicker">Stage plot</span><a href="rider.pdf" download>↓ PDF</a></div><div class="plot"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" role="img" aria-label="Stage plot de Provincia: batería atrás al centro; al frente guitarra a la izquierda, saxofón al centro y bajo con voz a la derecha">
+    <div class="riderblock"><div class="rh"><span class="kicker">Stage plot</span><a href="rider.pdf" download><span class="es">↓ PDF</span><span class="en">↓ PDF (ES)</span></a></div><div class="plot"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" role="img" aria-label="Stage plot / Provincia">
 <rect x="20" y="20" width="760" height="440" fill="#efe6d2" stroke="#141414" stroke-width="3"/>
-<text x="36" y="44" font-family="Space Mono, ui-monospace, Menlo, monospace" font-size="10" font-weight="400" letter-spacing=".12em" text-anchor="start" fill="#141414">FONDO DEL ESCENARIO</text>
+<text class="es" x="36" y="44" font-family="Space Mono, ui-monospace, Menlo, monospace" font-size="10" font-weight="400" letter-spacing=".12em" text-anchor="start" fill="#141414">FONDO DEL ESCENARIO</text><text class="en" x="36" y="44" font-family="Space Mono, ui-monospace, Menlo, monospace" font-size="10" font-weight="400" letter-spacing=".12em" text-anchor="start" fill="#141414">BACK OF STAGE</text>
 <circle cx="400" cy="90" r="30" fill="#c8302a" stroke="#141414" stroke-width="2"/>
 <text x="400" y="99" font-family="Anton, Impact, sans-serif" font-size="22" font-weight="400" letter-spacing="0" text-anchor="middle" fill="#efe6d2">Luis</text>
-<text x="442" y="94" font-family="Space Mono, ui-monospace, Menlo, monospace" font-size="11" font-weight="400" letter-spacing=".04em" text-anchor="start" fill="#141414">BATERÍA</text>
+<text class="es" x="442" y="94" font-family="Space Mono, ui-monospace, Menlo, monospace" font-size="11" font-weight="400" letter-spacing=".04em" text-anchor="start" fill="#141414">BATERÍA</text><text class="en" x="442" y="94" font-family="Space Mono, ui-monospace, Menlo, monospace" font-size="11" font-weight="400" letter-spacing=".04em" text-anchor="start" fill="#141414">DRUMS</text>
 <circle cx="362" cy="156" r="26" fill="#efe6d2" stroke="#141414" stroke-width="2"/>
-<text x="362" y="158.5" font-family="Space Mono, ui-monospace, Menlo, monospace" font-size="7" font-weight="400" letter-spacing="0" text-anchor="middle" fill="#141414">Tom de piso</text>
+<text class="es" x="362" y="158.5" font-family="Space Mono, ui-monospace, Menlo, monospace" font-size="7" font-weight="400" letter-spacing="0" text-anchor="middle" fill="#141414">Tom de piso</text><text class="en" x="362" y="158.5" font-family="Space Mono, ui-monospace, Menlo, monospace" font-size="7" font-weight="400" letter-spacing="0" text-anchor="middle" fill="#141414">Floor tom</text>
 <circle cx="438" cy="156" r="22" fill="#efe6d2" stroke="#141414" stroke-width="2"/>
-<text x="438" y="158.5" font-family="Space Mono, ui-monospace, Menlo, monospace" font-size="6.5" font-weight="400" letter-spacing="0" text-anchor="middle" fill="#141414">Redoblante</text>
+<text class="es" x="438" y="158.5" font-family="Space Mono, ui-monospace, Menlo, monospace" font-size="6.5" font-weight="400" letter-spacing="0" text-anchor="middle" fill="#141414">Redoblante</text><text class="en" x="438" y="158.5" font-family="Space Mono, ui-monospace, Menlo, monospace" font-size="6.5" font-weight="400" letter-spacing="0" text-anchor="middle" fill="#141414">Snare</text>
 <circle cx="400" cy="204" r="30" fill="#efe6d2" stroke="#141414" stroke-width="2"/>
-<text x="400" y="227" font-family="Space Mono, ui-monospace, Menlo, monospace" font-size="7" font-weight="400" letter-spacing="0" text-anchor="middle" fill="#141414">Bombo</text>
+<text class="es" x="400" y="227" font-family="Space Mono, ui-monospace, Menlo, monospace" font-size="7" font-weight="400" letter-spacing="0" text-anchor="middle" fill="#141414">Bombo</text><text class="en" x="400" y="227" font-family="Space Mono, ui-monospace, Menlo, monospace" font-size="7" font-weight="400" letter-spacing="0" text-anchor="middle" fill="#141414">Kick</text>
 <circle cx="406" cy="192" r="14" fill="#efe6d2" stroke="#141414" stroke-width="2"/>
 <text x="406" y="194.5" font-family="Space Mono, ui-monospace, Menlo, monospace" font-size="7" font-weight="400" letter-spacing="0" text-anchor="middle" fill="#141414">Tom</text>
 <circle cx="360" cy="210" r="22" fill="none" stroke="#141414" stroke-width="1.5" stroke-dasharray="3 3"/>
@@ -192,53 +223,75 @@
 <text x="230" y="98" font-family="Space Mono, ui-monospace, Menlo, monospace" font-size="9" font-weight="400" letter-spacing=".06em" text-anchor="middle" fill="#141414">Monitor</text>
 <text x="230" y="124" font-family="Space Mono, ui-monospace, Menlo, monospace" font-size="10" font-weight="400" letter-spacing="0" text-anchor="middle" fill="#141414">+ in ears</text>
 <rect x="36" y="302" width="116" height="56" fill="#141414"/>
-<text x="94.0" y="334.0" font-family="Space Mono, ui-monospace, Menlo, monospace" font-size="9.5" font-weight="400" letter-spacing=".04em" text-anchor="middle" fill="#efe6d2">AMPLI GUITARRA</text>
+<text class="es" x="94.0" y="334.0" font-family="Space Mono, ui-monospace, Menlo, monospace" font-size="9.5" font-weight="400" letter-spacing=".04em" text-anchor="middle" fill="#efe6d2">AMPLI GUITARRA</text><text class="en" x="94.0" y="334.0" font-family="Space Mono, ui-monospace, Menlo, monospace" font-size="9.5" font-weight="400" letter-spacing=".04em" text-anchor="middle" fill="#efe6d2">GUITAR AMP</text>
 <circle cx="162" cy="330" r="6" fill="#c8302a" stroke="#141414" stroke-width="1.5"/>
 <circle cx="240" cy="330" r="30" fill="#c8302a" stroke="#141414" stroke-width="2"/>
 <text x="240" y="338.8" font-family="Anton, Impact, sans-serif" font-size="22" font-weight="400" letter-spacing="0" text-anchor="middle" fill="#efe6d2">Leo</text>
-<text x="240" y="380" font-family="Space Mono, ui-monospace, Menlo, monospace" font-size="11" font-weight="400" letter-spacing=".04em" text-anchor="middle" fill="#141414">GUITARRA</text>
+<text class="es" x="240" y="380" font-family="Space Mono, ui-monospace, Menlo, monospace" font-size="11" font-weight="400" letter-spacing=".04em" text-anchor="middle" fill="#141414">GUITARRA</text><text class="en" x="240" y="380" font-family="Space Mono, ui-monospace, Menlo, monospace" font-size="11" font-weight="400" letter-spacing=".04em" text-anchor="middle" fill="#141414">GUITAR</text>
 <polygon points="202,434 278,434 268,408 212,408" fill="#8fa3c0" stroke="#141414" stroke-width="2"/>
 <text x="240" y="426" font-family="Space Mono, ui-monospace, Menlo, monospace" font-size="9" font-weight="400" letter-spacing=".06em" text-anchor="middle" fill="#141414">Monitor</text>
 <circle cx="400" cy="330" r="30" fill="#c8302a" stroke="#141414" stroke-width="2"/>
-<text x="400" y="336.0" font-family="Anton, Impact, sans-serif" font-size="15" font-weight="400" letter-spacing="0" text-anchor="middle" fill="#efe6d2">Saxofón</text>
-<text x="400" y="380" font-family="Space Mono, ui-monospace, Menlo, monospace" font-size="11" font-weight="400" letter-spacing=".04em" text-anchor="middle" fill="#141414">INALÁMBRICO + DI</text>
+<text class="es" x="400" y="336.0" font-family="Anton, Impact, sans-serif" font-size="15" font-weight="400" letter-spacing="0" text-anchor="middle" fill="#efe6d2">Saxofón</text><text class="en" x="400" y="336.0" font-family="Anton, Impact, sans-serif" font-size="15" font-weight="400" letter-spacing="0" text-anchor="middle" fill="#efe6d2">Sax</text>
+<text class="es" x="400" y="380" font-family="Space Mono, ui-monospace, Menlo, monospace" font-size="11" font-weight="400" letter-spacing=".04em" text-anchor="middle" fill="#141414">INALÁMBRICO + DI</text><text class="en" x="400" y="380" font-family="Space Mono, ui-monospace, Menlo, monospace" font-size="11" font-weight="400" letter-spacing=".04em" text-anchor="middle" fill="#141414">WIRELESS + DI</text>
 <rect x="437" y="301" width="18" height="14" fill="#efe6d2" stroke="#141414" stroke-width="2"/>
 <text x="446" y="311.5" font-family="Space Mono, ui-monospace, Menlo, monospace" font-size="8" font-weight="700" letter-spacing="0" text-anchor="middle" fill="#141414">DI</text>
 <polygon points="362,434 438,434 428,408 372,408" fill="#8fa3c0" stroke="#141414" stroke-width="2"/>
 <text x="400" y="426" font-family="Space Mono, ui-monospace, Menlo, monospace" font-size="9" font-weight="400" letter-spacing=".06em" text-anchor="middle" fill="#141414">Monitor</text>
 <rect x="644" y="270" width="124" height="50" fill="#141414"/>
-<text x="706.0" y="299.0" font-family="Space Mono, ui-monospace, Menlo, monospace" font-size="9.5" font-weight="400" letter-spacing=".04em" text-anchor="middle" fill="#efe6d2">AMPLI BAJO</text>
+<text class="es" x="706.0" y="299.0" font-family="Space Mono, ui-monospace, Menlo, monospace" font-size="9.5" font-weight="400" letter-spacing=".04em" text-anchor="middle" fill="#efe6d2">AMPLI BAJO</text><text class="en" x="706.0" y="299.0" font-family="Space Mono, ui-monospace, Menlo, monospace" font-size="9.5" font-weight="400" letter-spacing=".04em" text-anchor="middle" fill="#efe6d2">BASS AMP</text>
 <rect x="644" y="330" width="124" height="50" fill="#141414"/>
-<text x="706.0" y="359.0" font-family="Space Mono, ui-monospace, Menlo, monospace" font-size="9.5" font-weight="400" letter-spacing=".04em" text-anchor="middle" fill="#efe6d2">AMPLI GUIT. (BAJO)</text>
+<text class="es" x="706.0" y="359.0" font-family="Space Mono, ui-monospace, Menlo, monospace" font-size="9.5" font-weight="400" letter-spacing=".04em" text-anchor="middle" fill="#efe6d2">AMPLI GUIT. (BAJO)</text><text class="en" x="706.0" y="359.0" font-family="Space Mono, ui-monospace, Menlo, monospace" font-size="9.5" font-weight="400" letter-spacing=".04em" text-anchor="middle" fill="#efe6d2">GTR AMP (BASS)</text>
 <circle cx="632" cy="295" r="6" fill="#c8302a" stroke="#141414" stroke-width="1.5"/>
 <circle cx="632" cy="355" r="6" fill="#c8302a" stroke="#141414" stroke-width="1.5"/>
 <circle cx="560" cy="330" r="30" fill="#c8302a" stroke="#141414" stroke-width="2"/>
 <text x="560" y="338.8" font-family="Anton, Impact, sans-serif" font-size="22" font-weight="400" letter-spacing="0" text-anchor="middle" fill="#efe6d2">Tony</text>
-<text x="560" y="380" font-family="Space Mono, ui-monospace, Menlo, monospace" font-size="11" font-weight="400" letter-spacing=".04em" text-anchor="middle" fill="#141414">BAJO VI · VOZ</text>
+<text class="es" x="560" y="380" font-family="Space Mono, ui-monospace, Menlo, monospace" font-size="11" font-weight="400" letter-spacing=".04em" text-anchor="middle" fill="#141414">BAJO VI · VOZ</text><text class="en" x="560" y="380" font-family="Space Mono, ui-monospace, Menlo, monospace" font-size="11" font-weight="400" letter-spacing=".04em" text-anchor="middle" fill="#141414">BASS VI · VOX</text>
 <circle cx="520" cy="300" r="6" fill="#c8302a" stroke="#141414" stroke-width="1.5"/>
 <rect x="511" y="338" width="18" height="14" fill="#efe6d2" stroke="#141414" stroke-width="2"/>
 <text x="520" y="348.5" font-family="Space Mono, ui-monospace, Menlo, monospace" font-size="8" font-weight="700" letter-spacing="0" text-anchor="middle" fill="#141414">DI</text>
 <polygon points="522,434 598,434 588,408 532,408" fill="#8fa3c0" stroke="#141414" stroke-width="2"/>
 <text x="560" y="426" font-family="Space Mono, ui-monospace, Menlo, monospace" font-size="9" font-weight="400" letter-spacing=".06em" text-anchor="middle" fill="#141414">Monitor</text>
 <rect x="20" y="460" width="760" height="40" fill="#141414"/>
-<text x="400" y="486" font-family="Space Mono, ui-monospace, Menlo, monospace" font-size="14" font-weight="400" letter-spacing=".3em" text-anchor="middle" fill="#efe6d2">PÚBLICO</text>
+<text class="es" x="400" y="486" font-family="Space Mono, ui-monospace, Menlo, monospace" font-size="14" font-weight="400" letter-spacing=".3em" text-anchor="middle" fill="#efe6d2">PÚBLICO</text><text class="en" x="400" y="486" font-family="Space Mono, ui-monospace, Menlo, monospace" font-size="14" font-weight="400" letter-spacing=".3em" text-anchor="middle" fill="#efe6d2">AUDIENCE</text>
 <circle cx="28" cy="530" r="6" fill="#c8302a" stroke="#141414" stroke-width="1.5"/>
-<text x="52" y="534" font-family="Space Mono, ui-monospace, Menlo, monospace" font-size="11" font-weight="400" letter-spacing="0" text-anchor="start" fill="#141414">Micrófono</text>
+<text class="es" x="52" y="534" font-family="Space Mono, ui-monospace, Menlo, monospace" font-size="11" font-weight="400" letter-spacing="0" text-anchor="start" fill="#141414">Micrófono</text><text class="en" x="52" y="534" font-family="Space Mono, ui-monospace, Menlo, monospace" font-size="11" font-weight="400" letter-spacing="0" text-anchor="start" fill="#141414">Microphone</text>
 <rect x="147.60000000000002" y="523" width="18" height="14" fill="#efe6d2" stroke="#141414" stroke-width="2"/>
 <text x="156.60000000000002" y="533.5" font-family="Space Mono, ui-monospace, Menlo, monospace" font-size="8" font-weight="700" letter-spacing="0" text-anchor="middle" fill="#141414">DI</text>
 <text x="178.60000000000002" y="534" font-family="Space Mono, ui-monospace, Menlo, monospace" font-size="11" font-weight="400" letter-spacing="0" text-anchor="start" fill="#141414">DI</text>
 <polygon points="221.40000000000003,538 245.40000000000003,538 240.40000000000003,522 226.40000000000003,522" fill="#8fa3c0" stroke="#141414" stroke-width="1.5"/>
-<text x="253.40000000000003" y="534" font-family="Space Mono, ui-monospace, Menlo, monospace" font-size="11" font-weight="400" letter-spacing="0" text-anchor="start" fill="#141414">Monitor de piso</text>
+<text class="es" x="253.40000000000003" y="534" font-family="Space Mono, ui-monospace, Menlo, monospace" font-size="11" font-weight="400" letter-spacing="0" text-anchor="start" fill="#141414">Monitor de piso</text><text class="en" x="253.40000000000003" y="534" font-family="Space Mono, ui-monospace, Menlo, monospace" font-size="11" font-weight="400" letter-spacing="0" text-anchor="start" fill="#141414">Floor wedge</text>
 <rect x="392.40000000000003" y="522" width="22" height="16" fill="#141414"/>
-<text x="424.40000000000003" y="534" font-family="Space Mono, ui-monospace, Menlo, monospace" font-size="11" font-weight="400" letter-spacing="0" text-anchor="start" fill="#141414">Ampli</text>
+<text class="es" x="424.40000000000003" y="534" font-family="Space Mono, ui-monospace, Menlo, monospace" font-size="11" font-weight="400" letter-spacing="0" text-anchor="start" fill="#141414">Ampli</text><text class="en" x="424.40000000000003" y="534" font-family="Space Mono, ui-monospace, Menlo, monospace" font-size="11" font-weight="400" letter-spacing="0" text-anchor="start" fill="#141414">Amp</text>
 </svg></div></div>
   </div>
 </section>
 
-<section class="top" style="border-bottom:0">
-  <div class="lab"><span>(04) Contacto</span><span>Booking y prensa</span></div>
-  <div class="in"><div><h1 style="font-size:clamp(60px,9vw,140px)">Escribinos</h1><p class="cmail"><a href="mailto:provinciapuntoprovincia@gmail.com" style="color:inherit">provinciapuntoprovincia@gmail.com</a></p></div></div>
+<section id="contacto" class="top" style="border-bottom:0">
+  <div class="lab"><span><span class="es">(05) Contacto</span><span class="en">(05) Contact</span></span><span><span class="es">Booking y prensa</span><span class="en">Booking &amp; press</span></span></div>
+  <div class="in"><div><h1 class="es">Escribinos</h1><h1 class="en">Write to us</h1><p class="cmail"><a href="mailto:provinciapuntoprovincia@gmail.com" style="color:inherit">provinciapuntoprovincia@gmail.com</a></p></div></div>
 </section>
 <footer><span>© Provincia 2026</span><span>San José, Costa Rica</span></footer>
+
+<script>
+  // ES / EN: same saved choice as the main site
+  function setLang(lang) {
+    document.documentElement.lang = lang;
+    document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+    try { localStorage.setItem("provincia-lang", lang); } catch (e) {}
+  }
+  document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
+  let initial = "es";
+  try { initial = localStorage.getItem("provincia-lang") || (navigator.language.startsWith("es") ? "es" : "en"); } catch (e) {}
+  setLang(initial);
+
+  // Copy buttons: copy the bio in the language on screen
+  document.querySelectorAll(".copy").forEach(btn => btn.addEventListener("click", async () => {
+    const box = btn.closest(".bio-v");
+    const text = [...box.querySelectorAll("p")].filter(p => p.offsetParent !== null).map(p => p.innerText.trim()).join("\n\n");
+    try { await navigator.clipboard.writeText(text); }
+    catch (e) { const t = document.createElement("textarea"); t.value = text; document.body.appendChild(t); t.select(); document.execCommand("copy"); t.remove(); }
+    btn.classList.add("done"); setTimeout(() => btn.classList.remove("done"), 1600);
+  }));
+</script>
 </body>
 </html>
