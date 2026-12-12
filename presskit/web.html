@@ -53,7 +53,8 @@
   .live .ph { min-height: 160px; }
   .live .vid { grid-column: span 2; border: 2px solid var(--ink); position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: var(--ink); }
   .live .vid video { width: 100%; height: 100%; object-fit: cover; }
-  .live .vid span { position: absolute; left: 10px; bottom: 10px; background: var(--paper); padding: 6px 10px; font-size: 11px; text-transform: uppercase; }
+  .live .vid.sm { grid-column: auto; align-self: start; }
+  .live .vid span { position: absolute; left: 10px; top: 10px; background: var(--paper); padding: 6px 10px; font-size: 11px; text-transform: uppercase; }
 
   .hl { list-style: none; }
   .hl li { padding: 3px 0; }
@@ -135,11 +136,11 @@
   </div>
 </section>
 
-<section>
+<section id="vivo">
   <div class="lab"><span>(04) En vivo</span><span>Video · rider</span></div>
   <div class="live">
-    <div class="vid"><video src="../assets/mejor.mp4" muted autoplay loop playsinline></video><span>mejor · video ↗</span></div>
-    <div class="ph"><b>FALTA · VIDEO EN VIVO</b>Una toma completa de una canción en vivo</div>
+    <div class="vid"><video src="../assets/en-vivo.mp4" poster="../assets/en-vivo.jpg" controls preload="metadata" playsinline></video><span>En vivo · Amón Solar</span></div>
+    <div class="vid sm"><video src="../assets/mejor.mp4" muted autoplay loop playsinline></video><span>mejor · video ↗</span></div>
     <div class="ph"><b>FALTA · STAGE PLOT</b>PDF descargable</div>
     <div class="ph"><b>FALTA · INPUT LIST</b>PDF descargable</div>
     <div class="ph"><b>FALTA · CITAS DE PRENSA</b>2–3 frases con medio y link</div>
