@@ -144,6 +144,10 @@
     padding: 14px 12px; text-decoration: none; text-transform: uppercase; display: flex; justify-content: space-between;
   }
   .platforms a:last-child:nth-child(3n+1) { grid-column: 1 / -1; }
+  .credits { margin-top: 22px; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 18px; font-size: 13px; line-height: 1.45; }
+  .credits dt { text-transform: uppercase; letter-spacing: .08em; font-size: 11px; padding-top: 2px; }
+  .credits dd { margin: 0; overflow-wrap: anywhere; }
+  .credits a { color: var(--accent); }
   .platforms a:hover { background: var(--accent); color: var(--paper); }
   .platforms a.todo { color: color-mix(in srgb, var(--ink) 45%, transparent); }
 
@@ -205,6 +209,8 @@
     .nav ul { display: none; }
     .listen, .about, .merch-grid { grid-template-columns: minmax(0, 1fr); }
     .platforms { grid-template-columns: minmax(0, 1fr); }
+    .credits { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+    .credits dd { margin-bottom: 8px; }
     .hero-card { left: var(--gutter); max-width: none; }
     .disco .hide-sm { display: none; }
   }
@@ -284,6 +290,11 @@
           <a href="https://tidal.com/album/574861673" target="_blank" rel="noopener">Tidal <i class="arr" aria-hidden="true"></i></a>
           <a href="https://provinciaprovincia.bandcamp.com/album/espantaperros" target="_blank" rel="noopener">Bandcamp <i class="arr" aria-hidden="true"></i></a>
         </div>
+        <dl class="credits">
+          <dt data-es="Producción" data-en="Produced by">Producción</dt><dd>Provincia <span data-es="y" data-en="&amp;">y</span> Adrián Poveda</dd>
+          <dt data-es="Grabación y mezcla" data-en="Recorded &amp; mixed by">Grabación y mezcla</dt><dd>Adrián Poveda <span data-es="en" data-en="at">en</span> Sonido Nuevo · <a href="https://www.instagram.com/sonido.nuevo/" target="_blank" rel="noopener">@sonido.nuevo</a></dd>
+          <dt data-es="Mastering" data-en="Mastered by">Mastering</dt><dd>Tom Langrish <span data-es="en" data-en="at">en</span> e1 duplication mastering · <a href="https://www.instagram.com/e1duplication.mastering/" target="_blank" rel="noopener">@e1duplication.mastering</a></dd>
+        </dl>
       </div>
     </div>
   </section>
