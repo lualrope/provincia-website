@@ -53,7 +53,9 @@
   .live .ph { min-height: 160px; }
   .live .vid { grid-column: span 2; border: 2px solid var(--ink); position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: var(--ink); }
   .live .vid video { width: 100%; height: 100%; object-fit: cover; }
-  .live .vid.sm { grid-column: auto; align-self: start; aspect-ratio: 4 / 5; }
+  .live .pair { grid-column: 1 / -1; display: flex; gap: 14px; align-items: stretch; }
+  .live .pair .vid { flex: 1.7778 1 0; min-width: 0; }
+  .live .pair .vid.sm { flex: 0.8 1 0; aspect-ratio: auto; }
   .live .vid span { position: absolute; left: 10px; top: 10px; background: var(--paper); padding: 6px 10px; font-size: 11px; text-transform: uppercase; }
 
   .hl { list-style: none; }
@@ -71,6 +73,9 @@
     .logos > div:nth-child(n+3) { border-top: 2px solid var(--ink); }
     .live { grid-template-columns: 1fr; }
     .live .vid { grid-column: auto; }
+    .live .pair { flex-direction: column; }
+    .live .pair .vid, .live .pair .vid.sm { flex: none; width: 100%; }
+    .live .pair .vid.sm { aspect-ratio: 4 / 5; }
   }
 </style>
 </head>
@@ -139,8 +144,10 @@
 <section id="vivo">
   <div class="lab"><span>(04) En vivo</span><span>Video · rider</span></div>
   <div class="live">
+    <div class="pair">
     <div class="vid"><video src="../assets/en-vivo.mp4" poster="../assets/en-vivo.jpg" controls preload="metadata" playsinline></video><span>En vivo · Amón Solar</span></div>
     <div class="vid sm"><video src="../assets/mejor.mp4" muted autoplay loop playsinline></video><span>mejor · video ↗</span></div>
+    </div>
     <div class="ph"><b>FALTA · STAGE PLOT</b>PDF descargable</div>
     <div class="ph"><b>FALTA · INPUT LIST</b>PDF descargable</div>
     <div class="ph"><b>FALTA · CITAS DE PRENSA</b>2–3 frases con medio y link</div>
