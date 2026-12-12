@@ -22,7 +22,8 @@
 
   /* 2 · bio */
   .bio { grid-template-columns: 420px 1fr; }
-  .bio figure { border-right: 2px solid var(--ink); }
+  .bio figure { position: relative; border-right: 2px solid var(--ink); }
+  .credit { position: absolute; left: 0; bottom: 0; background: var(--paper); color: var(--ink); font-size: 9px; letter-spacing: .08em; text-transform: uppercase; padding: 3px 6px; border-top: 1px solid var(--ink); border-right: 1px solid var(--ink); }
   .bio figure img { width: 100%; height: 100%; object-fit: cover; }
   .bio .txt { display: flex; flex-direction: column; }
   .bio .body { padding: 26px 30px; display: grid; grid-template-columns: 1fr 230px; gap: 28px; flex: 1; }
@@ -84,7 +85,7 @@
 
 <!-- 2 · Bio -->
 <div class="page a4l bio">
-  <figure><img src="../assets/provincia-en-vivo.jpg" alt=""></figure>
+  <figure><img src="../assets/provincia-en-vivo.jpg" alt=""><span class="credit">Foto: @reno__00</span></figure>
   <div class="txt">
     <div class="lab"><span>(01) Sobre la banda</span><span>San José, CR</span></div>
     <div class="body">
