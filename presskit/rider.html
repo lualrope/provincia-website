@@ -16,6 +16,7 @@
   .rider td { padding: 14px 12px; }
   .rider td:first-child { font-size: 22px; }
   .rider-notes { font-size: 13px; margin-top: 20px; }
+  .plot svg { display: block; width: 100%; height: auto; }
   .foot { background: var(--accent); color: var(--paper); padding: 16px 48px; display: flex; justify-content: space-between; font-size: 12px; }
 </style>
 </head>
@@ -31,7 +32,7 @@
         <tbody>
           <tr><td>Tony</td><td>Bajo, voz</td><td>Sí</td><td>Sí</td><td>1 voz<br>2 amp</td><td>Piso</td></tr>
           <tr><td>Leo</td><td>Guitarra eléctrica</td><td>Sí</td><td>No</td><td>1 amp</td><td>Piso</td></tr>
-          <tr><td>Luis</td><td>Batería</td><td>No</td><td>No</td><td>—</td><td>Piso</td></tr>
+          <tr><td>Luis</td><td>Batería</td><td>No</td><td>No</td><td>—</td><td>Piso / in ears</td></tr>
           <tr><td></td><td>Saxo</td><td>No</td><td>Sí</td><td>—</td><td>Piso</td></tr>
         </tbody>
       </table>
@@ -40,7 +41,64 @@
         <li>El saxo usa su micrófono inalámbrico.</li>
       </ul>
       <div class="kicker" style="margin:36px 0 10px">Stage plot</div>
-      <div class="ph" style="height:420px"><b>FALTA · STAGE PLOT</b>Dibujo de dónde va cada músico, los amplis y los monitores en el escenario</div>
+      <div class="plot"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" role="img" aria-label="Stage plot de Provincia: batería atrás al centro; al frente guitarra a la izquierda, saxo al centro y bajo con voz a la derecha">
+<rect x="20" y="20" width="760" height="440" fill="#efe6d2" stroke="#141414" stroke-width="3"/>
+<text x="36" y="44" font-family="Space Mono, ui-monospace, Menlo, monospace" font-size="10" font-weight="400" letter-spacing=".12em" text-anchor="start" fill="#141414">FONDO DEL ESCENARIO</text>
+<circle cx="400" cy="96" r="30" fill="#c8302a" stroke="#141414" stroke-width="2"/>
+<text x="400" y="105" font-family="Anton, Impact, sans-serif" font-size="22" font-weight="400" letter-spacing="0" text-anchor="middle" fill="#efe6d2">Luis</text>
+<text x="452" y="100" font-family="Space Mono, ui-monospace, Menlo, monospace" font-size="11" font-weight="400" letter-spacing=".04em" text-anchor="start" fill="#141414">BATERÍA</text>
+<circle cx="400" cy="186" r="26" fill="#efe6d2" stroke="#141414" stroke-width="2"/>
+<circle cx="374" cy="150" r="12" fill="#efe6d2" stroke="#141414" stroke-width="2"/>
+<circle cx="426" cy="150" r="12" fill="#efe6d2" stroke="#141414" stroke-width="2"/>
+<circle cx="458" cy="190" r="16" fill="#efe6d2" stroke="#141414" stroke-width="2"/>
+<circle cx="344" cy="182" r="12" fill="#efe6d2" stroke="#141414" stroke-width="2"/>
+<circle cx="332" cy="140" r="15" fill="none" stroke="#141414" stroke-width="1.5" stroke-dasharray="3 3"/>
+<circle cx="470" cy="142" r="15" fill="none" stroke="#141414" stroke-width="1.5" stroke-dasharray="3 3"/>
+<circle cx="496" cy="166" r="15" fill="none" stroke="#141414" stroke-width="1.5" stroke-dasharray="3 3"/>
+<polygon points="192,106 268,106 258,80 202,80" fill="#8fa3c0" stroke="#141414" stroke-width="2"/>
+<text x="230" y="98" font-family="Space Mono, ui-monospace, Menlo, monospace" font-size="9" font-weight="400" letter-spacing=".06em" text-anchor="middle" fill="#141414">Monitor</text>
+<text x="230" y="124" font-family="Space Mono, ui-monospace, Menlo, monospace" font-size="10" font-weight="400" letter-spacing="0" text-anchor="middle" fill="#141414">+ in ears</text>
+<rect x="110" y="140" width="120" height="56" fill="#141414"/>
+<text x="170.0" y="172.0" font-family="Space Mono, ui-monospace, Menlo, monospace" font-size="9.5" font-weight="400" letter-spacing=".04em" text-anchor="middle" fill="#efe6d2">AMPLI GUITARRA</text>
+<circle cx="170" cy="210" r="6" fill="#c8302a" stroke="#141414" stroke-width="1.5"/>
+<circle cx="170" cy="330" r="30" fill="#c8302a" stroke="#141414" stroke-width="2"/>
+<text x="170" y="339" font-family="Anton, Impact, sans-serif" font-size="22" font-weight="400" letter-spacing="0" text-anchor="middle" fill="#efe6d2">Leo</text>
+<text x="170" y="380" font-family="Space Mono, ui-monospace, Menlo, monospace" font-size="11" font-weight="400" letter-spacing=".04em" text-anchor="middle" fill="#141414">GUITARRA</text>
+<polygon points="132,434 208,434 198,408 142,408" fill="#8fa3c0" stroke="#141414" stroke-width="2"/>
+<text x="170" y="426" font-family="Space Mono, ui-monospace, Menlo, monospace" font-size="9" font-weight="400" letter-spacing=".06em" text-anchor="middle" fill="#141414">Monitor</text>
+<circle cx="400" cy="330" r="30" fill="#c8302a" stroke="#141414" stroke-width="2"/>
+<text x="400" y="339" font-family="Anton, Impact, sans-serif" font-size="22" font-weight="400" letter-spacing="0" text-anchor="middle" fill="#efe6d2">Saxo</text>
+<text x="400" y="380" font-family="Space Mono, ui-monospace, Menlo, monospace" font-size="11" font-weight="400" letter-spacing=".04em" text-anchor="middle" fill="#141414">INALÁMBRICO + DI</text>
+<rect x="437" y="301" width="18" height="14" fill="#efe6d2" stroke="#141414" stroke-width="2"/>
+<text x="446" y="311.5" font-family="Space Mono, ui-monospace, Menlo, monospace" font-size="8" font-weight="700" letter-spacing="0" text-anchor="middle" fill="#141414">DI</text>
+<polygon points="362,434 438,434 428,408 372,408" fill="#8fa3c0" stroke="#141414" stroke-width="2"/>
+<text x="400" y="426" font-family="Space Mono, ui-monospace, Menlo, monospace" font-size="9" font-weight="400" letter-spacing=".06em" text-anchor="middle" fill="#141414">Monitor</text>
+<rect x="548" y="140" width="104" height="56" fill="#141414"/>
+<text x="600.0" y="172.0" font-family="Space Mono, ui-monospace, Menlo, monospace" font-size="9.5" font-weight="400" letter-spacing=".04em" text-anchor="middle" fill="#efe6d2">AMPLI BAJO</text>
+<rect x="660" y="140" width="112" height="56" fill="#141414"/>
+<text x="716.0" y="172.0" font-family="Space Mono, ui-monospace, Menlo, monospace" font-size="9.5" font-weight="400" letter-spacing=".04em" text-anchor="middle" fill="#efe6d2">AMPLI GUIT. (BAJO)</text>
+<circle cx="600" cy="210" r="6" fill="#c8302a" stroke="#141414" stroke-width="1.5"/>
+<circle cx="716" cy="210" r="6" fill="#c8302a" stroke="#141414" stroke-width="1.5"/>
+<circle cx="640" cy="330" r="30" fill="#c8302a" stroke="#141414" stroke-width="2"/>
+<text x="640" y="339" font-family="Anton, Impact, sans-serif" font-size="22" font-weight="400" letter-spacing="0" text-anchor="middle" fill="#efe6d2">Tony</text>
+<text x="640" y="380" font-family="Space Mono, ui-monospace, Menlo, monospace" font-size="11" font-weight="400" letter-spacing=".04em" text-anchor="middle" fill="#141414">BAJO VI · VOZ</text>
+<circle cx="600" cy="300" r="6" fill="#c8302a" stroke="#141414" stroke-width="1.5"/>
+<rect x="677" y="293" width="18" height="14" fill="#efe6d2" stroke="#141414" stroke-width="2"/>
+<text x="686" y="303.5" font-family="Space Mono, ui-monospace, Menlo, monospace" font-size="8" font-weight="700" letter-spacing="0" text-anchor="middle" fill="#141414">DI</text>
+<polygon points="602,434 678,434 668,408 612,408" fill="#8fa3c0" stroke="#141414" stroke-width="2"/>
+<text x="640" y="426" font-family="Space Mono, ui-monospace, Menlo, monospace" font-size="9" font-weight="400" letter-spacing=".06em" text-anchor="middle" fill="#141414">Monitor</text>
+<rect x="20" y="460" width="760" height="40" fill="#141414"/>
+<text x="400" y="486" font-family="Space Mono, ui-monospace, Menlo, monospace" font-size="14" font-weight="400" letter-spacing=".3em" text-anchor="middle" fill="#efe6d2">PÚBLICO</text>
+<circle cx="28" cy="530" r="6" fill="#c8302a" stroke="#141414" stroke-width="1.5"/>
+<text x="52" y="534" font-family="Space Mono, ui-monospace, Menlo, monospace" font-size="11" font-weight="400" letter-spacing="0" text-anchor="start" fill="#141414">Micrófono</text>
+<rect x="147.60000000000002" y="523" width="18" height="14" fill="#efe6d2" stroke="#141414" stroke-width="2"/>
+<text x="156.60000000000002" y="533.5" font-family="Space Mono, ui-monospace, Menlo, monospace" font-size="8" font-weight="700" letter-spacing="0" text-anchor="middle" fill="#141414">DI</text>
+<text x="178.60000000000002" y="534" font-family="Space Mono, ui-monospace, Menlo, monospace" font-size="11" font-weight="400" letter-spacing="0" text-anchor="start" fill="#141414">DI</text>
+<polygon points="221.40000000000003,538 245.40000000000003,538 240.40000000000003,522 226.40000000000003,522" fill="#8fa3c0" stroke="#141414" stroke-width="1.5"/>
+<text x="253.40000000000003" y="534" font-family="Space Mono, ui-monospace, Menlo, monospace" font-size="11" font-weight="400" letter-spacing="0" text-anchor="start" fill="#141414">Monitor de piso</text>
+<rect x="392.40000000000003" y="522" width="22" height="16" fill="#141414"/>
+<text x="424.40000000000003" y="534" font-family="Space Mono, ui-monospace, Menlo, monospace" font-size="11" font-weight="400" letter-spacing="0" text-anchor="start" fill="#141414">Ampli</text>
+</svg></div>
   </div>
   <div class="foot"><span>Booking y producción: provinciapuntoprovincia@gmail.com</span><span>provinciaprovincia.com</span></div>
 </div>
