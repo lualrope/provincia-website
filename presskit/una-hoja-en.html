@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Provincia — One-sheet</title>
+<link rel="stylesheet" href="pk.css?v=2026121203">
+<style>
+  .logoimg { display: block; height: auto; }
+  img.ep { background: none; -webkit-mask: none; mask: none; height: auto; aspect-ratio: auto; }
+  @page { size: A4; margin: 0; }
+  .a4 { display: grid; grid-template-rows: 290px auto 1fr auto; }
+  .top { border-bottom: 2px solid var(--ink); }
+  .top .badge { position: absolute; top: 22px; left: 22px; background: var(--paper); border: 2px solid var(--ink); padding: 8px 12px; }
+  
+  .top .ep-card { position: absolute; right: 22px; bottom: 22px; width: 230px; background: var(--paper); border: 2px solid var(--ink); padding: 12px 14px; font-size: 10px; text-transform: uppercase; letter-spacing: .08em; }
+  .top .ep-card .ep { color: var(--accent); width: 100%; margin: 8px 0; }
+
+  .intro { display: grid; grid-template-columns: 1.35fr 1fr; border-bottom: 2px solid var(--ink); }
+  .intro > div { padding: 20px 22px; }
+  .intro > div + div { border-left: 2px solid var(--ink); }
+  .intro h1 { font-size: 30px; margin: 6px 0 8px; }
+  .intro p { font-size: 9.5px; line-height: 1.5; margin-bottom: 6px; }
+  .facts { width: 100%; border-collapse: collapse; font-size: 10.5px; }
+  .facts td { padding: 6px 0; border-bottom: 1px solid var(--ink); vertical-align: top; }
+  .facts td:first-child { text-transform: uppercase; letter-spacing: .08em; width: 40%; }
+  .facts .ph { padding: 4px 6px; display: inline-flex; }
+
+  .mid { display: grid; grid-template-columns: 220px 1fr; }
+  .mid figure { position: relative; border-right: 2px solid var(--ink); overflow: hidden; }
+  .credit { position: absolute; left: 0; bottom: 0; background: var(--paper); color: var(--ink); font-size: 8px; letter-spacing: .04em; padding: 3px 6px; border-top: 1px solid var(--ink); border-right: 1px solid var(--ink); }
+  .mid figure img { width: 100%; height: 100%; object-fit: cover; }
+  .mid .right { display: grid; grid-template-rows: auto 1fr; }
+  .disco { display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 2px solid var(--ink); }
+  .disco div { padding: 10px 14px; font-size: 10px; text-transform: uppercase; letter-spacing: .06em; }
+  .disco div + div { border-left: 2px solid var(--ink); }
+  .disco img { width: 110px; aspect-ratio: 1; object-fit: cover; border: 1px solid var(--ink); margin-bottom: 6px; }
+  .disco b { display: block; font-family: var(--display); font-weight: 400; font-size: 18px; letter-spacing: 0; text-transform: none; }
+  .hl { padding: 12px 14px; }
+  .hl ul { list-style: none; columns: 2; column-gap: 18px; margin-top: 8px; font-size: 9.5px; line-height: 1.35; }
+  .hl li { break-inside: avoid; border-bottom: 1px solid var(--ink); padding: 3px 0 4px; }
+  .hl b { display: block; font-weight: 700; }
+
+  .foot { background: var(--accent); color: var(--paper); display: grid; grid-template-columns: 1.4fr 1fr 1fr; font-size: 10.5px; }
+  .foot > div { padding: 14px 22px; }
+  .foot > div + div { border-left: 2px solid var(--paper); }
+  .foot .mail { font-size: 15px; font-weight: 700; margin-top: 6px; }
+  .foot p { line-height: 1.6; }
+</style>
+</head>
+<body>
+<div class="page a4">
+  <div class="hero top" data-w="0.3">
+    <img class="girl" src="../assets/chica.png" alt="">
+    <div class="badge"><div class="kicker">Press kit · 2026</div></div>
+    <div class="ep-card">New EP — 01.12.2026<img class="ep" src="../assets/espantaperros-logo.svg" alt="espantaperros">5 songs · 26 min</div>
+  </div>
+
+  <div class="intro">
+    <div>
+      <div class="kicker">(01) Bio</div>
+      <h1 class="disp">Post/jazz rock<br>from San José,<br>Costa Rica</h1>
+      <p>Provincia is a post/jazz rock and art rock band from Costa Rica, pairing loud, aggressive sounds with soft, melancholic melodies.</p>
+
+      <p>With Anthony Gutierrez on Bass VI and vocals, Leo Zúñiga on guitar and Luis Rodríguez on drums, Provincia brings a fresh approach: ideas that grow without sonic limits, shaped in shared jam sessions into passages that move through deep, raw emotion.</p>
+      <p>Their latest release, the EP espantaperros (December 2026), explores feelings that tie the inevitable and the personal to the social issues facing the region.</p>
+      <p>Since 2025, Provincia has played venues all over San José, from local festivals to shows alongside other bands in the scene, with a live set that gives audiences something fresh and emotional.</p>    </div>
+    <div>
+      <div class="kicker" style="margin-bottom:8px">(02) Facts</div>
+      <table class="facts">
+        <tr><td>Based in</td><td>San José, CR</td></tr>
+        <tr><td>Genre</td><td>post/jazz rock · art rock</td></tr>
+        <tr><td>Line-up</td><td>Anthony Gutierrez (bass VI, vocals) · Leo Zúñiga (guitar) · Luis Rodríguez (drums)</td></tr>
+        <tr><td>Since</td><td>2025</td></tr>
+        <tr><td>Latest</td><td>espantaperros (EP, 2026)</td></tr>
+        <tr><td>Live</td><td>Playing venues and festivals across San José since 2025</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="mid">
+    <figure><img src="../assets/provincia-en-vivo.jpg" alt=""><span class="credit">Photo: @reno__00</span></figure>
+    <div class="right">
+      <div class="disco">
+        <div><img src="../assets/espantaperros.jpg" alt=""><b>espantaperros</b>EP · 01.12.2026</div>
+        <div><img src="../assets/coma.jpg" alt=""><b>coma</b>Single · 31.10.2026</div>
+        <div><img src="../assets/dreampools.jpg" alt=""><b>dreampools</b>Single · 13.02.2026</div>
+      </div>
+      <div class="hl"><div class="kicker">(03) Live highlights</div><ul><li><b>espantaperros release show</b><span>Amón Solar · Nov 2026</span></li><li><b>Opening for Buaya Darat</b><span>Starview · Sep 2026</span></li><li><b>Festival 30</b><span>El Sótano · Aug 2026</span></li><li><b>Sharing the bill with Las Pyramides</b><span>El Sótano · Apr 2026</span></li><li><b>Sharing the bill with Beivi Sacris</b><span>El Sótano · Feb 2026</span></li><li><b>Festival Corrientes Alternas Vol. 1</b><span>Starview · Nov 2025</span></li><li><b>Espasmo Nervioso Fest</b><span>Amón Solar · May 2025</span></li></ul></div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <div><div class="kicker">Booking &amp; press</div><div class="mail">provinciapuntoprovincia@gmail.com</div></div>
+    <div><p>provinciaprovincia.com<br>@provincia.provincia</p></div>
+    <div><p>Spotify · Apple Music<br>Bandcamp · YouTube Music</p></div>
+  </div>
+</div>
+<script src="pk.js?v=2026121201"></script>
+</body>
+</html>
