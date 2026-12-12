@@ -14,7 +14,9 @@ a { color: inherit; }
 .a4 { width: 794px; height: 1123px; }
 .a4l { width: 1123px; height: 794px; }
 * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-@media print { body { background: none; } .page { margin: 0; break-after: page; } }
+@media print { html, body { background: none; overflow: hidden; } .page { margin: 0; break-after: page; } .a4l { width: 297mm; height: 210mm; } .a4 { width: 210mm; height: 297mm; } }
+/* the rotated logo wall must not spill past the page when printing to PDF */
+.page, .hero { clip-path: inset(0); }
 
 /* Wordmark drawn from the SVG so it can take any colour */
 .logo, .wl {
