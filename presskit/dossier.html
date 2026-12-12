@@ -61,6 +61,11 @@
   .live .left { display: grid; grid-template-rows: auto 1fr; border-right: 2px solid var(--ink); }
   .live .grid { display: grid; grid-template-columns: 1fr 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 14px; padding: 18px 22px 22px; }
   .live .grid .wide { grid-column: span 2; }
+  .ridercell .rider { font-size: 10px; }
+  .ridercell .rider th { padding: 5px 8px; font-size: 8.5px; }
+  .ridercell .rider td { padding: 5px 8px; }
+  .ridercell .rider td:first-child { font-size: 14px; }
+  .ridercell .rider-notes { font-size: 9.5px; margin-top: 8px; line-height: 1.5; }
   .vidcell { display: flex; flex-direction: column; border: 2px solid var(--ink); text-decoration: none; background: var(--paper); }
   .vidcell .shot { position: relative; display: block; border-bottom: 2px solid var(--ink); }
   .vidcell .shot img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
@@ -148,13 +153,24 @@
 <!-- 4 · En vivo + contacto -->
 <div class="page a4l live">
   <div class="left">
-    <div class="lab"><span>(03) En vivo</span><span>Rider y fotos</span></div>
+    <div class="lab"><span>(03) En vivo</span><span>Video · rider · fotos</span></div>
     <div class="grid">
       <div class="ph wide"><b>FALTA · FOTO DE PRENSA HORIZONTAL</b>Toda la banda, alta resolución (3000 px o más)</div>
-      <div class="ph"><b>FALTA · FOTO VERTICAL</b>Para afiches e Instagram</div>
-      <div class="ph"><b>FALTA · STAGE PLOT</b>Dónde va cada músico en el escenario</div>
-      <div class="ph"><b>FALTA · INPUT LIST / RIDER</b>Canales, micrófonos, amplis, monitores</div>
       <a class="vidcell" href="https://provinciaprovincia.com/presskit/web.html#vivo"><span class="shot"><img src="../assets/en-vivo.jpg" alt=""><i class="play"></i></span><span class="qr"><img src="qr-vivo.png" alt=""><span><b>Video en vivo</b>Amón Solar · 55 s<br>Escaneá o hacé clic</span></span></a>
+      <div class="ridercell wide"><div class="kicker" style="margin-bottom:8px">Input list</div><table class="rider">
+          <thead><tr><th></th><th>Instrumento</th><th>Amp</th><th>DI</th><th>Mic</th><th>Monitor</th></tr></thead>
+          <tbody>
+            <tr><td>Tony</td><td>Bajo, voz</td><td>Sí</td><td>No</td><td>1 voz<br>2 amp</td><td>Piso</td></tr>
+            <tr><td>Leo</td><td>Guitarra eléctrica</td><td>Sí</td><td>No</td><td>1 amp</td><td>Piso</td></tr>
+            <tr><td>Lucho</td><td>Batería</td><td>No</td><td>No</td><td>—</td><td>Piso</td></tr>
+            <tr><td></td><td>Saxo</td><td>No</td><td>Sí</td><td>—</td><td>Piso</td></tr>
+          </tbody>
+        </table>
+        <ul class="rider-notes">
+          <li>El bajo sale por dos amplis (uno de bajo y otro de guitarra).</li>
+          <li>El saxo usa su micrófono inalámbrico y sale de una pedalera al DI.</li>
+        </ul></div>
+      <div class="ph"><b>FALTA · STAGE PLOT</b>Dónde va cada músico en el escenario</div>
     </div>
   </div>
   <div class="contact">

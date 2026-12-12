@@ -44,3 +44,11 @@ a { color: inherit; }
   background: repeating-linear-gradient(-45deg, transparent 0 10px, color-mix(in srgb, var(--accent) 7%, transparent) 10px 20px);
 }
 .ph b { font-weight: 700; letter-spacing: .1em; }
+
+/* Technical rider / input list */
+.rider { width: 100%; border-collapse: collapse; font-size: 12px; }
+.rider th { text-align: left; font-weight: 400; font-size: 10px; letter-spacing: .1em; text-transform: uppercase; padding: 8px 10px; background: var(--ink); color: var(--paper); }
+.rider td { padding: 10px; border-bottom: 1px solid var(--ink); vertical-align: top; }
+.rider td:first-child { font-family: var(--display); font-size: 17px; line-height: 1; }
+.rider-notes { list-style: none; margin-top: 12px; font-size: 11px; line-height: 1.6; }
+.rider-notes li::before { content: "— "; color: var(--accent); }
