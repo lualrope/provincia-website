@@ -16,7 +16,9 @@
   .wall, .girl-wrap { position: absolute; inset: 0; }
   .girl-wrap { display: flex; justify-content: center; align-items: flex-end; pointer-events: none; }
   .girl-wrap img { height: 104%; margin-bottom: -2%; }
-  .wall { z-index: 1; }
+  #wallBack { z-index: 0; }
+  .girl-wrap { z-index: 1; }
+  #wall { z-index: 2; }
   .logo {
     position: absolute; aspect-ratio: 7320 / 2377; background-color: var(--accent); will-change: transform, opacity;
     -webkit-mask: url("assets/logo.svg") center / contain no-repeat; mask: url("assets/logo.svg") center / contain no-repeat;
@@ -39,6 +41,7 @@
 <body>
 
 <div class="stage" id="stage">
+  <div class="wall" id="wallBack"></div>
   <div class="girl-wrap" id="girlWrap"><img id="girl" alt=""></div>
   <div class="wall" id="wall"></div>
 </div>
@@ -63,10 +66,15 @@
   </label>
   <label>Muro
     <select name="wall">
-      <option value="A">A · Columna</option><option value="B" selected>B · Ladrillo</option><option value="C">C · Pila</option>
+      <option value="A">A · Columna</option><option value="B">B · Ladrillo</option><option value="C">C · Pila</option>
       <option value="D">D · Crescendo</option><option value="E">E · Mosaico</option><option value="F">F · Gigante</option>
-      <option value="G">G · Diagonal</option><option value="H">H · Espejo</option><option value="I">I · Abanico</option>
+      <option value="G" selected>G · Diagonal (la de ahora)</option><option value="H">H · Espejo</option><option value="I">I · Abanico</option>
       <option value="J">J · Columnas</option>
+    </select>
+  </label>
+  <label>Capas
+    <select name="layer">
+      <option value="mix">Filas intercaladas: delante / detrás</option><option value="front">Todo delante de la chica</option>
     </select>
   </label>
   <label>Chica
@@ -129,7 +137,7 @@ const layouts = {
   J(f, W, H) { brick(box(f, H, W, (W - H) / 2, (H - W) / 2, 90), H, W, W > 600 ? W * 0.36 : W * 0.85); },
 };
 
-const stage = document.getElementById("stage"), wall = document.getElementById("wall");
+const stage = document.getElementById("stage"), wall = document.getElementById("wall"), back = document.getElementById("wallBack");
 const girl = document.getElementById("girl"), girlWrap = document.getElementById("girlWrap");
 const form = document.getElementById("controls");
 let logos = [], rows = [];
@@ -139,10 +147,14 @@ const home = el => el.parentElement.classList.contains("w1") ? el.parentElement.
 
 function build() {
   const W = stage.clientWidth, H = stage.clientHeight;
-  wall.innerHTML = "";
+  wall.innerHTML = ""; back.innerHTML = "";
   layouts[form.wall.value](wall, W, H);
   if (form.fx.value === "slide" || form.fx.value === "drift") padRows();
+  // Interleaved: a copy of the wall sits behind the girl; each row shows in only one of the two copies
+  const mix = form.layer.value === "mix";
+  if (mix) back.innerHTML = wall.innerHTML;
   collect();
+  for (const l of logos) l.el.style.visibility = mix && back.contains(l.el) !== (l.row % 2 === 1) ? "hidden" : "";
   const g = form.girl.value;
   girlWrap.style.display = g === "no" ? "none" : "flex";
   if (g !== "no") girl.src = { color: "assets/chica.png", rojo: "assets/chica-roja.png", bn: "assets/chica-bn.png" }[g];
@@ -174,10 +186,10 @@ function padRows() {
 
 function collect() {
   const W = stage.clientWidth, H = stage.clientHeight, rowIndex = new Map();
-  logos = [...wall.querySelectorAll(".logo")].map(el => {
+  logos = [...wall.querySelectorAll(".logo"), ...back.querySelectorAll(".logo")].map(el => {
     const c = home(el), cw = c.clientWidth || W, ch = c.clientHeight || H;
     const x = el.offsetLeft + el.offsetWidth / 2 - cw / 2, y = el.offsetTop + el.offsetHeight / 2 - ch / 2;
-    const k2 = (c === wall ? "w" : "") + el.style.top;
+    const k2 = (c === wall || c === back ? "w" : "") + el.style.top; // same key in both copies, so a row keeps one index
     if (!rowIndex.has(k2)) rowIndex.set(k2, rowIndex.size);
     const row = rowIndex.get(k2);
     return { el, x, y, row, w: el.offsetWidth, h: el.offsetHeight, base: el.dataset.base || "",
