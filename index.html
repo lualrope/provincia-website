@@ -148,7 +148,9 @@
   .credits dt { text-transform: uppercase; letter-spacing: .08em; font-size: 11px; padding-top: 2px; }
   .credits dd { margin: 0; overflow-wrap: anywhere; }
   .credits a { color: var(--accent); }
-  .credits .sep { margin-top: 14px; }
+  .credits-wrap { margin-top: 22px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 24px; }
+  .credits-wrap .credits { margin-top: 0; grid-template-columns: minmax(0, 1fr); gap: 0; align-content: start; }
+  .credits-wrap .credits dd { margin-bottom: 8px; }
   .platforms a:hover { background: var(--accent); color: var(--paper); }
   .platforms a.todo { color: color-mix(in srgb, var(--ink) 45%, transparent); }
 
@@ -216,7 +218,7 @@
     .platforms { grid-template-columns: minmax(0, 1fr); }
     .credits { grid-template-columns: minmax(0, 1fr); gap: 2px; }
     .credits dd { margin-bottom: 8px; }
-    .credits dd.sep { margin-top: 0; }
+    .credits-wrap { grid-template-columns: minmax(0, 1fr); }
     .hero-card { left: var(--gutter); max-width: none; }
     .disco .hide-sm { display: none; }
   }
@@ -266,7 +268,7 @@
 
 <main>
   <section id="escuchar">
-    <div class="label"><span data-es="(01) Escuchar" data-en="(01) Listen">(01) Escuchar</span><span>espantaperros — EP — 2026</span></div>
+    <div class="label"><span data-es="(01) Escuchar" data-en="(01) Listen">(01) Escuchar</span><span class="stars" aria-hidden="true">★☆☆☆☆</span></div>
     <div class="listen">
       <video class="cover" src="assets/mejor.mp4" poster="assets/espantaperros.jpg" autoplay muted loop playsinline preload="metadata"
         aria-label="Tracklist animado de espantaperros" width="720" height="900"></video>
@@ -296,22 +298,26 @@
           <a href="https://tidal.com/album/574861673" target="_blank" rel="noopener">Tidal <i class="arr" aria-hidden="true"></i></a>
           <a href="https://provinciaprovincia.bandcamp.com/album/espantaperros" target="_blank" rel="noopener">Bandcamp <i class="arr" aria-hidden="true"></i></a>
         </div>
+        <div class="credits-wrap">
         <dl class="credits">
           <dt data-es="Producción" data-en="Produced by">Producción</dt><dd>Provincia <span data-es="y" data-en="&amp;">y</span> Adrián Poveda</dd>
           <dt data-es="Grabación y mezcla" data-en="Recorded &amp; mixed by">Grabación y mezcla</dt><dd>Adrián Poveda <span data-es="en" data-en="at">en</span> Sonido Nuevo · <a href="https://www.instagram.com/sonido.nuevo/" target="_blank" rel="noopener">@sonido.nuevo</a></dd>
           <dt data-es="Mastering" data-en="Mastered by">Mastering</dt><dd>Tom Langrish <span data-es="en" data-en="at">en</span> e1 duplication mastering · <a href="https://www.instagram.com/e1duplication.mastering/" target="_blank" rel="noopener">@e1duplication.mastering</a></dd>
-          <dt class="sep" data-es="Voces" data-en="Vocals">Voces</dt><dd class="sep">Anthony Gutierrez</dd>
+        </dl>
+        <dl class="credits">
+          <dt data-es="Voces" data-en="Vocals">Voces</dt><dd>Anthony Gutierrez</dd>
           <dt data-es="Bajo VI" data-en="Bass VI">Bajo VI</dt><dd>Anthony Gutierrez</dd>
           <dt data-es="Guitarra eléctrica" data-en="Electric guitar">Guitarra eléctrica</dt><dd>Leo Zúñiga</dd>
           <dt data-es="Batería" data-en="Drums">Batería</dt><dd>Luis Rodríguez</dd>
           <dt data-es="Saxofón tenor" data-en="Tenor saxophone">Saxofón tenor</dt><dd>Xavier Quesada</dd>
         </dl>
+        </div>
       </div>
     </div>
   </section>
 
   <section id="discografia">
-    <div class="label"><span data-es="(02) Discografía" data-en="(02) Releases">(02) Discografía</span><span>2026 —</span></div>
+    <div class="label"><span data-es="(02) Discografía" data-en="(02) Releases">(02) Discografía</span><span class="stars" aria-hidden="true">☆★☆☆☆</span></div>
     <table class="disco">
       <thead>
         <tr>
@@ -349,7 +355,7 @@
   </section>
 
   <section id="prensa">
-    <div class="label"><span data-es="(03) Sobre / Prensa" data-en="(03) About / Press">(03) Sobre / Prensa</span><span>San José, Costa Rica</span></div>
+    <div class="label"><span data-es="(03) Sobre / Prensa" data-en="(03) About / Press">(03) Sobre / Prensa</span><span class="stars" aria-hidden="true">☆☆★☆☆</span></div>
     <h2 data-es="Post/jazz rock" data-en="Post/jazz rock">Post/jazz rock</h2>
     <div class="about">
       <figure class="band-photo">
@@ -378,7 +384,7 @@
   </section>
 
   <section id="tienda" class="merch">
-    <div class="label"><span data-es="(04) Tienda" data-en="(04) Merch">(04) Tienda</span><span data-es="Camisetas · vinilo · más" data-en="Shirts · vinyl · more">Camisetas · vinilo · más</span></div>
+    <div class="label"><span data-es="(04) Tienda" data-en="(04) Merch">(04) Tienda</span><span class="stars" aria-hidden="true">☆☆☆★☆</span></div>
     <div class="pronto" aria-hidden="true"><span>Pronto</span><span>Soon</span><span>Pronto</span><span>Soon</span></div>
     <p class="sr-only" data-es="Tienda: pronto." data-en="Merch: coming soon.">Tienda: pronto.</p>
     <div class="merch-grid">
@@ -393,7 +399,7 @@
   </section>
 
   <section id="seguir" class="follow">
-    <div class="label"><span data-es="(05) Seguir" data-en="(05) Follow">(05) Seguir</span><span>★☆</span></div>
+    <div class="label"><span data-es="(05) Seguir" data-en="(05) Follow">(05) Seguir</span><span class="stars" aria-hidden="true">☆☆☆☆★</span></div>
     <h2 data-es="No te lo perdás" data-en="Stay close">No te lo perdás</h2>
     <p data-es="Seguinos en Bandcamp y te llega un correo con cada lanzamiento nuevo. En Instagram, el día a día de la banda."
        data-en="Follow us on Bandcamp and you'll get an email with every new release. On Instagram, the band day to day.">Seguinos en Bandcamp y te llega un correo con cada lanzamiento nuevo. En Instagram, el día a día de la banda.</p>
@@ -445,6 +451,27 @@
   let initial = "es";
   try { initial = localStorage.getItem("provincia-lang") || (navigator.language.startsWith("es") ? "es" : "en"); } catch (e) {}
   setLang(initial);
+
+  // Listen: size the video column so the video is as tall as the column beside it (the video is 4:5, cropping would cut the song titles).
+  (() => {
+    const grid = document.querySelector(".listen"), video = grid && grid.querySelector("video.cover"), side = video && video.nextElementSibling;
+    if (!side) return;
+    const fit = () => {
+      grid.style.gridTemplateColumns = "";
+      if (getComputedStyle(grid).gridTemplateColumns.split(" ").length < 2) return; // stacked on mobile
+      const gap = parseFloat(getComputedStyle(grid).columnGap) || 0, total = grid.clientWidth - gap;
+      const set = w => { grid.style.gridTemplateColumns = w + "px minmax(0, 1fr)"; return side.getBoundingClientRect().height * 0.8 - w; };
+      let lo = total * 0.3, hi = Math.min(total * 0.58, total - 470); // widest the video column may get
+      if (set(hi) > 0) return;               // side column too tall even then: keep the widest
+      for (let i = 0; i < 14; i++) { const mid = (lo + hi) / 2; if (set(mid) > 0) lo = mid; else hi = mid; }
+      set(lo);
+    };
+    let t; const later = () => { clearTimeout(t); t = setTimeout(fit, 60); };
+    addEventListener("resize", later); addEventListener("load", fit);
+    if (document.fonts) document.fonts.ready.then(fit);
+    document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", later));
+    fit();
+  })();
 </script>
 </body>
 </html>
