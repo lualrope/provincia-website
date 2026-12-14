@@ -122,14 +122,49 @@
   .logos .lk a { color: inherit; }
   .bio-v > div.es p:first-child, .bio-v > div.en p:first-child { padding-top: 12px; }
   @media (max-width: 760px) { nav ul { display: none; } }
+
+  /* ── Mobile menu (☰), same as the main site ── */
+  .nright { display: flex; align-items: center; gap: 8px; }
+  .mnav-btn, .mpanel { display: none; }
+  @media (max-width: 760px) {
+    .mnav-btn { display: grid; place-items: center; width: 30px; height: 26px; padding: 0; font: 400 18px/1 var(--mono); background: var(--ink); color: var(--paper); border: 0; cursor: pointer; }
+    .mpanel.open { display: flex; position: fixed; inset: 0; z-index: 30; background: var(--paper); flex-direction: column; justify-content: center; padding: 80px var(--g) 40px; overflow-y: auto; }
+    .mpanel .mclose { position: absolute; top: 14px; right: var(--g); width: 36px; height: 36px; padding: 0; font: 400 26px/1 var(--mono); background: none; border: 0; color: var(--ink); cursor: pointer; }
+    .mpanel .mclose:hover { color: var(--accent); }
+    .mpanel .mlogo { position: absolute; top: 14px; left: var(--g); color: var(--accent); line-height: 0; }
+    .mpanel .mlogo .logo { width: 110px; }
+    .mpanel ol { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
+    .mpanel li { border-bottom: 2px solid var(--ink); }
+    .mpanel ol a { display: flex; justify-content: space-between; align-items: baseline; padding: 14px 0 10px; text-decoration: none; color: var(--ink); font-family: var(--display); text-transform: uppercase; font-size: 46px; line-height: 1; }
+    .mpanel ol a small { font: 400 12px var(--mono); }
+    .mpanel ol a:hover, .mpanel ol a:active { color: var(--accent); }
+    .mpanel .mfoot { margin: 22px 0 0; font-size: 12px; text-transform: uppercase; }
+    .mpanel .mfoot a { color: inherit; }
+    body.menu-open { overflow: hidden; }
+  }
 </style>
 </head>
 <body>
 <nav>
   <a class="mk" href="../" aria-label="Provincia"><span class="logo"></span></a>
   <ul><li><a href="#bio">Bio</a></li><li><a href="#fotos"><span class="es">Fotos</span><span class="en">Photos</span></a></li><li><a href="#logos">Logos</a></li><li><a href="#vivo"><span class="es">En vivo</span><span class="en">Live</span></a></li><li><a href="#contacto"><span class="es">Contacto</span><span class="en">Contact</span></a></li></ul>
-  <div class="lang" role="group" aria-label="Idioma / Language"><button type="button" data-lang="es" aria-pressed="true">ES</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
+  <div class="nright">
+    <div class="lang" role="group" aria-label="Idioma / Language"><button type="button" data-lang="es" aria-pressed="true">ES</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
+    <button type="button" class="mnav-btn" aria-label="Menú / Menu" aria-expanded="false" aria-controls="mpanel">☰</button>
+  </div>
 </nav>
+<div class="mpanel" id="mpanel" role="dialog" aria-modal="true" aria-label="Menú / Menu">
+  <a class="mlogo" href="../" aria-label="Provincia"><span class="logo" aria-hidden="true"></span></a>
+  <button type="button" class="mclose" aria-label="Cerrar / Close">×</button>
+  <ol>
+    <li><a href="#bio"><span><span class="es">Bio</span><span class="en">Bio</span></span><small>(01)</small></a></li>
+    <li><a href="#fotos"><span><span class="es">Fotos</span><span class="en">Photos</span></span><small>(02)</small></a></li>
+    <li><a href="#logos"><span><span class="es">Logos</span><span class="en">Logos</span></span><small>(03)</small></a></li>
+    <li><a href="#vivo"><span><span class="es">En vivo</span><span class="en">Live</span></span><small>(04)</small></a></li>
+    <li><a href="#contacto"><span><span class="es">Contacto</span><span class="en">Contact</span></span><small>(05)</small></a></li>
+  </ol>
+  <p class="mfoot"><a href="mailto:provinciapuntoprovincia@gmail.com">provinciapuntoprovincia@gmail.com</a></p>
+</div>
 
 <section class="top">
   <div class="in">
@@ -325,6 +360,17 @@
                        : '<span class="es">Ver más fotos (8)</span><span class="en">See more photos (8)</span> ↓';
     if (!open) document.getElementById("fotos").scrollIntoView();
   });
+})();
+</script>
+<script>
+// Mobile menu (☰)
+(() => {
+  const btn = document.querySelector(".mnav-btn"), panel = document.getElementById("mpanel");
+  const set = open => { panel.classList.toggle("open", open); document.body.classList.toggle("menu-open", open); btn.setAttribute("aria-expanded", open); if (open) panel.querySelector(".mclose").focus(); };
+  btn.addEventListener("click", () => set(true));
+  panel.querySelector(".mclose").addEventListener("click", () => { set(false); btn.focus(); });
+  panel.querySelectorAll("a").forEach(a => a.addEventListener("click", () => set(false)));
+  addEventListener("keydown", e => { if (e.key === "Escape" && panel.classList.contains("open")) { set(false); btn.focus(); } });
 })();
 </script>
 </body>
