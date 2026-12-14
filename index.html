@@ -105,6 +105,13 @@
     background: var(--paper); border: 2px solid var(--ink);
     padding: 12px 14px; max-width: 300px; text-transform: uppercase; font-size: 12px;
   }
+  .hero-card .card-close {
+    position: absolute; top: -2px; right: -2px; width: 26px; height: 26px; padding: 0;
+    display: grid; place-items: center; font: 400 18px/1 var(--mono); cursor: pointer;
+    background: var(--paper); color: var(--ink); border: 2px solid var(--ink);
+  }
+  .hero-card .card-close:hover { background: var(--accent); border-color: var(--accent); color: var(--paper); }
+  .hero-card.closed { display: none; }
   .hero-card .ep-logo { display: block; width: 230px; max-width: 100%; height: auto; margin: 10px 0 10px; }
   .ep-title { margin: 0 0 20px; line-height: 0; }
   .ep-title img { width: 100%; max-width: 560px; height: auto; }
@@ -294,6 +301,7 @@
   <div class="wall" aria-hidden="true" id="wall"></div>
   <h1 class="sr-only">Provincia</h1>
   <div class="hero-card">
+    <button type="button" class="card-close" aria-label="Cerrar" data-es-aria="Cerrar" data-en-aria="Close">×</button>
     <span data-es="Nuevo EP — 01.12.2026" data-en="New EP — 12.01.2026">Nuevo EP — 01.12.2026</span>
     <img class="ep-logo" src="assets/espantaperros-logo.svg" alt="espantaperros" width="7033" height="1081">
     <span data-es="5 canciones · 26 min" data-en="5 songs · 26 min">5 canciones · 26 min</span><br>
@@ -504,6 +512,7 @@
     document.documentElement.lang = lang;
     document.querySelectorAll("[data-" + lang + "]").forEach(el => { el.textContent = el.dataset[lang]; });
     document.querySelectorAll("[data-" + lang + "-alt]").forEach(el => { el.alt = el.getAttribute("data-" + lang + "-alt"); });
+    document.querySelectorAll("[data-" + lang + "-aria]").forEach(el => el.setAttribute("aria-label", el.getAttribute("data-" + lang + "-aria")));
     document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
     try { localStorage.setItem("provincia-lang", lang); } catch (e) {}
   }
@@ -568,6 +577,10 @@
   });
   document.addEventListener("click", e => { if (e.target.closest("[data-lang], .lang button")) setTimeout(() => document.querySelectorAll(".product").forEach(refresh), 0); });
 })();
+</script>
+<script>
+// Hero: the espantaperros box can be closed to see the whole wall
+document.querySelector(".card-close").addEventListener("click", e => e.currentTarget.parentElement.classList.add("closed"));
 </script>
 </body>
 </html>
