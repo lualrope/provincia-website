@@ -9,7 +9,7 @@
   .logoimg { display: block; height: auto; }
   img.ep { background: none; -webkit-mask: none; mask: none; height: auto; aspect-ratio: auto; }
   @page { size: A4; margin: 0; }
-  .a4 { display: grid; grid-template-rows: 290px auto 1fr auto; }
+  .a4 { display: grid; grid-template-rows: 262px auto 1fr auto; }
   .top { border-bottom: 2px solid var(--ink); }
   .top .badge { position: absolute; top: 22px; left: 22px; background: var(--paper); border: 2px solid var(--ink); padding: 8px 12px; }
   
@@ -42,10 +42,13 @@
   .hl b { display: block; font-weight: 700; }
 
   .foot { background: var(--accent); color: var(--paper); display: grid; grid-template-columns: 1.4fr 1fr 1fr; font-size: 10.5px; }
-  .foot > div { padding: 14px 22px; }
+  .foot > div { padding: 12px 22px; }
   .foot > div + div { border-left: 2px solid var(--paper); }
-  .foot .mail { font-size: 15px; font-weight: 700; margin-top: 6px; }
+  .foot .links { list-style: none; font-size: 12px; font-weight: 700; line-height: 1.55; margin-top: 6px; }
+  .foot .links li::before { content: "• "; }
+  .foot .links a { color: inherit; text-decoration: none; }
   .foot p { line-height: 1.6; }
+  .foot p a { color: inherit; text-decoration: none; }
 </style>
 </head>
 <body>
@@ -91,9 +94,9 @@
   </div>
 
   <div class="foot">
-    <div><div class="kicker">Booking &amp; press</div><div class="mail">provinciapuntoprovincia@gmail.com</div></div>
-    <div><p>provinciaprovincia.com<br>@provincia.provincia</p></div>
-    <div><p>Spotify · Apple Music<br>Bandcamp · YouTube Music</p></div>
+    <div><div class="kicker">Booking &amp; press</div><ul class="links"><li><a href="mailto:provinciapuntoprovincia@gmail.com">provinciapuntoprovincia@gmail.com ↗</a></li><li><a href="https://wa.me/50687031171">WhatsApp ↗</a></li><li><a href="https://ig.me/m/provincia.provincia">Instagram DM ↗</a></li></ul></div>
+    <div><p><a href="https://provinciaprovincia.com">provinciaprovincia.com</a><br><a href="https://www.instagram.com/provincia.provincia/">@provincia.provincia</a></p></div>
+    <div><p><a href="https://open.spotify.com/album/04s9nkfLlru75KUXo8dNiC">Spotify</a> · <a href="https://music.apple.com/us/album/espantaperros-ep/6829112813">Apple Music</a><br><a href="https://provinciaprovincia.bandcamp.com/album/espantaperros">Bandcamp</a> · <a href="https://music.youtube.com/playlist?list=OLAK5uy_n0Xj4eeOLI9d5-LTvTkeMCD1uJ4ZlInf0">YouTube Music</a></p></div>
   </div>
 </div>
 <script src="pk.js?v=2026121201"></script>
