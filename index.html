@@ -169,6 +169,9 @@
   .facts { margin-top: 24px; }
   .facts a { overflow-wrap: anywhere; }
   .facts a:hover { color: var(--accent); }
+  .blist { list-style: none; margin: 0; padding: 0; }
+  .blist li { padding-left: 1em; position: relative; }
+  .blist li::before { content: "•"; position: absolute; left: 0; }
   .about p.lead { font-size: clamp(20px, 2.4vw, 30px); line-height: 1.25; margin: 0 0 24px; font-family: var(--mono); }
   .facts { width: 100%; border-collapse: collapse; }
   .facts td { padding: 8px 0; border-bottom: 1px solid var(--ink); vertical-align: top; }
@@ -364,7 +367,7 @@
           <tr><td data-es="Formación" data-en="Line-up">Formación</td><td data-es="Anthony Gutierrez (bajo VI, voz) · Leo Zúñiga (guitarra) · Luis Rodríguez (batería)" data-en="Anthony Gutierrez (bass VI, vocals) · Leo Zúñiga (guitar) · Luis Rodríguez (drums)">Anthony Gutierrez (bajo VI, voz) · Leo Zúñiga (guitarra) · Luis Rodríguez (batería)</td></tr>
           <tr><td data-es="Desde" data-en="Since">Desde</td><td>2025</td></tr>
           <tr><td data-es="Último" data-en="Latest">Último</td><td>espantaperros (EP, 2026)</td></tr>
-          <tr><td data-es="Booking" data-en="Booking">Booking</td><td><a href="mailto:provinciapuntoprovincia@gmail.com">provinciapuntoprovincia@gmail.com</a><br><a href="https://wa.me/50687031171" target="_blank" rel="noopener">WhatsApp</a> · <a href="https://ig.me/m/provincia.provincia" target="_blank" rel="noopener">Instagram DM</a></td></tr>
+          <tr><td data-es="Booking" data-en="Booking">Booking</td><td><ul class="blist"><li><a href="mailto:provinciapuntoprovincia@gmail.com">provinciapuntoprovincia@gmail.com</a></li><li><a href="https://wa.me/50687031171" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="https://ig.me/m/provincia.provincia" target="_blank" rel="noopener">Instagram DM</a></li></ul></td></tr>
         </table>
         <div class="press-links">
           <a href="presskit/">Press kit <i class="arr" aria-hidden="true"></i></a>
