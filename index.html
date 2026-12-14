@@ -167,6 +167,15 @@
   .disco a:hover { color: var(--accent); }
 
   /* About / press */
+  .band-wide { margin: 0 0 var(--gutter); border: 2px solid var(--ink); position: relative; }
+  .band-wide img { width: 100%; height: auto; display: block; }
+  .band-wide figcaption, .gallery-cred { font-size: 12px; text-transform: uppercase; }
+  .band-wide figcaption { position: absolute; right: 0; bottom: 0; background: var(--paper); border-top: 2px solid var(--ink); border-left: 2px solid var(--ink); padding: 5px 9px; }
+  .band-wide a, .gallery-cred a { color: inherit; }
+  .band-wide a:hover, .gallery-cred a:hover { color: var(--accent); }
+  .gallery { display: grid; grid-auto-flow: column; grid-auto-columns: clamp(180px, 22vw, 300px); gap: 12px; overflow-x: auto; margin-top: calc(var(--gutter) * 1.5); padding-bottom: 10px; scroll-snap-type: x mandatory; }
+  .gallery img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; display: block; border: 2px solid var(--ink); scroll-snap-align: start; }
+  .gallery-cred { margin: 6px 0 0; }
   .band-photo { margin: 0; border: 2px solid var(--ink); position: relative; align-self: start; }
   .band-photo img { width: 100%; height: auto; display: block; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 85%; }
   .about { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--gutter); }
@@ -392,6 +401,11 @@
   <section id="prensa">
     <div class="label"><span data-es="(03) Sobre / Prensa" data-en="(03) About / Press">(03) Sobre / Prensa</span><span class="stars" aria-hidden="true">☆☆★☆☆</span></div>
     <h2 data-es="Post/jazz rock" data-en="Post/jazz rock">Post/jazz rock</h2>
+    <figure class="band-wide">
+      <img src="assets/armxndive/banda-completa.jpg" width="1080" height="674" loading="lazy"
+        alt="Provincia en vivo: la banda completa vista desde el público" data-es-alt="Provincia en vivo: la banda completa vista desde el público" data-en-alt="Provincia live: the full band seen from the crowd">
+      <figcaption><span data-es="Foto" data-en="Photo">Foto</span>: <a href="https://www.instagram.com/armxndive_/" target="_blank" rel="noopener">@armxndive_</a></figcaption>
+    </figure>
     <div class="about">
       <figure class="band-photo">
         <img src="assets/provincia-en-vivo.jpg" width="999" height="1500" loading="lazy"
@@ -416,6 +430,16 @@
         </div>
       </div>
     </div>
+    <div class="gallery" tabindex="0" role="region" aria-label="Fotos en vivo · Live photos">
+      <img src="assets/armxndive/tony-bajo-1.jpg" width="1080" height="1350" loading="lazy" alt="Tony con el Bajo VI" data-es-alt="Tony con el Bajo VI" data-en-alt="Tony on Bass VI">
+      <img src="assets/armxndive/luis-bateria.jpg" width="1080" height="1350" loading="lazy" alt="Luis en la batería" data-es-alt="Luis en la batería" data-en-alt="Luis on drums">
+      <img src="assets/armxndive/leo-guitarra.jpg" width="1080" height="1350" loading="lazy" alt="Leo en la guitarra" data-es-alt="Leo en la guitarra" data-en-alt="Leo on guitar">
+      <img src="assets/armxndive/bajo-detalle.jpg" width="1080" height="1350" loading="lazy" alt="Detalle del Bajo VI" data-es-alt="Detalle del Bajo VI" data-en-alt="Bass VI detail">
+      <img src="assets/armxndive/tony-voz.jpg" width="1080" height="1350" loading="lazy" alt="Tony cantando" data-es-alt="Tony cantando" data-en-alt="Tony singing">
+      <img src="assets/armxndive/leo-escenario.jpg" width="1080" height="1350" loading="lazy" alt="Leo en escena" data-es-alt="Leo en escena" data-en-alt="Leo on stage">
+      <img src="assets/armxndive/tony-bajo-2.jpg" width="1080" height="1350" loading="lazy" alt="Tony con el Bajo VI y el micrófono" data-es-alt="Tony con el Bajo VI y el micrófono" data-en-alt="Tony on Bass VI at the mic">
+    </div>
+    <p class="gallery-cred"><span data-es="Fotos en vivo" data-en="Live photos">Fotos en vivo</span>: <a href="https://www.instagram.com/armxndive_/" target="_blank" rel="noopener">@armxndive_</a> · <a href="presskit/#fotos" data-es="Descargar en el press kit" data-en="Download from the press kit">Descargar en el press kit</a></p>
   </section>
 
   <section id="tienda" class="merch">
