@@ -19,6 +19,9 @@
   /* Idle: the bar fades out after 3 s without input; only opacity changes, so nothing moves */
   nav { transition: opacity .25s ease; }
   body.idle nav { opacity: 0; pointer-events: none; }
+  /* The red banner runs up behind the bar, so when it fades the image shows instead of an empty strip */
+  nav { margin-bottom: calc(-1 * var(--navh, 68px)); }
+  .top { padding-top: var(--navh, 68px); }
   @media (prefers-reduced-motion: reduce) { nav { transition: none; } }
   .lab { display: flex; justify-content: space-between; padding: 12px var(--g); border-bottom: 2px solid var(--ink); font-size: 12px; text-transform: uppercase; }
   section { border-bottom: 2px solid var(--ink); }
@@ -370,6 +373,7 @@
 // Idle: hide the bar after 3 s with no input; any input brings it back
 (() => {
   const nav = document.querySelector("nav");
+  new ResizeObserver(() => document.documentElement.style.setProperty("--navh", nav.offsetHeight + "px")).observe(nav);
   let t;
   const busy = () => document.body.classList.contains("menu-open") || nav.contains(document.activeElement) || nav.matches(":hover");
   const sleep = () => busy() ? (t = setTimeout(sleep, 3000)) : document.body.classList.add("idle");
