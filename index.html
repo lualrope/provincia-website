@@ -56,6 +56,12 @@
     pointer-events: none;
   }
   .nav > * { pointer-events: auto; }
+  /* Idle: logo, nav and languages (and the espantaperros box on desktop) fade out after 3 s without input */
+  .nav, .hero-card { transition: opacity .25s ease; }
+  body.idle .nav { opacity: 0; }
+  body.idle .nav > * { pointer-events: none; }
+  @media (min-width: 761px) { body.idle .hero-card { opacity: 0; pointer-events: none; } }
+  @media (prefers-reduced-motion: reduce) { .nav, .hero-card { transition: none; } }
   /* The band logo, used as a mask so it can take any colour (currentColor) */
   .logo {
     display: inline-block; flex: none; aspect-ratio: 7320 / 2377; background-color: currentColor;
@@ -612,6 +618,18 @@
 <script>
 // Hero: the espantaperros box can be closed to see the whole wall
 document.querySelector(".card-close").addEventListener("click", e => e.currentTarget.parentElement.classList.add("closed"));
+</script>
+<script>
+// Idle: hide the nav (and the hero box on desktop) after 3 s with no input; any input brings them back
+(() => {
+  const nav = document.querySelector(".nav"), card = document.querySelector(".hero-card");
+  let t;
+  const busy = () => document.body.classList.contains("menu-open") || nav.contains(document.activeElement) || card.contains(document.activeElement) || nav.matches(":hover") || card.matches(":hover");
+  const sleep = () => busy() ? (t = setTimeout(sleep, 3000)) : document.body.classList.add("idle");
+  const wake = () => { document.body.classList.remove("idle"); clearTimeout(t); t = setTimeout(sleep, 3000); };
+  ["mousemove", "pointerdown", "wheel", "scroll", "touchstart", "keydown", "focusin"].forEach(e => addEventListener(e, wake, { passive: true }));
+  wake();
+})();
 </script>
 <script>
 // Mobile menu (☰)
