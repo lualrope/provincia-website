@@ -633,10 +633,16 @@ document.querySelector(".card-close").addEventListener("click", e => e.currentTa
   let t;
   const sleep = () => document.body.classList.add("idle");
   const wake = () => { document.body.classList.remove("idle"); clearTimeout(t); t = setTimeout(sleep, 2000); };
-  // every kind of input, listened in the capture phase so nothing on the page can swallow it
-  const evs = ["pointermove", "pointerdown", "pointerup", "mousemove", "mousedown", "mouseup", "mouseover", "mouseout", "click", "wheel", "scroll",
-               "touchstart", "touchmove", "touchend", "keydown", "keyup", "focusin", "focusout", "input"];
-  evs.forEach(e => { addEventListener(e, wake, { passive: true, capture: true }); document.addEventListener(e, wake, { passive: true, capture: true }); });
+  const on = (evs, fn) => evs.forEach(e => { addEventListener(e, fn, { passive: true, capture: true }); document.addEventListener(e, fn, { passive: true, capture: true }); });
+  // shared by mouse and touch screens: scroll, wheel and keys
+  on(["wheel", "scroll", "keydown", "keyup", "input"], wake);
+  // mouse / trackpad: every pointer move or click
+  on(["pointermove", "pointerdown", "pointerup", "mousemove", "mousedown", "mouseup", "mouseover", "mouseout", "click", "focusin", "focusout"], e => { if (!e.pointerType || e.pointerType === "mouse" || e.pointerType === "pen") { if (!touchAt || Date.now() - touchAt > 800) wake(); } });
+  // touch: iPhone cancels a tap's click when something becomes visible during that tap,
+  // so on touch the bar comes back only after the tap has finished (and its click went through)
+  let touchAt = 0;
+  on(["touchstart"], () => { touchAt = Date.now(); clearTimeout(t); });
+  on(["touchend", "touchcancel"], () => { touchAt = Date.now(); setTimeout(wake, 350); });
   // clicking into an embedded player (Bandcamp, video) moves focus out of the page: count that too, and coming back to the tab
   ["blur", "focus", "pageshow"].forEach(e => addEventListener(e, wake));
   document.addEventListener("visibilitychange", () => { if (!document.hidden) wake(); });
