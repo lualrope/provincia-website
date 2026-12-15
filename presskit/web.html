@@ -15,6 +15,7 @@
   nav .mk .logo { width: 92px; color: var(--accent); }
   nav a { color: inherit; text-decoration: none; }
   nav ul a:hover { color: var(--accent); }
+  nav ul a.on { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
   nav .mk { display: block; }
   /* Idle: the bar fades out after 2 s without input; only opacity changes, so nothing moves, and it stays clickable */
   nav { transition: opacity .25s ease; }
@@ -391,6 +392,23 @@
   ["blur", "focus", "pageshow"].forEach(e => addEventListener(e, wake));
   document.addEventListener("visibilitychange", () => { if (!document.hidden) wake(); });
   wake();
+})();
+</script>
+<script>
+// Desktop nav: mark the section currently on screen (same as the main site)
+(() => {
+  const links = new Map([...document.querySelectorAll('nav ul a[href^="#"]')].map(a => [a.getAttribute("href").slice(1), a]));
+  const mark = id => links.forEach((a, k) => { a.classList.toggle("on", k === id); k === id ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"); });
+  // the section crossing a line just under the bar is the current one (Logos is short, so the line sits high); above Bio nothing is marked
+  let raf = 0;
+  const bar = document.querySelector("nav");
+  const update = () => { raf = 0; const y = bar.offsetHeight + 120; let cur = null;
+    links.forEach((a, id) => { const r = document.getElementById(id)?.getBoundingClientRect(); if (r && r.top <= y && r.bottom > y) cur = id; });
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) cur = [...links.keys()].pop(); // at the very bottom: the last section
+    mark(cur); };
+  addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(update); }, { passive: true });
+  addEventListener("resize", update);
+  update();
 })();
 </script>
 <script>
