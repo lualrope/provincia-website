@@ -377,7 +377,13 @@
   let t;
   const sleep = () => document.body.classList.add("idle");
   const wake = () => { document.body.classList.remove("idle"); clearTimeout(t); t = setTimeout(sleep, 2000); };
-  ["mousemove", "pointerdown", "wheel", "scroll", "touchstart", "keydown", "focusin"].forEach(e => addEventListener(e, wake, { passive: true }));
+  // every kind of input, listened in the capture phase so nothing on the page can swallow it
+  const evs = ["pointermove", "pointerdown", "pointerup", "mousemove", "mousedown", "mouseup", "mouseover", "mouseout", "click", "wheel", "scroll",
+               "touchstart", "touchmove", "touchend", "keydown", "keyup", "focusin", "focusout", "input"];
+  evs.forEach(e => { addEventListener(e, wake, { passive: true, capture: true }); document.addEventListener(e, wake, { passive: true, capture: true }); });
+  // clicking into an embedded player (Bandcamp, video) moves focus out of the page: count that too, and coming back to the tab
+  ["blur", "focus", "pageshow"].forEach(e => addEventListener(e, wake));
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) wake(); });
   wake();
 })();
 </script>
