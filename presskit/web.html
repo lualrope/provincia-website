@@ -16,6 +16,10 @@
   nav a { color: inherit; text-decoration: none; }
   nav ul a:hover { color: var(--accent); }
   nav .mk { display: block; }
+  /* Idle: the bar fades out after 3 s without input; only opacity changes, so nothing moves */
+  nav { transition: opacity .25s ease; }
+  body.idle nav { opacity: 0; pointer-events: none; }
+  @media (prefers-reduced-motion: reduce) { nav { transition: none; } }
   .lab { display: flex; justify-content: space-between; padding: 12px var(--g); border-bottom: 2px solid var(--ink); font-size: 12px; text-transform: uppercase; }
   section { border-bottom: 2px solid var(--ink); }
 
@@ -360,6 +364,18 @@
                        : '<span class="es">Ver más fotos (8)</span><span class="en">See more photos (8)</span> ↓';
     if (!open) document.getElementById("fotos").scrollIntoView();
   });
+})();
+</script>
+<script>
+// Idle: hide the bar after 3 s with no input; any input brings it back
+(() => {
+  const nav = document.querySelector("nav");
+  let t;
+  const busy = () => document.body.classList.contains("menu-open") || nav.contains(document.activeElement) || nav.matches(":hover");
+  const sleep = () => busy() ? (t = setTimeout(sleep, 3000)) : document.body.classList.add("idle");
+  const wake = () => { document.body.classList.remove("idle"); clearTimeout(t); t = setTimeout(sleep, 3000); };
+  ["mousemove", "pointerdown", "wheel", "scroll", "touchstart", "keydown", "focusin"].forEach(e => addEventListener(e, wake, { passive: true }));
+  wake();
 })();
 </script>
 <script>
