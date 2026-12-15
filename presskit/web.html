@@ -16,7 +16,7 @@
   nav a { color: inherit; text-decoration: none; }
   nav ul a:hover { color: var(--accent); }
   nav .mk { display: block; }
-  /* Idle: the bar fades out after 3 s without input; only opacity changes, so nothing moves */
+  /* Idle: the bar fades out after 2 s without input; only opacity changes, so nothing moves */
   nav { transition: opacity .25s ease; }
   body.idle nav { opacity: 0; pointer-events: none; }
   /* The red banner runs up behind the bar, so when it fades the image shows instead of an empty strip */
@@ -370,13 +370,13 @@
 })();
 </script>
 <script>
-// Idle: 3 s with no input hides the bar, no exceptions; any new input brings it back
+// Idle: 2 s with no input hides the bar, no exceptions; any new input brings it back
 (() => {
   const nav = document.querySelector("nav");
   new ResizeObserver(() => document.documentElement.style.setProperty("--navh", nav.offsetHeight + "px")).observe(nav);
   let t;
   const sleep = () => document.body.classList.add("idle");
-  const wake = () => { document.body.classList.remove("idle"); clearTimeout(t); t = setTimeout(sleep, 3000); };
+  const wake = () => { document.body.classList.remove("idle"); clearTimeout(t); t = setTimeout(sleep, 2000); };
   ["mousemove", "pointerdown", "wheel", "scroll", "touchstart", "keydown", "focusin"].forEach(e => addEventListener(e, wake, { passive: true }));
   wake();
 })();

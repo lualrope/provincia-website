@@ -56,7 +56,7 @@
     pointer-events: none;
   }
   .nav > * { pointer-events: auto; }
-  /* Idle: logo, nav and languages and the espantaperros box fade out after 3 s without input */
+  /* Idle: logo, nav and languages and the espantaperros box fade out after 2 s without input */
   .nav, .hero-card { transition: opacity .25s ease; }
   body.idle .nav { opacity: 0; }
   body.idle .nav > * { pointer-events: none; }
@@ -620,11 +620,11 @@
 document.querySelector(".card-close").addEventListener("click", e => e.currentTarget.parentElement.classList.add("closed"));
 </script>
 <script>
-// Idle: 3 s with no input hides the nav and the hero box, no exceptions; any new input brings them back
+// Idle: 2 s with no input hides the nav and the hero box, no exceptions; any new input brings them back
 (() => {
   let t;
   const sleep = () => document.body.classList.add("idle");
-  const wake = () => { document.body.classList.remove("idle"); clearTimeout(t); t = setTimeout(sleep, 3000); };
+  const wake = () => { document.body.classList.remove("idle"); clearTimeout(t); t = setTimeout(sleep, 2000); };
   ["mousemove", "pointerdown", "wheel", "scroll", "touchstart", "keydown", "focusin"].forEach(e => addEventListener(e, wake, { passive: true }));
   wake();
 })();
