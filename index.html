@@ -620,12 +620,10 @@
 document.querySelector(".card-close").addEventListener("click", e => e.currentTarget.parentElement.classList.add("closed"));
 </script>
 <script>
-// Idle: hide the nav (and the hero box on desktop) after 3 s with no input; any input brings them back
+// Idle: 3 s with no input hides the nav and the hero box, no exceptions; any new input brings them back
 (() => {
-  const nav = document.querySelector(".nav"), card = document.querySelector(".hero-card");
   let t;
-  const busy = () => document.body.classList.contains("menu-open") || nav.contains(document.activeElement) || card.contains(document.activeElement) || nav.matches(":hover") || card.matches(":hover");
-  const sleep = () => busy() ? (t = setTimeout(sleep, 3000)) : document.body.classList.add("idle");
+  const sleep = () => document.body.classList.add("idle");
   const wake = () => { document.body.classList.remove("idle"); clearTimeout(t); t = setTimeout(sleep, 3000); };
   ["mousemove", "pointerdown", "wheel", "scroll", "touchstart", "keydown", "focusin"].forEach(e => addEventListener(e, wake, { passive: true }));
   wake();

@@ -370,13 +370,12 @@
 })();
 </script>
 <script>
-// Idle: hide the bar after 3 s with no input; any input brings it back
+// Idle: 3 s with no input hides the bar, no exceptions; any new input brings it back
 (() => {
   const nav = document.querySelector("nav");
   new ResizeObserver(() => document.documentElement.style.setProperty("--navh", nav.offsetHeight + "px")).observe(nav);
   let t;
-  const busy = () => document.body.classList.contains("menu-open") || nav.contains(document.activeElement) || nav.matches(":hover");
-  const sleep = () => busy() ? (t = setTimeout(sleep, 3000)) : document.body.classList.add("idle");
+  const sleep = () => document.body.classList.add("idle");
   const wake = () => { document.body.classList.remove("idle"); clearTimeout(t); t = setTimeout(sleep, 3000); };
   ["mousemove", "pointerdown", "wheel", "scroll", "touchstart", "keydown", "focusin"].forEach(e => addEventListener(e, wake, { passive: true }));
   wake();
