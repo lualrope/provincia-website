@@ -587,7 +587,11 @@ Press kit, with photos, dossier, rider and logos: provinciaprovincia.com/presski
   document.querySelectorAll(".note").forEach(note => {
     const more = note.querySelector(".nmore");
     more.addEventListener("click", () => { const open = note.classList.toggle("open"); more.setAttribute("aria-expanded", open);
-      more.querySelector(".es").textContent = open ? "Cerrar ↑" : "Leer completa ↓"; more.querySelector(".en").textContent = open ? "Close ↑" : "Read full ↓"; });
+      more.querySelector(".es").textContent = open ? "Cerrar ↑" : "Leer completa ↓"; more.querySelector(".en").textContent = open ? "Close ↑" : "Read full ↓";
+      // on close, bring the note's title back into view (below the bar) if it ended up above the screen
+      if (!open) { const bar = document.querySelector("nav");
+        const top = note.getBoundingClientRect().top - (bar ? bar.offsetHeight : 0) - 12;
+        if (top < 0) window.scrollBy({ top, behavior: "smooth" }); } });
     const copy = note.querySelector(".ncopy");
     copy.addEventListener("click", async () => {
       // the plain-text version (same as the .txt in the ZIP) in the language on screen
