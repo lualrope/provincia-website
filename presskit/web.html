@@ -101,7 +101,7 @@
   .note .acts { display: flex; border-top: 2px solid var(--ink); }
   .note .acts > * { flex: 1; font: 700 12px var(--mono); text-transform: uppercase; letter-spacing: .04em; padding: 11px 12px; background: transparent; color: var(--ink); border: 0; text-decoration: none; cursor: pointer; text-align: center; }
   .note .acts > * + * { border-left: 2px solid var(--ink); }
-  .note .acts button:hover { color: var(--accent); }
+  .note .acts button:hover, .note .acts .view:hover { color: var(--accent); }
   .note .acts .pdf { background: var(--ink); color: var(--paper); }
   .note .acts .pdf:hover { background: var(--accent); }
   .note .ncopy.done::after { content: " ✓"; }
@@ -111,9 +111,18 @@
   .note .acts > * { white-space: nowrap; }
   .note .acts .nmore { flex: 1.5; }
   .note.small .acts > * { padding: 11px 6px; font-size: 11px; }
+  /* narrow cards (archive, phones): buttons in 2 rows of 2 */
+  .note.small .acts { display: grid; grid-template-columns: 1fr 1fr; }
+  .note.small .acts > * + * { border-left: 0; }
+  .note.small .acts .ncopy, .note.small .acts .pdf { border-left: 2px solid var(--ink); }
+  .note.small .acts .view, .note.small .acts .pdf { border-top: 2px solid var(--ink); }
   @media (max-width: 760px) {
     .notes { grid-template-columns: 1fr; }
     #notas .lab > span + span { display: none; }
+    .note .acts { display: grid; grid-template-columns: 1fr 1fr; }
+    .note .acts > * + * { border-left: 0; }
+    .note .acts .ncopy, .note .acts .pdf { border-left: 2px solid var(--ink); }
+    .note .acts .view, .note .acts .pdf { border-top: 2px solid var(--ink); }
     .notes > div + div { border-left: 0; border-top: 2px solid var(--ink); }
     .note .nb, .note.small .nb { grid-template-columns: 1fr; }
     .note .nb > img, .note.small .nb > img { width: 96px; }
@@ -359,7 +368,7 @@ Press &amp; booking
 provinciapuntoprovincia@gmail.com · WhatsApp: https://wa.me/50687031171 · Instagram @provincia.provincia
 Press kit, with photos, dossier, rider and logos: provinciaprovincia.com/presskit
 </template>
-        <div class="acts"><button type="button" class="nmore" aria-expanded="false"><span class="es">Leer completa ↓</span><span class="en">Read full ↓</span></button><button type="button" class="ncopy"><span class="es">Copiar texto</span><span class="en">Copy text</span></button><a class="pdf es" href="nota-prensa-espantaperros.pdf" download>PDF ↓</a><a class="pdf en" href="nota-prensa-espantaperros-en.pdf" download>PDF ↓</a></div>
+        <div class="acts"><button type="button" class="nmore" aria-expanded="false"><span class="es">Leer completa ↓</span><span class="en">Read full ↓</span></button><button type="button" class="ncopy"><span class="es">Copiar texto</span><span class="en">Copy text</span></button><a class="view es" href="nota-prensa-espantaperros.pdf" target="_blank" rel="noopener">Ver PDF ↗</a><a class="view en" href="nota-prensa-espantaperros-en.pdf" target="_blank" rel="noopener">View PDF ↗</a><a class="pdf es" href="nota-prensa-espantaperros.pdf" download>PDF ↓</a><a class="pdf en" href="nota-prensa-espantaperros-en.pdf" download>PDF ↓</a></div>
       </article>
     </div>
     <div class="side">
@@ -441,7 +450,7 @@ Press &amp; booking
 provinciapuntoprovincia@gmail.com · WhatsApp: https://wa.me/50687031171 · Instagram @provincia.provincia
 Press kit, with photos, dossier, rider and logos: provinciaprovincia.com/presskit
 </template>
-        <div class="acts"><button type="button" class="nmore" aria-expanded="false"><span class="es">Leer completa ↓</span><span class="en">Read full ↓</span></button><button type="button" class="ncopy"><span class="es">Copiar texto</span><span class="en">Copy text</span></button><a class="pdf es" href="nota-prensa-coma.pdf" download>PDF ↓</a><a class="pdf en" href="nota-prensa-coma-en.pdf" download>PDF ↓</a></div>
+        <div class="acts"><button type="button" class="nmore" aria-expanded="false"><span class="es">Leer completa ↓</span><span class="en">Read full ↓</span></button><button type="button" class="ncopy"><span class="es">Copiar texto</span><span class="en">Copy text</span></button><a class="view es" href="nota-prensa-coma.pdf" target="_blank" rel="noopener">Ver PDF ↗</a><a class="view en" href="nota-prensa-coma-en.pdf" target="_blank" rel="noopener">View PDF ↗</a><a class="pdf es" href="nota-prensa-coma.pdf" download>PDF ↓</a><a class="pdf en" href="nota-prensa-coma-en.pdf" download>PDF ↓</a></div>
       </article>
     </div>
   </div>
