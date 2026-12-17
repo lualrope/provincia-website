@@ -1,0 +1,22 @@
+/* Press release, one A4 page: red band with the headline, lead, text + side column (cover, tracklist, facts), contact footer */
+@page { size: A4; margin: 0; }
+.np { display: grid; grid-template-rows: auto auto 1fr auto; }
+.np .band { background: var(--accent) url("../assets/fondo-rojo.jpg") center 30% / cover; color: var(--paper); padding: 22px 34px 26px; }
+.np .band .row { display: flex; justify-content: space-between; gap: 16px; font-size: 11px; text-transform: uppercase; letter-spacing: .1em; }
+.np .band .k { border: 1px solid var(--paper); padding: 4px 8px; }
+.np .band h1 { font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: 46px; line-height: .98; margin-top: 22px; max-width: 600px; }
+.np .lead { padding: 18px 34px; border-bottom: 2px solid var(--ink); font-size: 15px; line-height: 1.45; }
+.np .lead .dl { font-size: 11px; text-transform: uppercase; letter-spacing: .1em; display: block; margin-bottom: 8px; }
+.np .body { display: grid; grid-template-columns: 1fr 232px; }
+.np .txt { padding: 18px 26px 18px 34px; font-size: 11.2px; line-height: 1.55; }
+.np .txt p { margin-bottom: 9px; }
+.np .txt blockquote { border-left: 3px solid var(--accent); padding-left: 12px; margin: 4px 0 11px; font-style: italic; }
+.np .txt blockquote cite { display: block; font-style: normal; font-size: 10px; text-transform: uppercase; letter-spacing: .1em; margin-top: 5px; color: var(--accent); }
+.np .side { border-left: 2px solid var(--ink); padding: 18px 20px; font-size: 10.5px; }
+.np .side img { width: 100%; border: 2px solid var(--ink); margin-bottom: 14px; }
+.np .side h4 { font-size: 10px; text-transform: uppercase; letter-spacing: .1em; border-bottom: 1px solid var(--ink); padding-bottom: 4px; margin: 12px 0 6px; font-weight: 400; }
+.np .side ol { list-style: none; }
+.np .side ol li { display: flex; justify-content: space-between; padding: 3px 0; border-bottom: 1px solid rgba(20,20,20,.25); }
+.np .side dl dt { text-transform: uppercase; font-size: 9px; letter-spacing: .1em; color: var(--accent); margin-top: 5px; }
+.np .foot { background: var(--ink); color: var(--paper); padding: 14px 34px; display: flex; justify-content: space-between; align-items: center; gap: 16px; font-size: 10.5px; }
+.np .foot a { text-decoration: none; }

@@ -77,6 +77,47 @@
   .live .pair .vid.sm { flex: 0.8 1 0; aspect-ratio: auto; }
   .live .vid > span { position: absolute; left: 10px; top: 10px; background: var(--paper); padding: 6px 10px; font-size: 11px; text-transform: uppercase; }
 
+  /* ── Press releases: latest on the left, archive on the right; text folds open, copy + PDF per note ── */
+  .notes { display: grid; grid-template-columns: 7fr 5fr; }
+  .notes > div { padding: 28px var(--g); }
+  .notes > div + div { border-left: 2px solid var(--ink); }
+  .note { border: 2px solid var(--ink); }
+  .note .nh { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; border-bottom: 2px solid var(--ink); font-size: 11px; text-transform: uppercase; letter-spacing: .08em; }
+  .note .nh .tag { background: var(--accent); color: var(--paper); padding: 3px 8px; }
+  .note .nb { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 16px; padding: 16px 12px; }
+  .note .nb > img { width: 120px; aspect-ratio: 1; object-fit: cover; border: 2px solid var(--ink); }
+  .note .nplace { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; margin-bottom: 8px; }
+  .note h3 { font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: 28px; line-height: 1; margin-bottom: 10px; }
+  .note p { font-size: 14px; line-height: 1.55; }
+  .note .full { display: none; margin-top: 14px; }
+  .note.open .full { display: block; }
+  .note .full p { margin-bottom: 10px; }
+  .note .full blockquote { border-left: 3px solid var(--accent); padding-left: 12px; margin: 4px 0 14px; font-style: italic; }
+  .note .full blockquote cite { display: block; font-style: normal; font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--accent); }
+  .note .full h4 { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; font-weight: 400; border-bottom: 1px solid var(--ink); padding-bottom: 4px; margin: 14px 0 6px; }
+  .note .ntracks, .note .nfacts { list-style: none; font-size: 13px; }
+  .note .ntracks li { display: flex; justify-content: space-between; padding: 3px 0; border-bottom: 1px solid rgba(20,20,20,.25); }
+  .note .nfacts li { padding: 2px 0; line-height: 1.5; }
+  .note .acts { display: flex; border-top: 2px solid var(--ink); }
+  .note .acts > * { flex: 1; font: 700 12px var(--mono); text-transform: uppercase; letter-spacing: .04em; padding: 11px 12px; background: transparent; color: var(--ink); border: 0; text-decoration: none; cursor: pointer; text-align: center; }
+  .note .acts > * + * { border-left: 2px solid var(--ink); }
+  .note .acts button:hover { color: var(--accent); }
+  .note .acts .pdf { background: var(--ink); color: var(--paper); }
+  .note .acts .pdf:hover { background: var(--accent); }
+  .note .ncopy.done::after { content: " ✓"; }
+  .note.small .nb { grid-template-columns: 80px minmax(0, 1fr); }
+  .note.small .nb > img { width: 80px; }
+  .note.small h3 { font-size: 22px; }
+  .note .acts > * { white-space: nowrap; }
+  .note .acts .nmore { flex: 1.5; }
+  .note.small .acts > * { padding: 11px 6px; font-size: 11px; }
+  @media (max-width: 760px) {
+    .notes { grid-template-columns: 1fr; }
+    #notas .lab > span + span { display: none; }
+    .notes > div + div { border-left: 0; border-top: 2px solid var(--ink); }
+    .note .nb, .note.small .nb { grid-template-columns: 1fr; }
+    .note .nb > img, .note.small .nb > img { width: 96px; }
+  }
   .hl { list-style: none; }
   .hl li { padding: 3px 0; }
   .riderblock { grid-column: 1 / -1; border: 2px solid var(--ink); padding: 16px; overflow-x: auto; }
@@ -155,7 +196,7 @@
 <body>
 <nav>
   <a class="mk" href="../" aria-label="Provincia"><span class="logo"></span></a>
-  <ul><li><a href="#bio">Bio</a></li><li><a href="#fotos"><span class="es">Fotos</span><span class="en">Photos</span></a></li><li><a href="#logos">Logos</a></li><li><a href="#vivo"><span class="es">En vivo</span><span class="en">Live</span></a></li><li><a href="#contacto"><span class="es">Contacto</span><span class="en">Contact</span></a></li></ul>
+  <ul><li><a href="#bio">Bio</a></li><li><a href="#notas"><span class="es">Prensa</span><span class="en">Press</span></a></li><li><a href="#fotos"><span class="es">Fotos</span><span class="en">Photos</span></a></li><li><a href="#logos">Logos</a></li><li><a href="#vivo"><span class="es">En vivo</span><span class="en">Live</span></a></li><li><a href="#contacto"><span class="es">Contacto</span><span class="en">Contact</span></a></li></ul>
   <div class="nright">
     <div class="lang" role="group" aria-label="Idioma / Language"><button type="button" data-lang="es" aria-pressed="true">ES</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
     <button type="button" class="mnav-btn" aria-label="Menú / Menu" aria-expanded="false" aria-controls="mpanel">☰</button>
@@ -166,10 +207,11 @@
   <button type="button" class="mclose" aria-label="Cerrar / Close">×</button>
   <ol>
     <li><a href="#bio"><span><span class="es">Bio</span><span class="en">Bio</span></span><small>(01)</small></a></li>
-    <li><a href="#fotos"><span><span class="es">Fotos</span><span class="en">Photos</span></span><small>(02)</small></a></li>
-    <li><a href="#logos"><span><span class="es">Logos</span><span class="en">Logos</span></span><small>(03)</small></a></li>
-    <li><a href="#vivo"><span><span class="es">En vivo</span><span class="en">Live</span></span><small>(04)</small></a></li>
-    <li><a href="#contacto"><span><span class="es">Contacto</span><span class="en">Contact</span></span><small>(05)</small></a></li>
+    <li><a href="#notas"><span><span class="es">Prensa</span><span class="en">Press</span></span><small>(02)</small></a></li>
+    <li><a href="#fotos"><span><span class="es">Fotos</span><span class="en">Photos</span></span><small>(03)</small></a></li>
+    <li><a href="#logos"><span><span class="es">Logos</span><span class="en">Logos</span></span><small>(04)</small></a></li>
+    <li><a href="#vivo"><span><span class="es">En vivo</span><span class="en">Live</span></span><small>(05)</small></a></li>
+    <li><a href="#contacto"><span><span class="es">Contacto</span><span class="en">Contact</span></span><small>(06)</small></a></li>
   </ol>
   <p class="mfoot"><a href="mailto:provinciapuntoprovincia@gmail.com">provinciapuntoprovincia@gmail.com</a></p>
 </div>
@@ -213,8 +255,200 @@
   </div>
 </section>
 
+<section id="notas">
+  <div class="lab"><span><span class="es">(02) Notas de prensa</span><span class="en">(02) Press releases</span></span><span><span class="es">Para publicación inmediata</span><span class="en">For immediate release</span></span></div>
+  <div class="notes">
+    <div>
+      <h2><span class="es">Nota de prensa</span><span class="en">Press release</span></h2>
+      <article class="note" id="nota-espantaperros">
+        <div class="nh"><span><span class="es">EP · 01 Dic 2026</span><span class="en">EP · Dec 01 2026</span></span><span class="tag"><span class="es">Nueva</span><span class="en">New</span></span></div>
+        <div class="nb"><img src="../assets/espantaperros.jpg" alt="" loading="lazy">
+        <div class="es">
+          <p class="nplace">San José, Costa Rica — 01 Dic 2026</p>
+          <h3>Provincia publica espantaperros, su primer EP</h3>
+          <p class="nlead">Cinco canciones y 26 minutos que resumen la experiencia de vivir en Centroamérica desde un punto introspectivo y también político. Disponible desde el 1 de diciembre de 2026.</p>
+          <div class="full">
+            <p>La banda costarricense Provincia publica espantaperros, un EP de cinco canciones en el que el post/jazz rock y el art rock combinan sonidos suaves y melódicos con momentos de furia y enojo. El disco reúne un grupo de sensaciones que conectan lo inevitable y lo personal con la problemática social a nivel regional.</p>
+            <blockquote><p>«El nombre del EP “espantaperros” nace de la tradición costarricense de la cimarrona, que es un formato de banda tradicional del país. Este concepto inspiró a la banda en la temática no solo musical sino también visual.</p><p>El proceso de composición nació al juntar y rehacer ideas que tenían bastante tiempo en el repertorio de la banda, con creaciones más recientes que remiten al año pasado.</p><p>Las canciones usualmente nacen de sesiones de exploración o “jams” donde se juntan múltiples ideas y probabilidades, que terminan convirtiéndose en temas que pueden tener desde estructuras sencillas pero con un gran contenido de emociones, así como canciones con estructuras más variantes y con muchas texturas.»</p><cite>— Provincia</cite></blockquote>
+            <p>El EP se produjo entre Provincia y Adrián Poveda, quien además lo grabó y mezcló en Sonido Nuevo. El mastering estuvo a cargo de Tom Langrish en e1 duplication mastering. En la grabación participan Anthonny Gutierrez (voces y Bajo VI), Leo Zúñiga (guitarra eléctrica), Luis Rodríguez (batería) y Xavier Quesada (saxofón tenor).</p><p>La banda presentó espantaperros en vivo en Amón Solar en noviembre de 2026.</p>
+            <h4>Lista de canciones</h4><ol class="ntracks"><li><span>01 estimados</span><span>3:08</span></li><li><span>02 coma</span><span>5:16</span></li><li><span>03 cisnes</span><span>5:12</span></li><li><span>04 thankyou</span><span>6:46</span></li><li><span>05 mejor</span><span>6:01</span></li></ol>
+            <h4>Datos</h4><ul class="nfacts"><li><b>EP:</b> espantaperros</li><li><b>Fecha:</b> 01 Dic 2026</li><li><b>Duración:</b> 5 canciones · 26 min</li><li><b>Género:</b> post/jazz rock · art rock</li><li><b>Disponible en:</b> Spotify, Apple Music, YouTube Music, Amazon Music, Deezer, Tidal y Bandcamp</li></ul>
+          </div>
+        </div>
+        <div class="en">
+          <p class="nplace">San José, Costa Rica — Dec 01 2026</p>
+          <h3>Provincia releases espantaperros, their first EP</h3>
+          <p class="nlead">Five songs and 26 minutes that capture what it’s like to live in Central America, from a point of view that is both introspective and political. Out December 1, 2026.</p>
+          <div class="full">
+            <p>Costa Rican band Provincia releases espantaperros, a five-song EP where post/jazz rock and art rock pair soft, melodic sounds with bursts of fury and anger. The record gathers feelings that tie the inevitable and the personal to the social issues facing the region.</p>
+            <blockquote><p>“The name ‘espantaperros’ comes from the Costa Rican tradition of the cimarrona, a traditional band format in the country. The idea shaped the band’s approach, not only musically but visually too.</p><p>The songwriting came from bringing together and reworking ideas that had been in the band’s repertoire for a long time, alongside newer material from last year.</p><p>The songs usually grow out of exploration sessions, or jams, where lots of ideas and possibilities come together. They end up as songs that range from simple structures packed with emotion to more shifting structures full of textures.”</p><cite>— Provincia</cite></blockquote>
+            <p>The EP was produced by Provincia and Adrián Poveda, who also recorded and mixed it at Sonido Nuevo. Mastering was handled by Tom Langrish at e1 duplication mastering. The recording features Anthonny Gutierrez (vocals and Bass VI), Leo Zúñiga (electric guitar), Luis Rodríguez (drums) and Xavier Quesada (tenor saxophone).</p><p>The band premiered espantaperros live at Amón Solar in November 2026.</p>
+            <h4>Tracklist</h4><ol class="ntracks"><li><span>01 estimados</span><span>3:08</span></li><li><span>02 coma</span><span>5:16</span></li><li><span>03 cisnes</span><span>5:12</span></li><li><span>04 thankyou</span><span>6:46</span></li><li><span>05 mejor</span><span>6:01</span></li></ol>
+            <h4>Facts</h4><ul class="nfacts"><li><b>EP:</b> espantaperros</li><li><b>Release date:</b> Dec 01 2026</li><li><b>Length:</b> 5 songs · 26 min</li><li><b>Genre:</b> post/jazz rock · art rock</li><li><b>Available on:</b> Spotify, Apple Music, YouTube Music, Amazon Music, Deezer, Tidal and Bandcamp</li></ul>
+          </div>
+        </div>
+        </div>
+        <template class="ntxt es">PARA PUBLICACIÓN INMEDIATA
+San José, Costa Rica — 01 Dic 2026
+
+Provincia publica espantaperros, su primer EP
+Cinco canciones y 26 minutos que resumen la experiencia de vivir en Centroamérica desde un punto introspectivo y también político. Disponible desde el 1 de diciembre de 2026.
+
+La banda costarricense Provincia publica espantaperros, un EP de cinco canciones en el que el post/jazz rock y el art rock combinan sonidos suaves y melódicos con momentos de furia y enojo. El disco reúne un grupo de sensaciones que conectan lo inevitable y lo personal con la problemática social a nivel regional.
+
+«El nombre del EP “espantaperros” nace de la tradición costarricense de la cimarrona, que es un formato de banda tradicional del país. Este concepto inspiró a la banda en la temática no solo musical sino también visual.
+
+El proceso de composición nació al juntar y rehacer ideas que tenían bastante tiempo en el repertorio de la banda, con creaciones más recientes que remiten al año pasado.
+
+Las canciones usualmente nacen de sesiones de exploración o “jams” donde se juntan múltiples ideas y probabilidades, que terminan convirtiéndose en temas que pueden tener desde estructuras sencillas pero con un gran contenido de emociones, así como canciones con estructuras más variantes y con muchas texturas.» — Provincia
+
+El EP se produjo entre Provincia y Adrián Poveda, quien además lo grabó y mezcló en Sonido Nuevo. El mastering estuvo a cargo de Tom Langrish en e1 duplication mastering. En la grabación participan Anthonny Gutierrez (voces y Bajo VI), Leo Zúñiga (guitarra eléctrica), Luis Rodríguez (batería) y Xavier Quesada (saxofón tenor).
+
+La banda presentó espantaperros en vivo en Amón Solar en noviembre de 2026.
+
+Lista de canciones
+01. estimados — 3:08
+02. coma — 5:16
+03. cisnes — 5:12
+04. thankyou — 6:46
+05. mejor — 6:01
+
+Datos
+* EP: espantaperros
+* Fecha: 01 Dic 2026
+* Duración: 5 canciones · 26 min
+* Género: post/jazz rock · art rock
+* Disponible en: Spotify, Apple Music, YouTube Music, Amazon Music, Deezer, Tidal y Bandcamp
+
+Contacto de prensa y booking
+provinciapuntoprovincia@gmail.com · WhatsApp: https://wa.me/50687031171 · Instagram @provincia.provincia
+Press kit, con fotos, dossier, rider y logos: provinciaprovincia.com/presskit
+</template><template class="ntxt en">FOR IMMEDIATE RELEASE
+San José, Costa Rica — Dec 01 2026
+
+Provincia releases espantaperros, their first EP
+Five songs and 26 minutes that capture what it’s like to live in Central America, from a point of view that is both introspective and political. Out December 1, 2026.
+
+Costa Rican band Provincia releases espantaperros, a five-song EP where post/jazz rock and art rock pair soft, melodic sounds with bursts of fury and anger. The record gathers feelings that tie the inevitable and the personal to the social issues facing the region.
+
+“The name ‘espantaperros’ comes from the Costa Rican tradition of the cimarrona, a traditional band format in the country. The idea shaped the band’s approach, not only musically but visually too.
+
+The songwriting came from bringing together and reworking ideas that had been in the band’s repertoire for a long time, alongside newer material from last year.
+
+The songs usually grow out of exploration sessions, or jams, where lots of ideas and possibilities come together. They end up as songs that range from simple structures packed with emotion to more shifting structures full of textures.” — Provincia
+
+The EP was produced by Provincia and Adrián Poveda, who also recorded and mixed it at Sonido Nuevo. Mastering was handled by Tom Langrish at e1 duplication mastering. The recording features Anthonny Gutierrez (vocals and Bass VI), Leo Zúñiga (electric guitar), Luis Rodríguez (drums) and Xavier Quesada (tenor saxophone).
+
+The band premiered espantaperros live at Amón Solar in November 2026.
+
+Tracklist
+01. estimados — 3:08
+02. coma — 5:16
+03. cisnes — 5:12
+04. thankyou — 6:46
+05. mejor — 6:01
+
+Facts
+* EP: espantaperros
+* Release date: Dec 01 2026
+* Length: 5 songs · 26 min
+* Genre: post/jazz rock · art rock
+* Available on: Spotify, Apple Music, YouTube Music, Amazon Music, Deezer, Tidal and Bandcamp
+
+Press &amp; booking
+provinciapuntoprovincia@gmail.com · WhatsApp: https://wa.me/50687031171 · Instagram @provincia.provincia
+Press kit, with photos, dossier, rider and logos: provinciaprovincia.com/presskit
+</template>
+        <div class="acts"><button type="button" class="nmore" aria-expanded="false"><span class="es">Leer completa ↓</span><span class="en">Read full ↓</span></button><button type="button" class="ncopy"><span class="es">Copiar texto</span><span class="en">Copy text</span></button><a class="pdf es" href="nota-prensa-espantaperros.pdf" download>PDF ↓</a><a class="pdf en" href="nota-prensa-espantaperros-en.pdf" download>PDF ↓</a></div>
+      </article>
+    </div>
+    <div class="side">
+      <h2><span class="es">Archivo</span><span class="en">Archive</span></h2>
+      <article class="note small" id="nota-coma">
+        <div class="nh"><span><span class="es">Sencillo · 31 Oct 2026</span><span class="en">Single · Oct 31 2026</span></span></div>
+        <div class="nb"><img src="../assets/coma.jpg" alt="" loading="lazy">
+        <div class="es">
+          <p class="nplace">San José, Costa Rica — 31 Oct 2026</p>
+          <h3>Provincia presenta “coma”, adelanto de su nuevo EP</h3>
+          <p class="nlead">La banda costarricense de post/jazz rock publica el 31 de octubre de 2026 el primer sencillo de espantaperros, su EP debut que sale el 1 de diciembre.</p>
+          <div class="full">
+            <p>Provincia, banda de post/jazz rock y art rock de San José, presenta “coma”, primer adelanto de espantaperros. La canción dura 5 minutos y 16 segundos, y resume el sonido del grupo: recorre los diferentes espacios sonoros contrastantes.</p>
+            <blockquote><p>«Coma es un tema que consta de 3 partes, cada una explora la vulnerabilidad a través de diferentes sonidos, navegando desde pasajes muy suaves y pausados, moviéndose hacia secciones más explosivas.»</p><cite>— Provincia</cite></blockquote>
+            <p>“coma” fue grabada y mezclada por Adrián Poveda en Sonido Nuevo, y masterizada por Tom Langrish en e1 duplication mastering. La producción es de Provincia y Adrián Poveda.</p><p>Provincia está formada por Anthonny Gutierrez (Bajo VI y voces), Leo Zúñiga (guitarra) y Luis Rodríguez (batería). En la grabación participa Xavier Quesada en el saxofón tenor.</p>
+            
+            <h4>Datos</h4><ul class="nfacts"><li><b>Sencillo:</b> coma</li><li><b>Fecha:</b> 31 Oct 2026</li><li><b>Duración:</b> 5:16</li><li><b>Del EP:</b> espantaperros (01 Dic 2026)</li><li><b>Disponible en:</b> Spotify, Apple Music, YouTube Music, Amazon Music, Deezer, Tidal y Bandcamp</li></ul>
+          </div>
+        </div>
+        <div class="en">
+          <p class="nplace">San José, Costa Rica — Oct 31 2026</p>
+          <h3>Provincia shares “coma”, the first taste of their new EP</h3>
+          <p class="nlead">The Costa Rican post/jazz rock band releases the first single from espantaperros on October 31, 2026, ahead of the debut EP out December 1.</p>
+          <div class="full">
+            <p>Provincia, a post/jazz rock and art rock band from San José, shares “coma”, the first single from espantaperros. At 5 minutes and 16 seconds, the song sums up the band’s sound, moving through contrasting sonic spaces.</p>
+            <blockquote><p>“Coma is a song in three parts. Each one explores vulnerability through different sounds, moving from very soft, unhurried passages into more explosive sections.”</p><cite>— Provincia</cite></blockquote>
+            <p>“coma” was recorded and mixed by Adrián Poveda at Sonido Nuevo and mastered by Tom Langrish at e1 duplication mastering. It was produced by Provincia and Adrián Poveda.</p><p>Provincia is Anthonny Gutierrez (Bass VI and vocals), Leo Zúñiga (guitar) and Luis Rodríguez (drums). Xavier Quesada plays tenor saxophone on the recording.</p>
+            
+            <h4>Facts</h4><ul class="nfacts"><li><b>Single:</b> coma</li><li><b>Release date:</b> Oct 31 2026</li><li><b>Length:</b> 5:16</li><li><b>From the EP:</b> espantaperros (Dec 01 2026)</li><li><b>Available on:</b> Spotify, Apple Music, YouTube Music, Amazon Music, Deezer, Tidal and Bandcamp</li></ul>
+          </div>
+        </div>
+        </div>
+        <template class="ntxt es">PARA PUBLICACIÓN INMEDIATA
+San José, Costa Rica — 31 Oct 2026
+
+Provincia presenta “coma”, adelanto de su nuevo EP
+La banda costarricense de post/jazz rock publica el 31 de octubre de 2026 el primer sencillo de espantaperros, su EP debut que sale el 1 de diciembre.
+
+Provincia, banda de post/jazz rock y art rock de San José, presenta “coma”, primer adelanto de espantaperros. La canción dura 5 minutos y 16 segundos, y resume el sonido del grupo: recorre los diferentes espacios sonoros contrastantes.
+
+«Coma es un tema que consta de 3 partes, cada una explora la vulnerabilidad a través de diferentes sonidos, navegando desde pasajes muy suaves y pausados, moviéndose hacia secciones más explosivas.» — Provincia
+
+“coma” fue grabada y mezclada por Adrián Poveda en Sonido Nuevo, y masterizada por Tom Langrish en e1 duplication mastering. La producción es de Provincia y Adrián Poveda.
+
+Provincia está formada por Anthonny Gutierrez (Bajo VI y voces), Leo Zúñiga (guitarra) y Luis Rodríguez (batería). En la grabación participa Xavier Quesada en el saxofón tenor.
+
+Datos
+* Sencillo: coma
+* Fecha: 31 Oct 2026
+* Duración: 5:16
+* Del EP: espantaperros (01 Dic 2026)
+* Disponible en: Spotify, Apple Music, YouTube Music, Amazon Music, Deezer, Tidal y Bandcamp
+
+Contacto de prensa y booking
+provinciapuntoprovincia@gmail.com · WhatsApp: https://wa.me/50687031171 · Instagram @provincia.provincia
+Press kit, con fotos, dossier, rider y logos: provinciaprovincia.com/presskit
+</template><template class="ntxt en">FOR IMMEDIATE RELEASE
+San José, Costa Rica — Oct 31 2026
+
+Provincia shares “coma”, the first taste of their new EP
+The Costa Rican post/jazz rock band releases the first single from espantaperros on October 31, 2026, ahead of the debut EP out December 1.
+
+Provincia, a post/jazz rock and art rock band from San José, shares “coma”, the first single from espantaperros. At 5 minutes and 16 seconds, the song sums up the band’s sound, moving through contrasting sonic spaces.
+
+“Coma is a song in three parts. Each one explores vulnerability through different sounds, moving from very soft, unhurried passages into more explosive sections.” — Provincia
+
+“coma” was recorded and mixed by Adrián Poveda at Sonido Nuevo and mastered by Tom Langrish at e1 duplication mastering. It was produced by Provincia and Adrián Poveda.
+
+Provincia is Anthonny Gutierrez (Bass VI and vocals), Leo Zúñiga (guitar) and Luis Rodríguez (drums). Xavier Quesada plays tenor saxophone on the recording.
+
+Facts
+* Single: coma
+* Release date: Oct 31 2026
+* Length: 5:16
+* From the EP: espantaperros (Dec 01 2026)
+* Available on: Spotify, Apple Music, YouTube Music, Amazon Music, Deezer, Tidal and Bandcamp
+
+Press &amp; booking
+provinciapuntoprovincia@gmail.com · WhatsApp: https://wa.me/50687031171 · Instagram @provincia.provincia
+Press kit, with photos, dossier, rider and logos: provinciaprovincia.com/presskit
+</template>
+        <div class="acts"><button type="button" class="nmore" aria-expanded="false"><span class="es">Leer completa ↓</span><span class="en">Read full ↓</span></button><button type="button" class="ncopy"><span class="es">Copiar texto</span><span class="en">Copy text</span></button><a class="pdf es" href="nota-prensa-coma.pdf" download>PDF ↓</a><a class="pdf en" href="nota-prensa-coma-en.pdf" download>PDF ↓</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
 <section id="fotos">
-  <div class="lab"><span><span class="es">(02) Fotos</span><span class="en">(02) Photos</span></span></div>
+  <div class="lab"><span><span class="es">(03) Fotos</span><span class="en">(03) Photos</span></span></div>
   <div class="photos" id="fotosgrid">
     <figure><img src="../assets/provincia-en-vivo.jpg" alt="Provincia en vivo" loading="lazy"><figcaption><span><span class="es">En vivo</span><span class="en">Live</span><br><span style="text-transform:none"><span class="es">foto</span><span class="en">photo</span>: <a href="https://www.instagram.com/reno___00/" target="_blank" rel="noopener" style="color:inherit">@reno___00</a></span></span><span class="acts"><a href="../assets/provincia-en-vivo.jpg" target="_blank" rel="noopener"><span class="es">Ver</span><span class="en">View</span> ↗</a><a href="../assets/provincia-en-vivo.jpg" download>↓ JPG</a></span></figcaption></figure>
     <figure><img src="../assets/foto-luis-bateria.jpg" alt="Luis en la batería" loading="lazy"><figcaption><span><span class="es">Luis · batería</span><span class="en">Luis · drums</span><br><span style="text-transform:none"><span class="es">foto</span><span class="en">photo</span>: <a href="https://www.instagram.com/reno___00/" target="_blank" rel="noopener" style="color:inherit">@reno___00</a></span></span><span class="acts"><a href="../assets/foto-luis-bateria.jpg" target="_blank" rel="noopener"><span class="es">Ver</span><span class="en">View</span> ↗</a><a href="../assets/foto-luis-bateria.jpg" download>↓ JPG</a></span></figcaption></figure>
@@ -233,7 +467,7 @@
 </section>
 
 <section id="logos">
-  <div class="lab"><span><span class="es">(03) Logos y arte</span><span class="en">(03) Logos &amp; art</span></span></div>
+  <div class="lab"><span><span class="es">(04) Logos y arte</span><span class="en">(04) Logos &amp; art</span></span></div>
   <div class="logos">
     <div style="color:var(--accent)"><span class="logo"></span><span class="lg"><span class="es">Rojo</span><span class="en">Red</span><span class="lk"><a href="descargas/provincia-logo-rojo.svg" download>SVG ↓</a><a href="descargas/provincia-logo-rojo.png" download>PNG ↓</a></span></span></div>
     <div style="background:var(--ink);color:var(--paper)"><span class="logo"></span><span class="lg"><span class="es">Crema</span><span class="en">Cream</span><span class="lk"><a href="descargas/provincia-logo-crema.svg" download>SVG ↓</a><a href="descargas/provincia-logo-crema.png" download>PNG ↓</a></span></span></div>
@@ -243,7 +477,7 @@
 </section>
 
 <section id="vivo">
-  <div class="lab"><span><span class="es">(04) En vivo</span><span class="en">(04) Live</span></span></div>
+  <div class="lab"><span><span class="es">(05) En vivo</span><span class="en">(05) Live</span></span></div>
   <div class="live">
     <div class="pair">
     <div class="vid"><video src="../assets/en-vivo.mp4" poster="../assets/en-vivo.jpg" controls preload="metadata" playsinline></video><span><span class="es">En vivo</span><span class="en">Live</span> · Amón Solar · video: <span style="text-transform:none"><a href="https://www.instagram.com/armxndive_/" target="_blank" rel="noopener" style="color:inherit">@armxndive_</a></span></span></div>
@@ -332,7 +566,7 @@
 </section>
 
 <section id="contacto" class="top" style="border-bottom:0">
-  <div class="lab"><span><span class="es">(05) Contacto</span><span class="en">(05) Contact</span></span></div>
+  <div class="lab"><span><span class="es">(06) Contacto</span><span class="en">(06) Contact</span></span></div>
   <div class="in"><div><h1 class="es">Escribinos</h1><h1 class="en">Contact us</h1><p class="cmail"><a href="mailto:provinciapuntoprovincia@gmail.com" style="color:inherit">provinciapuntoprovincia@gmail.com</a></p><p class="cmail cig"><a href="https://wa.me/50687031171" target="_blank" rel="noopener" style="color:inherit">WhatsApp</a> <span>↗</span></p><p class="cmail cig"><a href="https://ig.me/m/provincia.provincia" target="_blank" rel="noopener" style="color:inherit">Instagram DM</a> <span>↗</span></p></div></div>
 </section>
 <footer><span>© Provincia 2026</span><span>San José, Costa Rica</span></footer>
@@ -348,6 +582,21 @@
   let initial = "es";
   try { initial = localStorage.getItem("provincia-lang") || (navigator.language.startsWith("es") ? "es" : "en"); } catch (e) {}
   setLang(initial);
+
+  // Press releases: fold the full text open, copy it in the language on screen
+  document.querySelectorAll(".note").forEach(note => {
+    const more = note.querySelector(".nmore");
+    more.addEventListener("click", () => { const open = note.classList.toggle("open"); more.setAttribute("aria-expanded", open);
+      more.querySelector(".es").textContent = open ? "Cerrar ↑" : "Leer completa ↓"; more.querySelector(".en").textContent = open ? "Close ↑" : "Read full ↓"; });
+    const copy = note.querySelector(".ncopy");
+    copy.addEventListener("click", async () => {
+      // the plain-text version (same as the .txt in the ZIP) in the language on screen
+      const text = note.querySelector(".ntxt." + (document.documentElement.lang === "en" ? "en" : "es")).content.textContent.trim();
+      try { await navigator.clipboard.writeText(text); }
+      catch (e) { const t = document.createElement("textarea"); t.value = text; document.body.appendChild(t); t.select(); document.execCommand("copy"); t.remove(); }
+      copy.classList.add("done"); setTimeout(() => copy.classList.remove("done"), 1600);
+    });
+  });
 
   // Copy buttons: copy the bio in the language on screen
   document.querySelectorAll(".copy").forEach(btn => btn.addEventListener("click", async () => {
