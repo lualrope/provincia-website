@@ -104,6 +104,13 @@
   .note .acts button:hover, .note .acts .view:hover { color: var(--accent); }
   .note .acts .pdf { background: var(--ink); color: var(--paper); }
   .note .acts .pdf:hover { background: var(--accent); }
+  /* Radio: request the tracks by email (row at the top of the press section) */
+  .radio-req { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 18px var(--g); border-bottom: 2px solid var(--ink); text-decoration: none; color: var(--ink); }
+  .radio-req .rt { font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: 28px; line-height: 1; display: block; margin-bottom: 6px; }
+  .radio-req .rk { font-size: 13px; line-height: 1.45; max-width: 60ch; }
+  .radio-req .rb { flex: none; font: 700 13px var(--mono); text-transform: uppercase; letter-spacing: .04em; background: var(--accent); color: var(--paper); padding: 13px 18px; border: 2px solid var(--accent); }
+  .radio-req:hover .rb { background: var(--ink); border-color: var(--ink); }
+  @media (max-width: 760px) { .radio-req { flex-direction: column; align-items: stretch; } .radio-req .rb { text-align: center; } }
   .note .ncopy.done::after { content: " ✓"; }
   .note.small .nb { grid-template-columns: 80px minmax(0, 1fr); }
   .note.small .nb > img { width: 80px; }
@@ -266,6 +273,11 @@
 
 <section id="notas">
   <div class="lab"><span><span class="es">(02) Notas de prensa</span><span class="en">(02) Press releases</span></span></div>
+  <a class="radio-req" id="radio-req">
+    <span><span class="rt"><span class="es">Para radio</span><span class="en">For radio</span></span>
+    <span class="rk"><span class="es">Pedinos los tracks de espantaperros en WAV para rotación o programas. Te los mandamos por correo.</span><span class="en">Request the espantaperros tracks in WAV for airplay or shows. We’ll send them by email.</span></span></span>
+    <span class="rb"><span class="es">Solicitar tracks ↗</span><span class="en">Request tracks ↗</span></span>
+  </a>
   <div class="notes">
     <div>
       <h2><span class="es">Nota de prensa</span><span class="en">Press release</span></h2>
@@ -682,6 +694,20 @@ Press kit, with photos, dossier, rider and logos: provinciaprovincia.com/presski
   panel.querySelector(".mclose").addEventListener("click", () => { set(false); btn.focus(); });
   panel.querySelectorAll("a").forEach(a => a.addEventListener("click", () => set(false)));
   addEventListener("keydown", e => { if (e.key === "Escape" && panel.classList.contains("open")) { set(false); btn.focus(); } });
+})();
+</script>
+<script>
+// Radio track request → email with subject and a short form already filled in, in the language on screen
+(() => {
+  const a = document.getElementById("radio-req"), to = "provinciapuntoprovincia@gmail.com";
+  const set = () => {
+    const en = document.documentElement.lang === "en";
+    const subject = en ? "Track request for radio — espantaperros (Provincia)" : "Solicitud de tracks para radio — espantaperros (Provincia)";
+    const body = en ? "Hi Provincia,\n\nI'd like the espantaperros tracks for radio.\n\nStation / show:\nCity / country:\nSongs (all or which ones):\n\nThanks!"
+                    : "¡Hola Provincia!\n\nMe gustaría recibir los tracks de espantaperros para radio.\n\nRadio / programa:\nCiudad / país:\nCanciones (todas o cuáles):\n\n¡Gracias!";
+    a.href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  };
+  set(); new MutationObserver(set).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
 })();
 </script>
 </body>
