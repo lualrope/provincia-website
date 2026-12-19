@@ -3,8 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Provincia — Press kit</title>
+<title>Press kit</title>
 <meta name="description" content="Press kit de Provincia, banda de post/jazz rock y art rock de San José, Costa Rica: bio, fotos, rider técnico, stage plot y contacto.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="canonical" href="https://provinciaprovincia.com/presskit/web.html">
 <link rel="stylesheet" href="pk.css?v=2026121203">
 <style>
@@ -20,6 +22,7 @@
   /* Idle: the bar fades out after 2 s without input; only opacity changes, so nothing moves, and it stays clickable */
   nav { transition: opacity .25s ease; }
   body.idle nav { opacity: 0; }
+  body.idle nav, body.idle nav * { pointer-events: none; }
   /* The red banner runs up behind the bar, so when it fades the image shows instead of an empty strip */
   nav { margin-bottom: calc(-1 * var(--navh, 68px)); }
   .top { padding-top: var(--navh, 68px); }
@@ -30,6 +33,9 @@
   .top { background: var(--accent) url("../assets/fondo-rojo.jpg") center 30% / cover; color: var(--paper); }
   .top .lab { border-color: var(--paper); }
   .top .in { padding: 40px var(--g) 34px; display: grid; grid-template-columns: 1fr auto; gap: 30px; align-items: end; }
+  .dual { display: grid; }
+  .dual > * { grid-area: 1 / 1; }
+  html[lang="en"] .dual > [data-l="es"], html:not([lang="en"]) .dual > [data-l="en"] { visibility: hidden; }
   .top h1 { font-family: var(--script); font-weight: 400; font-size: clamp(80px, 14vw, 210px); line-height: .9; }
   .top p { max-width: 520px; font-size: 15px; line-height: 1.5; margin-top: 10px; }
   .dl { display: flex; flex-direction: column; gap: 8px; min-width: 260px; }
@@ -37,6 +43,15 @@
   .dl > a:first-child { background: var(--paper); color: var(--accent); }
   .dl .pdfrow { display: flex; }
   .dl .pdfrow a:first-child { flex: 1; }
+  /* hover on the download buttons and links (mouse only) */
+  .dl a, .photos figcaption a[download], .logos .lk a, .riderblock .pl a { transition: background-color .15s ease, color .15s ease, border-color .15s ease; }
+  @media (hover: hover) {
+    .dl > a:first-child:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+    .dl .pdfrow a:hover { background: var(--paper); color: var(--accent); }
+    .photos figcaption a[download]:hover, .riderblock .pl a:hover, .logos > div:nth-child(2) .lk a:hover, .logos > div:nth-child(4) .lk a:hover { color: var(--accent); }
+    .logos > div:nth-child(1) .lk a:hover { color: var(--ink); }
+    .logos > div:nth-child(3) .lk a:hover { color: var(--paper); }
+  }
   .dl .pdfrow a.d { border-left: 0; padding: 12px 0; width: 46px; justify-content: center; }
   .riderblock .rh .pl { display: flex; gap: 16px; }
 
@@ -193,17 +208,20 @@
   .mnav-btn, .mpanel { display: none; }
   @media (max-width: 760px) {
     .mnav-btn { display: grid; place-items: center; width: 30px; height: 26px; padding: 0; font: 400 18px/1 var(--mono); background: var(--ink); color: var(--paper); border: 0; cursor: pointer; }
-    .mpanel.open { display: flex; position: fixed; inset: 0; z-index: 30; background: var(--paper); flex-direction: column; justify-content: center; padding: 80px var(--g) 40px; overflow-y: auto; }
+    .mpanel.open { display: flex; position: fixed; inset: 0; z-index: 30; background: var(--paper); flex-direction: column; justify-content: flex-start; padding: 96px var(--g) 40px; overflow-y: auto; }
     .mpanel .mclose { position: absolute; top: 14px; right: var(--g); width: 36px; height: 36px; padding: 0; font: 400 26px/1 var(--mono); background: none; border: 0; color: var(--ink); cursor: pointer; }
     .mpanel .mclose:hover { color: var(--accent); }
     .mpanel .mlogo { position: absolute; top: 14px; left: var(--g); color: var(--accent); line-height: 0; }
     .mpanel .mlogo .logo { width: 110px; }
-    .mpanel ol { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
-    .mpanel li { border-bottom: 2px solid var(--ink); }
-    .mpanel ol a { display: flex; justify-content: space-between; align-items: baseline; padding: 14px 0 10px; text-decoration: none; color: var(--ink); font-family: var(--display); text-transform: uppercase; font-size: 46px; line-height: 1; }
+    .mpanel ol { list-style: none; margin: 0; padding: 0; }
+    .mpanel ol a { display: flex; justify-content: space-between; align-items: baseline; padding: 9px 0 7px; text-decoration: none; color: var(--ink); font-family: var(--display); text-transform: uppercase; font-size: min(44px, 11.5vw); line-height: 1; }
     .mpanel ol a small { font: 400 12px var(--mono); }
     .mpanel ol a:hover, .mpanel ol a:active { color: var(--accent); }
     .mpanel .mfoot { margin: 22px 0 0; font-size: 12px; text-transform: uppercase; }
+    .mpanel .mlang { align-self: flex-start; margin-top: 26px; background: var(--paper); }
+    .mpanel .mlang button { font-size: 12px; padding: 6px 12px; }
+    .mpanel ol a.on { color: var(--accent); }
+    .mpanel ol a.on > span { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; }
     .mpanel .mfoot a { color: inherit; }
     body.menu-open { overflow: hidden; }
   }
@@ -229,6 +247,7 @@
     <li><a href="#vivo"><span><span class="es">En vivo</span><span class="en">Live</span></span><small>(05)</small></a></li>
     <li><a href="#contacto"><span><span class="es">Contacto</span><span class="en">Contact</span></span><small>(06)</small></a></li>
   </ol>
+  <div class="lang mlang" role="group" aria-label="Idioma / Language"><button type="button" data-lang="es" aria-pressed="true">ES</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
   <p class="mfoot"><a href="mailto:provinciapuntoprovincia@gmail.com">provinciapuntoprovincia@gmail.com</a></p>
 </div>
 
@@ -238,9 +257,9 @@
       <h1>Press kit</h1>
     </div>
     <div class="dl">
-      <a href="provincia-presskit.zip" download><span class="es">Descargar todo (.zip)</span><span class="en">Download all (.zip)</span> <span>↓</span></a>
-      <div class="pdfrow es"><a href="dossier.pdf" target="_blank" rel="noopener">Dossier PDF <span>↗</span></a><a class="d" href="dossier.pdf" download aria-label="Descargar dossier">↓</a></div><div class="pdfrow en"><a href="dossier-en.pdf" target="_blank" rel="noopener">Dossier PDF <span>↗</span></a><a class="d" href="dossier-en.pdf" download aria-label="Download dossier">↓</a></div>
-      <div class="pdfrow es"><a href="one-sheet.pdf" target="_blank" rel="noopener">One-sheet PDF <span>↗</span></a><a class="d" href="one-sheet.pdf" download aria-label="Descargar one-sheet">↓</a></div><div class="pdfrow en"><a href="one-sheet-en.pdf" target="_blank" rel="noopener">One-sheet PDF <span>↗</span></a><a class="d" href="one-sheet-en.pdf" download aria-label="Download one-sheet">↓</a></div>
+      <a href="provincia-presskit.zip" download><span class="es">Descargar todo · ZIP · 18,9 MB</span><span class="en">Download all · ZIP · 18.9 MB</span> <span>↓</span></a>
+      <div class="pdfrow es"><a href="dossier.pdf" target="_blank" rel="noopener">Dossier PDF · 2,7 MB <span>↗</span></a><a class="d" href="dossier.pdf" download aria-label="Descargar dossier">↓</a></div><div class="pdfrow en"><a href="dossier-en.pdf" target="_blank" rel="noopener">Dossier PDF · 2.7 MB <span>↗</span></a><a class="d" href="dossier-en.pdf" download aria-label="Download dossier">↓</a></div>
+      <div class="pdfrow es"><a href="one-sheet.pdf" target="_blank" rel="noopener">One-sheet PDF · 1,9 MB <span>↗</span></a><a class="d" href="one-sheet.pdf" download aria-label="Descargar one-sheet">↓</a></div><div class="pdfrow en"><a href="one-sheet-en.pdf" target="_blank" rel="noopener">One-sheet PDF · 1.9 MB <span>↗</span></a><a class="d" href="one-sheet-en.pdf" download aria-label="Download one-sheet">↓</a></div>
     </div>
   </div>
 </section>
@@ -588,7 +607,7 @@ Press kit, with photos, dossier, rider and logos: provinciaprovincia.com/presski
 
 <section id="contacto" class="top" style="border-bottom:0">
   <div class="lab"><span><span class="es">(06) Contacto</span><span class="en">(06) Contact</span></span></div>
-  <div class="in"><div><h1 class="es">Escribinos</h1><h1 class="en">Contact us</h1><p class="cmail"><a href="mailto:provinciapuntoprovincia@gmail.com" style="color:inherit">provinciapuntoprovincia@gmail.com</a></p><p class="cmail cig"><a href="https://wa.me/50687031171" target="_blank" rel="noopener" style="color:inherit">WhatsApp</a> <span>↗</span></p><p class="cmail cig"><a href="https://ig.me/m/provincia.provincia" target="_blank" rel="noopener" style="color:inherit">Instagram DM</a> <span>↗</span></p></div></div>
+  <div class="in"><div><h1 class="dual"><span data-l="es">Mantenete al tanto</span><span data-l="en">Stay in the loop</span></h1><p class="cmail"><a href="mailto:provinciapuntoprovincia@gmail.com" style="color:inherit">provinciapuntoprovincia@gmail.com</a></p><p class="cmail cig"><a href="https://wa.me/50687031171" target="_blank" rel="noopener" style="color:inherit">WhatsApp</a> <span>↗</span></p><p class="cmail cig"><a href="https://ig.me/m/provincia.provincia" target="_blank" rel="noopener" style="color:inherit">Instagram DM</a> <span>↗</span></p></div></div>
 </section>
 <footer><span>© Provincia 2026</span><span>San José, Costa Rica</span></footer>
 
@@ -672,7 +691,9 @@ Press kit, with photos, dossier, rider and logos: provinciaprovincia.com/presski
 // Desktop nav: mark the section currently on screen (same as the main site)
 (() => {
   const links = new Map([...document.querySelectorAll('nav ul a[href^="#"]')].map(a => [a.getAttribute("href").slice(1), a]));
-  const mark = id => links.forEach((a, k) => { a.classList.toggle("on", k === id); k === id ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"); });
+  const mlinks = [...document.querySelectorAll('.mpanel ol a[href^="#"]')];
+  const mark = id => { links.forEach((a, k) => { a.classList.toggle("on", k === id); k === id ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"); });
+    mlinks.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + id)); };  // same marker in the phone menu
   // the section crossing a line just under the bar is the current one (Logos is short, so the line sits high); above Bio nothing is marked
   let raf = 0;
   const bar = document.querySelector("nav");
@@ -694,6 +715,13 @@ Press kit, with photos, dossier, rider and logos: provinciaprovincia.com/presski
   panel.querySelector(".mclose").addEventListener("click", () => { set(false); btn.focus(); });
   panel.querySelectorAll("a").forEach(a => a.addEventListener("click", () => set(false)));
   addEventListener("keydown", e => { if (e.key === "Escape" && panel.classList.contains("open")) { set(false); btn.focus(); } });
+  // keep keyboard focus inside the open menu
+  panel.addEventListener("keydown", e => {
+    if (e.key !== "Tab") return;
+    const f = [...panel.querySelectorAll("a, button")].filter(el => el.offsetParent !== null), first = f[0], lastEl = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); lastEl.focus(); }
+    else if (!e.shiftKey && document.activeElement === lastEl) { e.preventDefault(); first.focus(); }
+  });
 })();
 </script>
 <script>
