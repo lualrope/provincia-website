@@ -33,6 +33,9 @@
   .top { background: var(--accent) url("../assets/fondo-rojo.jpg") center 30% / cover; color: var(--paper); }
   .top .lab { border-color: var(--paper); }
   .top .in { padding: 40px var(--g) 34px; display: grid; grid-template-columns: 1fr auto; gap: 30px; align-items: end; }
+  .dual { display: grid; }
+  .dual > * { grid-area: 1 / 1; }
+  html[lang="en"] .dual > [data-l="es"], html:not([lang="en"]) .dual > [data-l="en"] { visibility: hidden; }
   .top h1 { font-family: var(--script); font-weight: 400; font-size: clamp(80px, 14vw, 210px); line-height: .9; }
   .top p { max-width: 520px; font-size: 15px; line-height: 1.5; margin-top: 10px; }
   .dl { display: flex; flex-direction: column; gap: 8px; min-width: 260px; }
@@ -595,7 +598,7 @@ Press kit, with photos, dossier, rider and logos: provinciaprovincia.com/presski
 
 <section id="contacto" class="top" style="border-bottom:0">
   <div class="lab"><span><span class="es">(06) Contacto</span><span class="en">(06) Contact</span></span></div>
-  <div class="in"><div><h1 class="es">Escribinos</h1><h1 class="en">Contact us</h1><p class="cmail"><a href="mailto:provinciapuntoprovincia@gmail.com" style="color:inherit">provinciapuntoprovincia@gmail.com</a></p><p class="cmail cig"><a href="https://wa.me/50687031171" target="_blank" rel="noopener" style="color:inherit">WhatsApp</a> <span>↗</span></p><p class="cmail cig"><a href="https://ig.me/m/provincia.provincia" target="_blank" rel="noopener" style="color:inherit">Instagram DM</a> <span>↗</span></p></div></div>
+  <div class="in"><div><h1 class="dual"><span data-l="es">Mantenete al tanto</span><span data-l="en">Stay in the loop</span></h1><p class="cmail"><a href="mailto:provinciapuntoprovincia@gmail.com" style="color:inherit">provinciapuntoprovincia@gmail.com</a></p><p class="cmail cig"><a href="https://wa.me/50687031171" target="_blank" rel="noopener" style="color:inherit">WhatsApp</a> <span>↗</span></p><p class="cmail cig"><a href="https://ig.me/m/provincia.provincia" target="_blank" rel="noopener" style="color:inherit">Instagram DM</a> <span>↗</span></p></div></div>
 </section>
 <footer><span>© Provincia 2026</span><span>San José, Costa Rica</span></footer>
 
