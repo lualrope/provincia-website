@@ -280,11 +280,13 @@
   .dual { display: inline-grid; }
   .dual > * { grid-area: 1 / 1; }
   html[lang="en"] .dual > [data-l="es"], html:not([lang="en"]) .dual > [data-l="en"] { visibility: hidden; }
-  .follow .fbtns { display: flex; flex-wrap: wrap; gap: 12px; }
-  .follow .fbtns .btn { margin: 0; overflow-wrap: anywhere; }
-  .follow .fk { margin: 28px 0 10px; text-transform: uppercase; font-size: 12px; letter-spacing: .06em; }
-  .follow .live { max-width: none; margin: 32px 0 0; padding-top: 14px; border-top: 1px solid var(--paper); font-size: 15px; }
-  .follow .live .lk { font: 400 22px/1 var(--display); text-transform: uppercase; margin-right: 10px; }
+  /* Seguir: three plain rows, small label on the left */
+  .follow .frow { display: flex; gap: 4px 10px; align-items: baseline; max-width: none; margin: 0 0 10px; font-size: 16px; }
+  .follow .frow .fk { width: 110px; flex: none; text-transform: uppercase; font-size: 12px; letter-spacing: .06em; }
+  .follow .frow .fv { overflow-wrap: anywhere; }
+  .follow .frow a { text-underline-offset: 3px; }
+  .follow .frow a:hover { color: var(--ink); }
+  @media (max-width: 760px) { .follow .frow { flex-direction: column; gap: 2px; margin-bottom: 16px; } .follow .frow .fk { width: auto; } }
   .btn { display: inline-block; border: 2px solid var(--paper); padding: 12px 18px; text-decoration: none; text-transform: uppercase; margin: 12px 8px 0 0; }
   .btn:hover { background: var(--paper); color: var(--accent); }
 
@@ -530,17 +532,9 @@
   <section id="seguir" class="follow">
     <div class="label"><span data-es="(05) Seguir" data-en="(05) Follow">(05) Seguir</span></div>
     <h2><span class="dual"><span data-l="es">Mantenete al tanto</span><span data-l="en">Stay in the loop</span></span></h2>
-    <div class="fbtns">
-      <a class="btn" href="https://www.instagram.com/provincia.provincia/" target="_blank" rel="noopener"><span class="dual"><span data-l="es">Seguir en Instagram</span><span data-l="en">Follow on Instagram</span></span> <i class="arr" aria-hidden="true"></i></a>
-      <a class="btn" href="https://provinciaprovincia.bandcamp.com/" target="_blank" rel="noopener"><span class="dual"><span data-l="es">Seguir en Bandcamp</span><span data-l="en">Follow on Bandcamp</span></span> <i class="arr" aria-hidden="true"></i></a>
-    </div>
-    <p class="fk"><span class="dual"><span data-l="es">Contacto</span><span data-l="en">Contact</span></span></p>
-    <div class="fbtns">
-      <a class="btn" href="mailto:provinciapuntoprovincia@gmail.com">provinciapuntoprovincia@gmail.com</a>
-      <a class="btn" href="https://wa.me/50687031171" target="_blank" rel="noopener">WhatsApp <i class="arr" aria-hidden="true"></i></a>
-      <a class="btn" href="https://ig.me/m/provincia.provincia" target="_blank" rel="noopener">Instagram DM <i class="arr" aria-hidden="true"></i></a>
-    </div>
-    <p class="live"><span class="lk"><span class="dual"><span data-l="es">En vivo</span><span data-l="en">Live</span></span></span> <span class="dual"><span data-l="es">No hay fechas anunciadas por ahora.</span><span data-l="en">No upcoming dates right now.</span></span></p>
+    <p class="frow"><span class="fk"><span class="dual"><span data-l="es">Seguir</span><span data-l="en">Follow</span></span></span><span class="fv"><a href="https://www.instagram.com/provincia.provincia/" target="_blank" rel="noopener">Instagram</a> · <a href="https://provinciaprovincia.bandcamp.com/" target="_blank" rel="noopener">Bandcamp</a></span></p>
+    <p class="frow"><span class="fk"><span class="dual"><span data-l="es">Contacto</span><span data-l="en">Contact</span></span></span><span class="fv"><a href="mailto:provinciapuntoprovincia@gmail.com">provinciapuntoprovincia@gmail.com</a> · <a href="https://wa.me/50687031171" target="_blank" rel="noopener">WhatsApp</a> · <a href="https://ig.me/m/provincia.provincia" target="_blank" rel="noopener">Instagram DM</a></span></p>
+    <p class="frow"><span class="fk"><span class="dual"><span data-l="es">En vivo</span><span data-l="en">Live</span></span></span><span class="fv"><span class="dual"><span data-l="es">No hay fechas anunciadas por ahora.</span><span data-l="en">No upcoming dates right now.</span></span></span></p>
   </section>
 </main>
 
