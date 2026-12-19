@@ -71,7 +71,7 @@
   body.idle .nav { opacity: 0; }
   body.idle .hero-card { opacity: 0; }
   @media (prefers-reduced-motion: reduce) { .nav, .hero-card { transition: none; } }
-  @media (hover: none) { body.idle .nav, body.idle .nav > *, body.idle .hero-card { pointer-events: none; } }
+  body.idle .nav, body.idle .nav > *, body.idle .hero-card { pointer-events: none; }
   /* The band logo, used as a mask so it can take any colour (currentColor) */
   .logo {
     display: inline-block; flex: none; aspect-ratio: 7320 / 2377; background-color: currentColor;

@@ -23,7 +23,7 @@
   /* Idle: the bar fades out after 2 s without input; only opacity changes, so nothing moves, and it stays clickable */
   nav { transition: opacity .25s ease; }
   body.idle nav { opacity: 0; }
-  @media (hover: none) { body.idle nav, body.idle nav * { pointer-events: none; } }
+  body.idle nav, body.idle nav * { pointer-events: none; }
   /* The red banner runs up behind the bar, so when it fades the image shows instead of an empty strip */
   nav { margin-bottom: calc(-1 * var(--navh, 68px)); }
   .top { padding-top: var(--navh, 68px); }
