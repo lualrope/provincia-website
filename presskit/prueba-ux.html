@@ -44,6 +44,15 @@
   .dl > a:first-child { background: var(--paper); color: var(--accent); }
   .dl .pdfrow { display: flex; }
   .dl .pdfrow a:first-child { flex: 1; }
+  /* hover on the download buttons and links (mouse only) */
+  .dl a, .photos figcaption a[download], .logos .lk a, .riderblock .pl a { transition: background-color .15s ease, color .15s ease, border-color .15s ease; }
+  @media (hover: hover) {
+    .dl > a:first-child:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+    .dl .pdfrow a:hover { background: var(--paper); color: var(--accent); }
+    .photos figcaption a[download]:hover, .riderblock .pl a:hover, .logos > div:nth-child(2) .lk a:hover, .logos > div:nth-child(4) .lk a:hover { color: var(--accent); }
+    .logos > div:nth-child(1) .lk a:hover { color: var(--ink); }
+    .logos > div:nth-child(3) .lk a:hover { color: var(--paper); }
+  }
   .dl .pdfrow a.d { border-left: 0; padding: 12px 0; width: 46px; justify-content: center; }
   .riderblock .rh .pl { display: flex; gap: 16px; }
 
