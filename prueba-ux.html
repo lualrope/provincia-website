@@ -71,6 +71,7 @@
   body.idle .nav { opacity: 0; }
   body.idle .hero-card { opacity: 0; }
   @media (prefers-reduced-motion: reduce) { .nav, .hero-card { transition: none; } }
+  @media (hover: none) { body.idle .nav, body.idle .nav > *, body.idle .hero-card { pointer-events: none; } }
   /* The band logo, used as a mask so it can take any colour (currentColor) */
   .logo {
     display: inline-block; flex: none; aspect-ratio: 7320 / 2377; background-color: currentColor;
@@ -352,7 +353,7 @@
       <li><a href="#discografia" data-es="Discografía" data-en="Releases">Discografía</a></li>
       <li><a href="#prensa" data-es="Prensa" data-en="Press">Prensa</a></li>
       <li><a href="#tienda" data-es="Tienda" data-en="Merch">Tienda</a></li>
-      <li><a href="#seguir" data-es="Seguir" data-en="Follow">Seguir</a></li>
+      <li><a href="#seguir" data-es="Seguir / Contacto" data-en="Follow / Contact">Seguir / Contacto</a></li>
     </ul>
     <div class="lang" role="group" aria-label="Idioma / Language">
       <button type="button" data-lang="es" aria-pressed="true">ES</button>
@@ -369,7 +370,7 @@
     <li><a href="#discografia"><span data-es="Discografía" data-en="Releases">Discografía</span><small>(02)</small></a></li>
     <li><a href="#prensa"><span data-es="Prensa" data-en="Press">Prensa</span><small>(03)</small></a></li>
     <li><a href="#tienda"><span data-es="Tienda" data-en="Merch">Tienda</span><small>(04)</small></a></li>
-    <li><a href="#seguir"><span data-es="Seguir" data-en="Follow">Seguir</span><small>(05)</small></a></li>
+    <li><a href="#seguir"><span data-es="Seguir / Contacto" data-en="Follow / Contact">Seguir / Contacto</span><small>(05)</small></a></li>
   </ol>
   <div class="lang mlang" role="group" aria-label="Idioma / Language">
     <button type="button" data-lang="es" aria-pressed="true">ES</button>
