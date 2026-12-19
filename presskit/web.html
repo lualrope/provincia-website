@@ -37,6 +37,8 @@
   .dual > * { grid-area: 1 / 1; }
   html[lang="en"] .dual > [data-l="es"], html:not([lang="en"]) .dual > [data-l="en"] { visibility: hidden; }
   .top h1 { font-family: var(--script); font-weight: 400; font-size: clamp(80px, 14vw, 210px); line-height: .9; }
+  /* contact title: room for the script descenders ("loop") above the email */
+  #contacto h1 { margin-bottom: .25em; }
   .top p { max-width: 520px; font-size: 15px; line-height: 1.5; margin-top: 10px; }
   .dl { display: flex; flex-direction: column; gap: 8px; min-width: 260px; }
   .dl a { display: flex; justify-content: space-between; border: 2px solid var(--paper); padding: 12px 16px; text-decoration: none; text-transform: uppercase; font-size: 13px; }
