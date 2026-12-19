@@ -66,12 +66,11 @@
     pointer-events: none;
   }
   .nav > * { pointer-events: auto; }
-  /* IA-01: scrolling down hides the logo and the section links (not clickable while hidden); scrolling up brings them back. Languages and ☰ always stay */
-  .nav .mark, .nav ul { transition: opacity .25s ease, max-width .3s ease, margin .3s ease; }
-  .nav ul { max-width: 640px; overflow: hidden; white-space: nowrap; }
-  body.navhide .nav .mark, body.navhide .nav ul { opacity: 0; pointer-events: none; }
-  body.navhide .nav ul { max-width: 0; margin-right: -18px; }
-  @media (prefers-reduced-motion: reduce) { .nav .mark, .nav ul { transition: none; } }
+  /* Idle: logo, nav and languages and the espantaperros box fade out after 2 s without input; they stay clickable, so the first tap both shows them and works */
+  .nav, .hero-card { transition: opacity .25s ease; }
+  body.idle .nav { opacity: 0; }
+  body.idle .hero-card { opacity: 0; }
+  @media (prefers-reduced-motion: reduce) { .nav, .hero-card { transition: none; } }
   /* The band logo, used as a mask so it can take any colour (currentColor) */
   .logo {
     display: inline-block; flex: none; aspect-ratio: 7320 / 2377; background-color: currentColor;
@@ -189,7 +188,7 @@
   .disco td.thumb img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; display: block; border: 2px solid var(--ink); }
   .disco a { text-decoration: none; }
   .disco a:hover { color: var(--accent); }
-  /* IA-09: the whole row is the link */
+  /* The whole row is the link */
   .disco tbody tr { position: relative; cursor: pointer; }
   .disco tbody tr:hover td { color: var(--accent); }
   .disco td.title a::after { content: ""; position: absolute; inset: 0; }
@@ -198,8 +197,6 @@
   @media (max-width: 760px) { .disco th, .disco td { padding-right: 8px; font-size: 13px; } .disco th:last-child, .disco td:last-child { font-size: 12px; padding-right: 0; } .disco td.title { font-size: 22px; } .disco td.thumb { width: 54px; padding-right: 10px; } .disco td.thumb img { width: 44px; } .disco thead th:first-child { padding: 0; } }
 
   /* About / press */
-  #prensa h2 { margin-bottom: 10px; }
-  .subtitle { text-transform: uppercase; font-size: 14px; letter-spacing: .06em; margin: 0 0 32px; }
   .band-photo { margin: 0; border: 2px solid var(--ink); position: relative; align-self: start; }
   .band-photo img { width: 100%; height: auto; display: block; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 85%; }
   .about { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--gutter); }
@@ -279,25 +276,18 @@
   .follow .label { border-color: var(--paper); }
   .follow h2 { font-family: var(--script); text-transform: none; font-size: clamp(72px, 13vw, 220px); line-height: 1; margin-bottom: 16px; }
   .follow p { max-width: 520px; font-size: 16px; }
-  .follow .live { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: baseline; max-width: 720px; margin: 22px 0 10px; padding: 12px 0; border-top: 1px solid var(--paper); border-bottom: 1px solid var(--paper); font-size: 15px; }
-  .follow .live .lk { font: 400 26px/1 var(--display); text-transform: uppercase; }
+  .follow .live, .follow .fcontact { display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: baseline; max-width: 720px; padding: 12px 0; border-top: 1px solid var(--paper); border-bottom: 1px solid var(--paper); font-size: 15px; }
+  .follow .live { margin: 22px 0 10px; }
+  .follow .fcontact { margin: 26px 0 0; }
+  .follow .lk { font: 400 26px/1 var(--display); text-transform: uppercase; }
+  .follow .fcontact a { text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+  .follow .fcontact a:hover { text-decoration: none; }
   .btn { display: inline-block; border: 2px solid var(--paper); padding: 12px 18px; text-decoration: none; text-transform: uppercase; margin: 12px 8px 0 0; }
   .btn:hover { background: var(--paper); color: var(--accent); }
 
-  footer { padding: 0; }
-  footer .fcontact { padding: 28px var(--gutter); border-bottom: 2px solid var(--ink); display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 24px; }
-  footer .fk { width: 100%; text-transform: uppercase; font-size: 12px; }
-  footer .fmail { font: 400 clamp(22px, 3.6vw, 46px)/1.05 var(--display); text-transform: uppercase; text-decoration: none; overflow-wrap: anywhere; }
-  footer .fmail:hover, footer .flinks a:hover { color: var(--accent); }
-  footer .flinks { font-size: 14px; text-transform: uppercase; }
-  footer .fbottom { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding: 14px var(--gutter); text-transform: uppercase; font-size: 12px; }
+  footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding: 14px var(--gutter); text-transform: uppercase; font-size: 12px; }
 
   @media (max-width: 760px) {
-    /* VIS-02: larger reading text on phones */
-    body { font-size: 16px; }
-    .credits { font-size: 15px; } .credits dt { font-size: 12px; }
-    .facts td { font-size: 15px; } .facts td:first-child { font-size: 12px; }
-    .shop-intro, .merch p, .follow p { font-size: 16px; }
     .nav ul { display: none; }
     .listen, .about, .merch-grid { grid-template-columns: minmax(0, 1fr); }
     .platforms { grid-template-columns: minmax(0, 1fr); }
@@ -306,13 +296,10 @@
     .credits-wrap { grid-template-columns: minmax(0, 1fr); }
     .hero-card { left: var(--gutter); max-width: none; }
     .disco .hide-sm { display: none; }
-    /* RES-05: on phones only "TIENDA MERCH", sized to fit without clipping */
-    .pronto { font-size: 15.5vw; margin-left: 0; }
-    .pronto span:nth-child(n+3) { display: none; }
   }
   @media (orientation: landscape) and (max-height: 500px) {
     .hero { min-height: 0; }
-    .hero-card { top: 64px; bottom: auto; left: auto; max-width: 280px; padding: 8px 12px; }
+    .hero-card { left: auto; max-width: 280px; padding: 8px 12px; }
     .hero-card .ep-logo { width: 170px; margin: 6px 0; }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -330,25 +317,21 @@
   /* ── Mobile menu (☰) ── */
   .mnav-btn, .mpanel { display: none; }
   @media (max-width: 760px) {
-    .mnav-btn { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; margin-left: 2px; font: 400 22px/1 var(--mono); background: var(--ink); color: var(--paper); border: 0; cursor: pointer; }
-    /* RES-01: every control at least 44×44 on phones */
-    .lang button { min-width: 44px; min-height: 44px; font-size: 13px; }
-    .hero-card .card-close { width: 44px; height: 44px; top: 0; right: 0; font-size: 24px; }
-    .mpanel .mclose { width: 44px; height: 44px; }
-    .mpanel.open { display: flex; position: fixed; inset: 0; z-index: 30; background: var(--paper); flex-direction: column; justify-content: center; padding: 80px var(--gutter) 40px; overflow-y: auto; }
+    .mnav-btn { display: grid; place-items: center; width: 28px; height: 22px; padding: 0; margin-left: 2px; font: 400 18px/1 var(--mono); background: var(--ink); color: var(--paper); border: 0; cursor: pointer; }
+    .mpanel.open { display: flex; position: fixed; inset: 0; z-index: 30; background: var(--paper); flex-direction: column; justify-content: flex-start; padding: 96px var(--gutter) 40px; overflow-y: auto; }
     .mpanel .mclose { position: absolute; top: 14px; right: var(--gutter); width: 36px; height: 36px; padding: 0; font: 400 26px/1 var(--mono); background: none; border: 0; color: var(--ink); cursor: pointer; }
     .mpanel .mclose:hover { color: var(--accent); }
     .mpanel .mlogo { position: absolute; top: 14px; left: var(--gutter); color: var(--accent); line-height: 0; }
     .mpanel .mlogo .logo { height: 34px; }
-    .mpanel ol { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
-    .mpanel li { border-bottom: 2px solid var(--ink); }
-    .mpanel ol a { display: flex; justify-content: space-between; align-items: baseline; padding: 14px 0 10px; text-decoration: none; color: var(--ink); font-family: var(--display); text-transform: uppercase; font-size: 46px; line-height: 1; }
+    .mpanel ol { list-style: none; margin: 0; padding: 0; }
+        .mpanel ol a { display: flex; justify-content: space-between; align-items: baseline; padding: 9px 0 7px; text-decoration: none; color: var(--ink); font-family: var(--display); text-transform: uppercase; font-size: 30px; line-height: 1; }
     .mpanel ol a small { font: 400 12px var(--mono); }
     .mpanel ol a:hover, .mpanel ol a:active { color: var(--accent); }
     .mpanel .mfoot { margin: 22px 0 0; font-size: 12px; text-transform: uppercase; }
-    .mpanel .mlang { align-self: flex-start; margin-top: 22px; background: var(--paper); }
+    .mpanel .mlang { align-self: flex-start; margin-top: 26px; background: var(--paper); }
+    .mpanel .mlang button { font-size: 13px; padding: 6px 12px; }
     .mpanel ol a.on { color: var(--accent); }
-    .mpanel ol a.on span { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 3px; }
+    .mpanel ol a.on span { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; }
     .mpanel .mfoot a { color: inherit; }
     body.menu-open { overflow: hidden; }
   }
@@ -362,11 +345,9 @@
     <ul>
       <li><a href="#escuchar" data-es="Escuchar" data-en="Listen">Escuchar</a></li>
       <li><a href="#discografia" data-es="Discografía" data-en="Releases">Discografía</a></li>
-      <li><a href="#prensa" data-es="Sobre / Prensa" data-en="About / Press">Sobre / Prensa</a></li>
+      <li><a href="#prensa" data-es="Prensa" data-en="Press">Prensa</a></li>
       <li><a href="#tienda" data-es="Tienda" data-en="Merch">Tienda</a></li>
       <li><a href="#seguir" data-es="Seguir" data-en="Follow">Seguir</a></li>
-      <li><a href="#contacto" data-es="Contacto" data-en="Contact">Contacto</a></li>
-      <li><a href="presskit/prueba-ux.html">Press kit ↗</a></li>
     </ul>
     <div class="lang" role="group" aria-label="Idioma / Language">
       <button type="button" data-lang="es" aria-pressed="true">ES</button>
@@ -381,11 +362,9 @@
   <ol>
     <li><a href="#escuchar"><span data-es="Escuchar" data-en="Listen">Escuchar</span><small>(01)</small></a></li>
     <li><a href="#discografia"><span data-es="Discografía" data-en="Releases">Discografía</span><small>(02)</small></a></li>
-    <li><a href="#prensa"><span data-es="Sobre / Prensa" data-en="About / Press">Sobre / Prensa</span><small>(03)</small></a></li>
+    <li><a href="#prensa"><span data-es="Prensa" data-en="Press">Prensa</span><small>(03)</small></a></li>
     <li><a href="#tienda"><span data-es="Tienda" data-en="Merch">Tienda</span><small>(04)</small></a></li>
     <li><a href="#seguir"><span data-es="Seguir" data-en="Follow">Seguir</span><small>(05)</small></a></li>
-    <li><a href="#contacto"><span data-es="Contacto" data-en="Contact">Contacto</span><small>(06)</small></a></li>
-    <li><a href="presskit/prueba-ux.html"><span>Press kit</span><small>↗</small></a></li>
   </ol>
   <div class="lang mlang" role="group" aria-label="Idioma / Language">
     <button type="button" data-lang="es" aria-pressed="true">ES</button>
@@ -494,8 +473,7 @@
 
   <section id="prensa">
     <div class="label"><span data-es="(03) Sobre / Prensa" data-en="(03) About / Press">(03) Sobre / Prensa</span></div>
-    <h2 data-es="Sobre / Prensa" data-en="About / Press">Sobre / Prensa</h2>
-    <p class="subtitle">post/jazz rock · art rock · San José, CR</p>
+    <h2 data-es="Post/jazz rock" data-en="Post/jazz rock">Post/jazz rock</h2>
     <div class="about">
       <figure class="band-photo">
         <img src="assets/provincia-en-vivo.jpg" width="999" height="1500" loading="lazy"
@@ -553,24 +531,23 @@
        data-en="Follow us on Instagram for the band day to day. On Bandcamp, you'll get an email with every new release.">Seguinos en Instagram para el día a día de la banda. En Bandcamp, te llega un correo con cada lanzamiento nuevo.</p>
     <div class="live">
       <span class="lk" data-es="En vivo" data-en="Live">En vivo</span>
-      <span data-es="No hay fechas anunciadas por ahora. Las anunciamos primero en Instagram." data-en="No upcoming dates right now. We announce them first on Instagram.">No hay fechas anunciadas por ahora. Las anunciamos primero en Instagram.</span>
+      <span data-es="No hay fechas anunciadas por ahora." data-en="No upcoming dates right now.">No hay fechas anunciadas por ahora.</span>
     </div>
     <a class="btn" href="https://www.instagram.com/provincia.provincia/" target="_blank" rel="noopener"><span data-es="Seguir en Instagram" data-en="Follow on Instagram">Seguir en Instagram</span> <i class="arr" aria-hidden="true"></i></a>
     <a class="btn" href="https://provinciaprovincia.bandcamp.com/" target="_blank" rel="noopener" ><span data-es="Seguir en Bandcamp" data-en="Follow on Bandcamp">Seguir en Bandcamp</span> <i class="arr" aria-hidden="true"></i></a>
+    <div class="fcontact">
+      <span class="lk" data-es="Contacto" data-en="Contact">Contacto</span>
+      <a href="mailto:provinciapuntoprovincia@gmail.com">provinciapuntoprovincia@gmail.com</a>
+      <a href="https://wa.me/50687031171" target="_blank" rel="noopener">WhatsApp <i class="arr" aria-hidden="true"></i></a>
+      <a href="https://ig.me/m/provincia.provincia" target="_blank" rel="noopener">Instagram DM <i class="arr" aria-hidden="true"></i></a>
+    </div>
   </section>
 </main>
 
-<footer id="contacto">
-  <div class="fcontact">
-    <span class="fk" data-es="Contacto · booking · prensa" data-en="Contact · booking · press">Contacto · booking · prensa</span>
-    <a class="fmail" href="mailto:provinciapuntoprovincia@gmail.com">provinciapuntoprovincia@gmail.com</a>
-    <span class="flinks"><a href="https://wa.me/50687031171" target="_blank" rel="noopener">WhatsApp</a> · <a href="https://ig.me/m/provincia.provincia" target="_blank" rel="noopener">Instagram DM</a> · <a href="presskit/prueba-ux.html">Press kit</a></span>
-  </div>
-  <div class="fbottom">
-    <span>© Provincia 2026</span>
-    <span>San José, Costa Rica</span>
-    <a href="#top" data-es="Arriba ↑" data-en="Top ↑">Arriba ↑</a>
-  </div>
+<footer>
+  <span>© Provincia 2026</span>
+  <span>San José, Costa Rica</span>
+  <a href="#top" data-es="Arriba ↑" data-en="Top ↑">Arriba ↑</a>
 </footer>
 
 <script>
@@ -597,7 +574,8 @@
     v.removeAttribute("autoplay"); v.pause();
   }
 
-  // VIS-06: the current release in one place. For a new release, change this block (and the logo/cover files).
+  // The current release in one place. For a new release, change this block (and the logo/cover files).
+  // "Nuevo EP" turns into just "EP" newForDays days after the date.
   const RELEASE = { kind: { es: "EP", en: "EP" }, date: "2026-12-01", songs: 5, minutes: 26, newForDays: 90 };
   function releaseCopy(lang) {
     const d = new Date(RELEASE.date + "T12:00:00"), mES = ["Ene","Feb","Mar","Abr","May","Jun","Jul","Ago","Sep","Oct","Nov","Dic"], mEN = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
@@ -669,7 +647,7 @@
       p.querySelectorAll(".colors button").forEach(x => x.classList.toggle("on", x === b));
       p.querySelector(".ph img").src = b.dataset.img; refresh(p);
     }));
-    // VIS-04: the result shows inside the card; if copying fails, the message is shown ready to copy by hand
+    // Instagram can't take a prefilled message: copy it, say so inside the card, and show it to copy by hand if copying fails
     p.querySelector(".ig")?.addEventListener("click", async () => {
       const box = p.querySelector(".igmsg"), en = lang() === "en", text = msg(p);
       let ok = false;
@@ -691,18 +669,25 @@
 document.querySelector(".card-close").addEventListener("click", e => e.currentTarget.parentElement.classList.add("closed"));
 </script>
 <script>
-// IA-01: hide the logo and section links only while scrolling down (past the first screen); scrolling up or reaching the top brings them back.
-// Languages and ☰ never hide; while hidden, the hidden items can't be clicked (see CSS).
+// Idle: 2 s with no input hides the nav and the hero box, no exceptions; any new input brings them back
 (() => {
-  let last = scrollY, acc = 0;
-  addEventListener("scroll", () => {
-    const y = scrollY, dy = y - last; last = y;
-    if (y < 120) { document.body.classList.remove("navhide"); acc = 0; return; }
-    acc = (Math.sign(dy) === Math.sign(acc)) ? acc + dy : dy;      // count movement in one direction
-    if (acc > 24) document.body.classList.add("navhide");
-    else if (acc < -24) document.body.classList.remove("navhide");
-  }, { passive: true });
-  document.querySelector(".nav").addEventListener("focusin", () => document.body.classList.remove("navhide"));
+  let t;
+  const sleep = () => document.body.classList.add("idle");
+  const wake = () => { document.body.classList.remove("idle"); clearTimeout(t); t = setTimeout(sleep, 2000); };
+  const on = (evs, fn) => evs.forEach(e => { addEventListener(e, fn, { passive: true, capture: true }); document.addEventListener(e, fn, { passive: true, capture: true }); });
+  // shared by mouse and touch screens: scroll, wheel and keys
+  on(["wheel", "scroll", "keydown", "keyup", "input"], wake);
+  // mouse / trackpad: every pointer move or click
+  on(["pointermove", "pointerdown", "pointerup", "mousemove", "mousedown", "mouseup", "mouseover", "mouseout", "click", "focusin", "focusout"], e => { if (!e.pointerType || e.pointerType === "mouse" || e.pointerType === "pen") { if (!touchAt || Date.now() - touchAt > 800) wake(); } });
+  // touch: iPhone cancels a tap's click when something becomes visible during that tap,
+  // so on touch the bar comes back only after the tap has finished (and its click went through)
+  let touchAt = 0;
+  on(["touchstart"], () => { touchAt = Date.now(); clearTimeout(t); });
+  on(["touchend", "touchcancel"], () => { touchAt = Date.now(); setTimeout(wake, 350); });
+  // clicking into an embedded player (Bandcamp, video) moves focus out of the page: count that too, and coming back to the tab
+  ["blur", "focus", "pageshow"].forEach(e => addEventListener(e, wake));
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) wake(); });
+  wake();
 })();
 </script>
 <script>
@@ -711,7 +696,7 @@ document.querySelector(".card-close").addEventListener("click", e => e.currentTa
   const links = new Map([...document.querySelectorAll('.nav ul a[href^="#"]')].map(a => [a.getAttribute("href").slice(1), a]));
   const mlinks = [...document.querySelectorAll('.mpanel ol a[href^="#"]')];
   const mark = id => { links.forEach((a, k) => { a.classList.toggle("on", k === id); k === id ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"); });
-    mlinks.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + id)); };  // RES-04: same marker in the phone menu
+    mlinks.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + id)); };  // same marker in the phone menu
   // the section crossing a line at 45% of the screen is the current one; above the first section (the wall) nothing is marked
   let raf = 0;
   const update = () => { raf = 0; const y = innerHeight * 0.45; let cur = null;
@@ -732,7 +717,7 @@ document.querySelector(".card-close").addEventListener("click", e => e.currentTa
   panel.querySelector(".mclose").addEventListener("click", () => { set(false); btn.focus(); });
   panel.querySelectorAll("a").forEach(a => a.addEventListener("click", () => set(false)));
   addEventListener("keydown", e => { if (e.key === "Escape" && panel.classList.contains("open")) { set(false); btn.focus(); } });
-  // RES-04: keep keyboard focus inside the open menu
+  // keep keyboard focus inside the open menu
   panel.addEventListener("keydown", e => {
     if (e.key !== "Tab") return;
     const f = [...panel.querySelectorAll("a, button")].filter(el => el.offsetParent !== null), first = f[0], lastEl = f[f.length - 1];

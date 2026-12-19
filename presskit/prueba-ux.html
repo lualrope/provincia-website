@@ -20,17 +20,13 @@
   nav ul a:hover { color: var(--accent); }
   nav ul a.on { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
   nav .mk { display: block; }
-  /* IA-01: scrolling down hides the bar (logo + links, not clickable while hidden); scrolling up brings it back. Languages and ☰ always stay */
-  nav { transition: background-color .25s ease, border-color .25s ease; }
-  nav .mk, nav ul { transition: opacity .25s ease; }
-  body.navhide nav { background-color: transparent; border-bottom-color: transparent; pointer-events: none; }
-  body.navhide nav .mk, body.navhide nav ul { opacity: 0; }
-  body.navhide nav .nright { pointer-events: auto; }
-  .lang { background: var(--paper); }
+  /* Idle: the bar fades out after 2 s without input; only opacity changes, so nothing moves, and it stays clickable */
+  nav { transition: opacity .25s ease; }
+  body.idle nav { opacity: 0; }
   /* The red banner runs up behind the bar, so when it fades the image shows instead of an empty strip */
   nav { margin-bottom: calc(-1 * var(--navh, 68px)); }
   .top { padding-top: var(--navh, 68px); }
-  @media (prefers-reduced-motion: reduce) { nav, nav .mk, nav ul { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { nav { transition: none; } }
   .lab { display: flex; justify-content: space-between; padding: 12px var(--g); border-bottom: 2px solid var(--ink); font-size: 12px; text-transform: uppercase; }
   section { border-bottom: 2px solid var(--ink); }
 
@@ -199,23 +195,21 @@
   .nright { display: flex; align-items: center; gap: 8px; }
   .mnav-btn, .mpanel { display: none; }
   @media (max-width: 760px) {
-    .mnav-btn { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; font: 400 22px/1 var(--mono); background: var(--ink); color: var(--paper); border: 0; cursor: pointer; }
-    /* RES-01: every control at least 44×44 on phones */
-    .lang button { min-width: 44px; min-height: 44px; font-size: 12px; }
-    .mpanel .mlang { align-self: flex-start; margin-top: 22px; }
-    .mpanel ol a.on { color: var(--accent); }
-    .mpanel ol a.on > span { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 3px; }
-    .mpanel.open { display: flex; position: fixed; inset: 0; z-index: 30; background: var(--paper); flex-direction: column; justify-content: center; padding: 80px var(--g) 40px; overflow-y: auto; }
-    .mpanel .mclose { position: absolute; top: 14px; right: var(--g); width: 44px; height: 44px; padding: 0; font: 400 26px/1 var(--mono); background: none; border: 0; color: var(--ink); cursor: pointer; }
+    .mnav-btn { display: grid; place-items: center; width: 30px; height: 26px; padding: 0; font: 400 18px/1 var(--mono); background: var(--ink); color: var(--paper); border: 0; cursor: pointer; }
+    .mpanel.open { display: flex; position: fixed; inset: 0; z-index: 30; background: var(--paper); flex-direction: column; justify-content: flex-start; padding: 96px var(--g) 40px; overflow-y: auto; }
+    .mpanel .mclose { position: absolute; top: 14px; right: var(--g); width: 36px; height: 36px; padding: 0; font: 400 26px/1 var(--mono); background: none; border: 0; color: var(--ink); cursor: pointer; }
     .mpanel .mclose:hover { color: var(--accent); }
     .mpanel .mlogo { position: absolute; top: 14px; left: var(--g); color: var(--accent); line-height: 0; }
     .mpanel .mlogo .logo { width: 110px; }
-    .mpanel ol { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
-    .mpanel li { border-bottom: 2px solid var(--ink); }
-    .mpanel ol a { display: flex; justify-content: space-between; align-items: baseline; padding: 14px 0 10px; text-decoration: none; color: var(--ink); font-family: var(--display); text-transform: uppercase; font-size: 46px; line-height: 1; }
+    .mpanel ol { list-style: none; margin: 0; padding: 0; }
+    .mpanel ol a { display: flex; justify-content: space-between; align-items: baseline; padding: 9px 0 7px; text-decoration: none; color: var(--ink); font-family: var(--display); text-transform: uppercase; font-size: 30px; line-height: 1; }
     .mpanel ol a small { font: 400 12px var(--mono); }
     .mpanel ol a:hover, .mpanel ol a:active { color: var(--accent); }
     .mpanel .mfoot { margin: 22px 0 0; font-size: 12px; text-transform: uppercase; }
+    .mpanel .mlang { align-self: flex-start; margin-top: 26px; background: var(--paper); }
+    .mpanel .mlang button { font-size: 12px; padding: 6px 12px; }
+    .mpanel ol a.on { color: var(--accent); }
+    .mpanel ol a.on > span { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; }
     .mpanel .mfoot a { color: inherit; }
     body.menu-open { overflow: hidden; }
   }
@@ -658,19 +652,27 @@ Press kit, with photos, dossier, rider and logos: provinciaprovincia.com/presski
 })();
 </script>
 <script>
-// IA-01: hide the bar only while scrolling down (past the banner); scrolling up or reaching the top brings it back. Languages and ☰ never hide.
+// Idle: 2 s with no input hides the bar, no exceptions; any new input brings it back
 (() => {
   const nav = document.querySelector("nav");
   new ResizeObserver(() => document.documentElement.style.setProperty("--navh", nav.offsetHeight + "px")).observe(nav);
-  let last = scrollY, acc = 0;
-  addEventListener("scroll", () => {
-    const y = scrollY, dy = y - last; last = y;
-    if (y < 120) { document.body.classList.remove("navhide"); acc = 0; return; }
-    acc = (Math.sign(dy) === Math.sign(acc)) ? acc + dy : dy;
-    if (acc > 24) document.body.classList.add("navhide");
-    else if (acc < -24) document.body.classList.remove("navhide");
-  }, { passive: true });
-  nav.addEventListener("focusin", () => document.body.classList.remove("navhide"));
+  let t;
+  const sleep = () => document.body.classList.add("idle");
+  const wake = () => { document.body.classList.remove("idle"); clearTimeout(t); t = setTimeout(sleep, 2000); };
+  const on = (evs, fn) => evs.forEach(e => { addEventListener(e, fn, { passive: true, capture: true }); document.addEventListener(e, fn, { passive: true, capture: true }); });
+  // shared by mouse and touch screens: scroll, wheel and keys
+  on(["wheel", "scroll", "keydown", "keyup", "input"], wake);
+  // mouse / trackpad: every pointer move or click
+  on(["pointermove", "pointerdown", "pointerup", "mousemove", "mousedown", "mouseup", "mouseover", "mouseout", "click", "focusin", "focusout"], e => { if (!e.pointerType || e.pointerType === "mouse" || e.pointerType === "pen") { if (!touchAt || Date.now() - touchAt > 800) wake(); } });
+  // touch: iPhone cancels a tap's click when something becomes visible during that tap,
+  // so on touch the bar comes back only after the tap has finished (and its click went through)
+  let touchAt = 0;
+  on(["touchstart"], () => { touchAt = Date.now(); clearTimeout(t); });
+  on(["touchend", "touchcancel"], () => { touchAt = Date.now(); setTimeout(wake, 350); });
+  // clicking into an embedded player (Bandcamp, video) moves focus out of the page: count that too, and coming back to the tab
+  ["blur", "focus", "pageshow"].forEach(e => addEventListener(e, wake));
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) wake(); });
+  wake();
 })();
 </script>
 <script>
@@ -679,7 +681,7 @@ Press kit, with photos, dossier, rider and logos: provinciaprovincia.com/presski
   const links = new Map([...document.querySelectorAll('nav ul a[href^="#"]')].map(a => [a.getAttribute("href").slice(1), a]));
   const mlinks = [...document.querySelectorAll('.mpanel ol a[href^="#"]')];
   const mark = id => { links.forEach((a, k) => { a.classList.toggle("on", k === id); k === id ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"); });
-    mlinks.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + id)); };  // RES-04: same marker in the phone menu
+    mlinks.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + id)); };  // same marker in the phone menu
   // the section crossing a line just under the bar is the current one (Logos is short, so the line sits high); above Bio nothing is marked
   let raf = 0;
   const bar = document.querySelector("nav");
@@ -701,7 +703,7 @@ Press kit, with photos, dossier, rider and logos: provinciaprovincia.com/presski
   panel.querySelector(".mclose").addEventListener("click", () => { set(false); btn.focus(); });
   panel.querySelectorAll("a").forEach(a => a.addEventListener("click", () => set(false)));
   addEventListener("keydown", e => { if (e.key === "Escape" && panel.classList.contains("open")) { set(false); btn.focus(); } });
-  // RES-04: keep keyboard focus inside the open menu
+  // keep keyboard focus inside the open menu
   panel.addEventListener("keydown", e => {
     if (e.key !== "Tab") return;
     const f = [...panel.querySelectorAll("a, button")].filter(el => el.offsetParent !== null), first = f[0], lastEl = f[f.length - 1];
